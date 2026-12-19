@@ -750,6 +750,156 @@
       display: flex;
       gap: 8px;
     }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Era hub (landing) */
+    .era-hub {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2px 0 12px;
+    }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .era-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .era-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .era-card:active {
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) {
+      .era-card:hover {
+        border-color: var(--accent);
+      }
+    }
+
+    .era-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: var(--bg-soft);
+    }
+
+    .era-body {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .era-title {
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .era-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .era-all-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: fit-content;
+      margin: 18px auto 0;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .era-all-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Gallery top bar */
+    .gallery-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+    }
+
+    .back-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.97);
+    }
+
+    .back-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .gallery-title {
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -763,6 +913,10 @@
     </header>
 
     <div class="toolbar">
+      <div class="gallery-top" id="galleryTop" hidden>
+        <button class="back-btn" id="backBtn" type="button">← 연도 목록</button>
+        <span class="gallery-title" id="galleryTitle"></span>
+      </div>
       <div class="toolbar-row">
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">🔍</span>
@@ -776,20 +930,25 @@
           </button>
           <button class="date-reset" id="dateResetBtn" type="button">전체 보기</button>
         </div>
-        <div class="view-toggle" aria-label="보기 방식">
+        <div class="view-toggle" id="viewToggle" aria-label="보기 방식" hidden>
           <button class="view-btn active" id="gridBtn" type="button">모아보기</button>
           <button class="view-btn" id="singleBtn" type="button">크게보기</button>
         </div>
       </div>
-      <div class="filters" role="tablist" aria-label="사진 분류">
-        <button class="pill active" data-cat="all" role="tab" aria-selected="true">전체 245</button>
+      <div class="filters" id="catFilters" role="tablist" aria-label="사진 분류" hidden>
+        <button class="pill active" id="pillAll" data-cat="all" role="tab" aria-selected="true">전체 245</button>
         <button class="pill" data-cat="stage" role="tab" aria-selected="false">무대</button>
         <button class="pill" data-cat="fansign" role="tab" aria-selected="false">팬싸·이벤트</button>
         <button class="pill" data-cat="outdoor" role="tab" aria-selected="false">공항·야외</button>
       </div>
     </div>
 
-    <main class="date-groups" id="gallery"></main>
+    <section class="era-hub" id="eraHub" aria-label="연도별 사진 목록">
+      <div class="era-grid" id="eraGrid"></div>
+      <a class="era-all-btn" id="allPhotosBtn" href="#all">전체 <span id="allPhotosCount">245</span>장 한눈에 보기</a>
+    </section>
+
+    <main class="date-groups" id="gallery" hidden></main>
   </div>
 
   <div class="cal-backdrop" id="calBackdrop" role="dialog" aria-modal="true" aria-label="날짜 선택 달력">
@@ -1121,17 +1280,203 @@
     const lbNext = document.getElementById("lbNext");
     const lbStage = document.getElementById("lbStage");
 
+    const eraHub = document.getElementById("eraHub");
+    const eraGrid = document.getElementById("eraGrid");
+    const allPhotosCount = document.getElementById("allPhotosCount");
+    const galleryTop = document.getElementById("galleryTop");
+    const galleryTitle = document.getElementById("galleryTitle");
+    const backBtn = document.getElementById("backBtn");
+    const viewToggle = document.getElementById("viewToggle");
+    const catFilters = document.getElementById("catFilters");
+    const pillAll = document.getElementById("pillAll");
+
+    const ERAS = [
+      { slug: "2426", label: "2024–2026", cover: "covers/cover-2426.jpg" },
+      { slug: "2023", label: "2023", cover: "covers/cover-2023.jpg" },
+      { slug: "2022", label: "2022", cover: "covers/cover-2022.jpg" },
+      { slug: "2021", label: "2021", cover: "covers/cover-2021.jpg" },
+      { slug: "2020", label: "2020", cover: "covers/cover-2020.jpg" },
+      { slug: "pre2020", label: "~2019", cover: "covers/cover-pre2020.jpg" }
+    ];
+
     let currentCat = "all";
     let currentDate = "all";
-    if (location.hash && location.hash.startsWith("#date=")) {
-      const hDate = location.hash.slice(6).trim();
-      if (PHOTOS.some(p => p.date === hDate)) {
-        currentDate = hDate;
-      }
-    }
+    let currentEra = null;
     let currentQuery = "";
     let filtered = [];
     let lbIndex = 0;
+    let viewingGallery = false;
+    let lastRouteKey = null;
+
+    function getPlacements(p) {
+      const placements = [
+        { dateKey: p.date || "undated", date: p.date || "", note: p.dateNote || "" }
+      ];
+      (p.extraDates || []).forEach(ed => {
+        placements.push({ dateKey: ed.date, date: ed.date, note: ed.dateNote || "" });
+      });
+      return placements;
+    }
+
+    function placementInEra(pl, slug) {
+      if (slug === "pre2020") return pl.dateKey === "undated";
+      if (pl.dateKey === "undated") return false;
+      const y = Number(pl.dateKey.slice(0, 4));
+      if (slug === "2426") return y >= 2024;
+      return String(y) === slug;
+    }
+
+    function photoInEra(p, slug) {
+      return getPlacements(p).some(pl => placementInEra(pl, slug));
+    }
+
+    function eraCount(slug) {
+      return PHOTOS.filter(p => photoInEra(p, slug)).length;
+    }
+
+    function hasDate(d) {
+      return PHOTOS.some(p => p.date === d || (p.extraDates || []).some(ed => ed.date === d));
+    }
+
+    function renderEraHub() {
+      eraGrid.textContent = "";
+      ERAS.forEach(era => {
+        const card = document.createElement("a");
+        card.className = "era-card";
+        card.href = "#era=" + era.slug;
+
+        const img = document.createElement("img");
+        img.className = "era-cover";
+        img.src = era.cover;
+        img.alt = era.label;
+        img.decoding = "async";
+
+        const body = document.createElement("div");
+        body.className = "era-body";
+
+        const title = document.createElement("span");
+        title.className = "era-title";
+        title.textContent = era.label;
+
+        const count = document.createElement("span");
+        count.className = "era-count";
+        count.textContent = eraCount(era.slug) + "장";
+
+        body.appendChild(title);
+        body.appendChild(count);
+        card.appendChild(img);
+        card.appendChild(body);
+        eraGrid.appendChild(card);
+      });
+      allPhotosCount.textContent = String(PHOTOS.length);
+    }
+
+    function parseRoute() {
+      const raw = location.hash.replace(/^#/, "");
+      if (raw === "all") return { view: "all", key: "all" };
+      if (raw.startsWith("era=")) {
+        const slug = decodeURIComponent(raw.slice(4));
+        if (ERAS.some(e => e.slug === slug)) return { view: "era", slug, key: "era:" + slug };
+      }
+      if (raw.startsWith("date=")) {
+        const d = decodeURIComponent(raw.slice(5));
+        if (hasDate(d)) return { view: "date", date: d, key: "date:" + d };
+      }
+      return { view: "home", key: "home" };
+    }
+
+    function showLanding() {
+      viewingGallery = false;
+      eraHub.hidden = false;
+      galleryTop.hidden = true;
+      viewToggle.hidden = true;
+      catFilters.hidden = true;
+      gallery.hidden = true;
+      gallery.textContent = "";
+      countBadge.textContent = PHOTOS.length + " PHOTOS";
+      updateDateButton();
+    }
+
+    function showGallery() {
+      viewingGallery = true;
+      eraHub.hidden = true;
+      galleryTop.hidden = false;
+      viewToggle.hidden = false;
+      catFilters.hidden = false;
+      gallery.hidden = false;
+    }
+
+    function route() {
+      const r = parseRoute();
+      if (r.key !== lastRouteKey) {
+        window.scrollTo(0, 0);
+        lastRouteKey = r.key;
+      }
+      if (r.view === "home") {
+        currentEra = null;
+        currentDate = "all";
+        currentQuery = "";
+        currentCat = "all";
+        searchInput.value = "";
+        searchClear.classList.remove("show");
+        pills.forEach(b => {
+          const isAll = b.dataset.cat === "all";
+          b.classList.toggle("active", isAll);
+          b.setAttribute("aria-selected", isAll ? "true" : "false");
+        });
+        pillAll.textContent = "전체 " + PHOTOS.length;
+        showLanding();
+        return;
+      }
+      if (r.view === "era") {
+        currentEra = r.slug;
+        currentDate = "all";
+      } else if (r.view === "all") {
+        currentEra = null;
+        currentDate = "all";
+      } else if (r.view === "date") {
+        currentEra = null;
+        currentDate = r.date;
+      }
+      showGallery();
+      render();
+    }
+
+    function updateGalleryTitle() {
+      let title = "";
+      if (currentEra) {
+        const era = ERAS.find(e => e.slug === currentEra);
+        title = (era ? era.label : currentEra) + " · " + eraCount(currentEra) + "장";
+      } else if (currentDate !== "all") {
+        title = formatDotDate(currentDate);
+      } else {
+        title = "전체 " + PHOTOS.length + "장";
+      }
+      if (currentQuery) title += " · \u201C" + currentQuery + "\u201D";
+      galleryTitle.textContent = title;
+    }
+
+    function goToDate(iso) {
+      closeCalendar();
+      if (location.hash === "#date=" + iso) {
+        currentEra = null;
+        currentDate = iso;
+        render();
+        return;
+      }
+      history.pushState(null, "", "#date=" + iso);
+      route();
+    }
+
+    function clearDateFilter() {
+      currentDate = "all";
+      if (location.hash.startsWith("#date=")) {
+        history.pushState(null, "", "#all");
+        route();
+      } else if (viewingGallery) {
+        render();
+      }
+    }
 
     const CAT_TEXT = {
       stage: "무대",
@@ -1279,9 +1624,7 @@
           dot.textContent = count + "장";
           btn.appendChild(dot);
           btn.addEventListener("click", () => {
-            currentDate = iso;
-            closeCalendar();
-            render();
+            goToDate(iso);
           });
         } else {
           btn.disabled = true;
@@ -1303,14 +1646,10 @@
     }
 
     datePickerBtn.addEventListener("click", openCalendar);
-    dateResetBtn.addEventListener("click", () => {
-      currentDate = "all";
-      render();
-    });
+    dateResetBtn.addEventListener("click", clearDateFilter);
     calAllBtn.addEventListener("click", () => {
-      currentDate = "all";
       closeCalendar();
-      render();
+      clearDateFilter();
     });
     calCloseBtn.addEventListener("click", closeCalendar);
     calBackdrop.addEventListener("click", (e) => {
@@ -1338,6 +1677,11 @@
     searchInput.addEventListener("input", () => {
       currentQuery = searchInput.value.trim();
       searchClear.classList.toggle("show", currentQuery.length > 0);
+      if (!viewingGallery && currentQuery.length > 0) {
+        history.pushState(null, "", "#all");
+        route();
+        return;
+      }
       render();
     });
 
@@ -1345,33 +1689,37 @@
       searchInput.value = "";
       currentQuery = "";
       searchClear.classList.remove("show");
-      render();
+      if (viewingGallery) render();
       searchInput.focus();
     });
 
     function render() {
       updateDateButton();
+      updateGalleryTitle();
 
-      const list = PHOTOS.filter(p => {
-        const catOk = currentCat === "all" || p.cat === currentCat;
-        const allDates = [p.date || "undated", ...((p.extraDates || []).map(ed => ed.date))];
-        const dateOk = currentDate === "all" || allDates.includes(currentDate);
-        const queryOk = matchesQuery(p, currentQuery);
-        return catOk && dateOk && queryOk;
+      const scopeList = PHOTOS.filter(p => {
+        if (!matchesQuery(p, currentQuery)) return false;
+        if (currentEra) return photoInEra(p, currentEra);
+        if (currentDate !== "all") return getPlacements(p).some(pl => pl.dateKey === currentDate);
+        return true;
       });
+      pillAll.textContent = "전체 " + scopeList.length;
+
+      const list = scopeList.filter(p => currentCat === "all" || p.cat === currentCat);
 
       const groupsMap = new Map();
       list.forEach(item => {
-        const placements = [{ dateKey: item.date || "undated", key: (item.date || "undated") + "||" + (item.dateNote || ""), date: item.date, note: item.dateNote }];
-        (item.extraDates || []).forEach(ed => {
-          placements.push({ dateKey: ed.date, key: ed.date + "||" + (ed.dateNote || ""), date: ed.date, note: ed.dateNote });
-        });
-        placements.forEach(pl => {
-          if (currentDate !== "all" && pl.dateKey !== currentDate) return;
-          if (!groupsMap.has(pl.key)) {
-            groupsMap.set(pl.key, { key: pl.dateKey, date: pl.date, note: pl.note, items: [] });
+        getPlacements(item).forEach(pl => {
+          if (currentEra) {
+            if (!placementInEra(pl, currentEra)) return;
+          } else if (currentDate !== "all") {
+            if (pl.dateKey !== currentDate) return;
           }
-          groupsMap.get(pl.key).items.push(item);
+          const key = pl.dateKey + "||" + pl.note;
+          if (!groupsMap.has(key)) {
+            groupsMap.set(key, { key: pl.dateKey, date: pl.date, note: pl.note, items: [] });
+          }
+          groupsMap.get(key).items.push(item);
         });
       });
 
@@ -1585,7 +1933,18 @@
       if (e.key === "ArrowRight") step(1);
     });
 
-    render();
+    backBtn.addEventListener("click", () => {
+      if (location.hash) {
+        history.pushState(null, "", location.pathname + location.search);
+        route();
+      }
+    });
+
+    window.addEventListener("hashchange", route);
+    window.addEventListener("popstate", route);
+
+    renderEraHub();
+    route();
   </script>
 </body>
 </html>
