@@ -30,6 +30,7 @@
       --accent: #DF7A3B;
       --accent-ink: #FFFFFF;
       --accent-soft: rgba(223, 122, 59, 0.13);
+      --accent-glow: rgba(223, 122, 59, 0.34);
       --shadow: 0 8px 24px rgba(56, 33, 16, 0.06);
       --radius: 14px;
     }
@@ -45,6 +46,7 @@
         --accent: #F09458;
         --accent-ink: #1B120C;
         --accent-soft: rgba(240, 148, 88, 0.16);
+        --accent-glow: rgba(240, 148, 88, 0.32);
         --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       }
     }
@@ -904,39 +906,47 @@
     /* Social links (landing) */
     .era-social {
       max-width: 900px;
-      margin: 14px auto 4px;
+      margin: 16px auto 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 14px;
     }
 
     .social-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--line);
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--accent);
       border-radius: 999px;
-      background: var(--bg-elev);
-      color: var(--ink-muted);
+      background: var(--accent);
+      color: var(--accent-ink);
       text-decoration: none;
-      transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+      box-shadow: 0 4px 12px var(--accent-glow), 0 1px 3px rgba(56, 33, 16, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .social-link:active {
       transform: scale(0.95);
     }
 
-    .social-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    @media (hover: hover) {
+      .social-link:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 7px 18px var(--accent-glow), 0 2px 4px rgba(56, 33, 16, 0.16);
+      }
+    }
+
+    .social-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .social-link svg {
-      width: 20px;
-      height: 20px;
+      width: 23px;
+      height: 23px;
       display: block;
       fill: currentColor;
     }
