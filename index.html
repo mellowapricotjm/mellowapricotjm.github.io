@@ -900,6 +900,46 @@
       color: var(--ink-muted);
       font-weight: 600;
     }
+
+    /* Social links (landing) */
+    .era-social {
+      max-width: 900px;
+      margin: 14px auto 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-link:active {
+      transform: scale(0.95);
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      fill: currentColor;
+    }
   </style>
 </head>
 <body>
@@ -945,8 +985,17 @@
 
     <section class="era-hub" id="eraHub" aria-label="연도별 사진 목록">
       <div class="era-grid" id="eraGrid"></div>
-      <a class="era-all-btn" id="allPhotosBtn" href="#all">전체 <span id="allPhotosCount">245</span>장 한눈에 보기</a>
+      <a class="era-all-btn" id="allPhotosBtn" href="#all"><span>전체 <span id="allPhotosCount">245</span>장 한눈에 보기</span></a>
     </section>
+
+    <nav class="era-social" id="eraSocial" aria-label="소셜 링크">
+      <a class="social-link" href="https://youtube.com/@mellowapricot?si=ess7L30rQcuif21s" target="_blank" rel="noopener noreferrer" aria-label="YouTube @mellowapricot">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+      </a>
+      <a class="social-link" href="https://x.com/Mellowapricot_9" target="_blank" rel="noopener noreferrer" aria-label="X @Mellowapricot_9">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+    </nav>
 
     <main class="date-groups" id="gallery" hidden></main>
   </div>
@@ -1282,6 +1331,7 @@
 
     const eraHub = document.getElementById("eraHub");
     const eraGrid = document.getElementById("eraGrid");
+    const eraSocial = document.getElementById("eraSocial");
     const allPhotosCount = document.getElementById("allPhotosCount");
     const galleryTop = document.getElementById("galleryTop");
     const galleryTitle = document.getElementById("galleryTitle");
@@ -1388,6 +1438,7 @@
     function showLanding() {
       viewingGallery = false;
       eraHub.hidden = false;
+      eraSocial.hidden = false;
       galleryTop.hidden = true;
       viewToggle.hidden = true;
       catFilters.hidden = true;
@@ -1400,6 +1451,7 @@
     function showGallery() {
       viewingGallery = true;
       eraHub.hidden = true;
+      eraSocial.hidden = true;
       galleryTop.hidden = false;
       viewToggle.hidden = false;
       catFilters.hidden = false;
