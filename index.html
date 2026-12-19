@@ -917,15 +917,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 48px;
-      border: 1px solid var(--accent);
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--accent);
       border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: rgba(223, 122, 59, 0.06);
+      color: var(--accent);
       text-decoration: none;
-      box-shadow: 0 4px 12px var(--accent-glow), 0 1px 3px rgba(56, 33, 16, 0.12);
-      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .social-link:active {
@@ -935,7 +934,7 @@
     @media (hover: hover) {
       .social-link:hover {
         transform: translateY(-1px);
-        box-shadow: 0 7px 18px var(--accent-glow), 0 2px 4px rgba(56, 33, 16, 0.16);
+        background: rgba(223, 122, 59, 0.14);
       }
     }
 
@@ -945,8 +944,8 @@
     }
 
     .social-link svg {
-      width: 23px;
-      height: 23px;
+      width: 20px;
+      height: 20px;
       display: block;
       fill: currentColor;
     }
