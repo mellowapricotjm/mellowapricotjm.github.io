@@ -1382,7 +1382,13 @@
       });
 
       filtered = [];
-      groups.forEach(g => g.items.forEach(item => filtered.push(item)));
+      const indexOfItem = new Map();
+      groups.forEach(g => g.items.forEach(item => {
+        if (!indexOfItem.has(item)) {
+          indexOfItem.set(item, filtered.length);
+          filtered.push(item);
+        }
+      }));
 
       countBadge.textContent = filtered.length + " PHOTOS";
       gallery.textContent = "";
@@ -1395,7 +1401,6 @@
         return;
       }
 
-      let globalIdx = 0;
       groups.forEach(group => {
         const section = document.createElement("section");
         section.className = "date-group";
@@ -1439,7 +1444,7 @@
         grid.className = "gallery";
 
         group.items.forEach(item => {
-          const myIdx = globalIdx++;
+          const myIdx = indexOfItem.get(item);
           const fig = document.createElement("figure");
           fig.className = "frame";
           fig.tabIndex = 0;
