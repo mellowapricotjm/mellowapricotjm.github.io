@@ -576,35 +576,37 @@
       color: var(--ink-muted);
     }
 
-    /* Gallery masonry */
+    /* Gallery grid: portrait/square in 2-column grid, landscape full-width below */
     .gallery {
-      column-count: 2;
-      column-gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
     }
 
     @media (min-width: 720px) {
       .gallery {
-        column-count: 3;
-        column-gap: 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
       }
     }
 
     @media (min-width: 1080px) {
       .gallery {
-        column-count: 4;
-        column-gap: 18px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
       }
     }
 
     .date-groups.single .gallery {
-      column-count: 1;
+      grid-template-columns: 1fr;
       max-width: 680px;
       margin: 0 auto;
     }
 
     .frame {
-      break-inside: avoid;
-      margin: 0 0 14px;
+      min-width: 0;
+      margin: 0;
       background: var(--bg-elev);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -616,6 +618,11 @@
 
     .frame:active {
       transform: scale(0.985);
+    }
+
+    .frame.landscape {
+      grid-column: 1 / -1;
+      width: 100%;
     }
 
     .frame img {
@@ -1087,12 +1094,12 @@
       { id: "17", src: "photos/17.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 셔츠 · 넥타이" },
       { id: "18", src: "photos/18.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "토토로" },
       { id: "19", src: "photos/19.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "두산 후드 집업" },
-      { id: "20", src: "photos/20.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "체크 머플러" },
-      { id: "21", src: "photos/21.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 셔츠 · 헤드셋" },
-      { id: "22", src: "photos/22.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "차콜 티 · 퍼플 마이크 I" },
-      { id: "23", src: "photos/23.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "차콜 티 · 퍼플 마이크 II" },
-      { id: "24", src: "photos/24.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "레드 헤어 · 토끼 귀" },
-      { id: "25", src: "photos/25.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 니트 · 급식판" },
+      { id: "20", src: "photos/20.jpg", landscape: true, cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "체크 머플러" },
+      { id: "21", src: "photos/21.jpg", landscape: true, cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 셔츠 · 헤드셋" },
+      { id: "22", src: "photos/22.jpg", landscape: true, cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "차콜 티 · 퍼플 마이크 I" },
+      { id: "23", src: "photos/23.jpg", landscape: true, cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "차콜 티 · 퍼플 마이크 II" },
+      { id: "24", src: "photos/24.jpg", landscape: true, cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "레드 헤어 · 토끼 귀" },
+      { id: "25", src: "photos/25.jpg", landscape: true, cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 니트 · 급식판" },
       { id: "26", src: "photos/26.jpg", cat: "fansign", date: "2022-05-01", dateNote: "원더월 팬싸인회", label: "블루 셔츠 · 꽃받침 미소" },
       { id: "27", src: "photos/27.jpg", cat: "fansign", date: "2022-05-01", dateNote: "원더월 팬싸인회", label: "블루 셔츠 · 입술 쭉" },
       { id: "28", src: "photos/28.jpg", cat: "fansign", date: "2022-05-01", dateNote: "원더월 팬싸인회", label: "블루 셔츠 · 볼콕" },
@@ -1126,16 +1133,16 @@
       { id: "56", src: "photos/56.jpg", cat: "fansign", date: "2023-03-25", dateNote: "팬싸인회", label: "브라운 곰돌이 · 곰인형" },
       { id: "57", src: "photos/57.jpg", cat: "outdoor", date: "2023-03-27", dateNote: "퇴근", label: "블랙 패딩 · 퇴근길 I" },
       { id: "58", src: "photos/58.jpg", cat: "outdoor", date: "2023-03-27", dateNote: "퇴근", label: "블랙 패딩 · 퇴근길 II" },
-      { id: "59", src: "photos/59.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "바시티 재킷 · 벚꽃 머리핀" },
-      { id: "60", src: "photos/60.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "화이트 저지 · 벚꽃 포즈" },
-      { id: "61", src: "photos/61.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "화이트 저지 · 벚꽃 핀" },
-      { id: "62", src: "photos/62.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "바시티 재킷 · 두 손 모으기" },
+      { id: "59", src: "photos/59.jpg", landscape: true, cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "바시티 재킷 · 벚꽃 머리핀" },
+      { id: "60", src: "photos/60.jpg", landscape: true, cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "화이트 저지 · 벚꽃 포즈" },
+      { id: "61", src: "photos/61.jpg", landscape: true, cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "화이트 저지 · 벚꽃 핀" },
+      { id: "62", src: "photos/62.jpg", landscape: true, cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "바시티 재킷 · 두 손 모으기" },
       { id: "63", src: "photos/63.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 눈감기" },
       { id: "64", src: "photos/64.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 정면" },
       { id: "65", src: "photos/65.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 시선 아래" },
       { id: "66", src: "photos/66.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 미소" },
       { id: "67", src: "photos/67.jpg", cat: "stage", date: "2023-07-08", dateNote: "대만콘서트", label: "데님 재킷 · 대만콘서트" },
-      { id: "68", src: "photos/68.jpg", cat: "stage", date: "2023-07-08", dateNote: "대만콘서트", label: "블루 니트 · 머리 위 하트" },
+      { id: "68", src: "photos/68.jpg", landscape: true, cat: "stage", date: "2023-07-08", dateNote: "대만콘서트", label: "블루 니트 · 머리 위 하트" },
       { id: "69", src: "photos/69.jpg", cat: "stage", date: "2023-07-08", dateNote: "대만콘서트", label: "버건디 수트 · 대만콘서트" },
       { id: "70", src: "photos/70.jpg", cat: "fansign", date: "2023-10-14", dateNote: "팬싸인회", label: "크림 니트 · 꽃다발" },
       { id: "71", src: "photos/71.jpg", cat: "fansign", date: "2023-10-14", dateNote: "팬싸인회", label: "크림 니트 · 손키스" },
@@ -1156,9 +1163,9 @@
       { id: "86", src: "photos/86.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 미소 I" },
       { id: "87", src: "photos/87.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 올려다보기" },
       { id: "88", src: "photos/88.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 손인사 I" },
-      { id: "89", src: "photos/89.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 가로컷 I" },
-      { id: "90", src: "photos/90.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 가로컷 II" },
-      { id: "91", src: "photos/91.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 손인사 II" },
+      { id: "89", src: "photos/89.jpg", landscape: true, cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 가로컷 I" },
+      { id: "90", src: "photos/90.jpg", landscape: true, cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 가로컷 II" },
+      { id: "91", src: "photos/91.jpg", landscape: true, cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 손인사 II" },
       { id: "92", src: "photos/92.jpg", cat: "stage", date: "2022-02-05", dateNote: "정모 생일 기념", label: "스터드 재킷 · 무대 I" },
       { id: "93", src: "photos/93.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", label: "사슴뿔 · 볼콕 하트" },
       { id: "94", src: "photos/94.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-07", dateNote: "팬싸인회" }], label: "보라 베레모 · 꽃받침 I" },
@@ -1176,11 +1183,11 @@
       { id: "106", src: "photos/106.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-06", dateNote: "원더월 팬싸인회" }], label: "토끼 모자 · 뾰루퉁" },
       { id: "107", src: "photos/107.jpg", cat: "outdoor", date: "2022-02-05", dateNote: "정모 생일 기념", label: "블랙 재킷 · 출근길" },
       { id: "108", src: "photos/108.jpg", cat: "outdoor", date: "2022-02-05", dateNote: "정모 생일 기념", label: "아이보리 후드 · 출근길" },
-      { id: "109", src: "photos/109.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 옆모습 I" },
+      { id: "109", src: "photos/109.jpg", landscape: true, cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 옆모습 I" },
       { id: "110", src: "photos/110.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 눈웃음" },
       { id: "111", src: "photos/111.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "화이트 니트 · 무대 I" },
       { id: "112", src: "photos/112.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "화이트 레이스 베스트 · 무대 I" },
-      { id: "113", src: "photos/113.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 미소" },
+      { id: "113", src: "photos/113.jpg", landscape: true, cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 미소" },
       { id: "114", src: "photos/114.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 옆모습 II" },
       { id: "115", src: "photos/115.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "화이트 레이스 베스트 · 무대 II" },
       { id: "116", src: "photos/116.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 슬로건" },
@@ -1191,9 +1198,9 @@
       { id: "121", src: "photos/121.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 수건 멘트" },
       { id: "122", src: "photos/122.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "베이지 점프수트 · 원 카드" },
       { id: "123", src: "photos/123.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "나무 니트 · 전신" },
-      { id: "124", src: "photos/124.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 I" },
-      { id: "125", src: "photos/125.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 II" },
-      { id: "126", src: "photos/126.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 III" },
+      { id: "124", src: "photos/124.jpg", landscape: true, cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 I" },
+      { id: "125", src: "photos/125.jpg", landscape: true, cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 II" },
+      { id: "126", src: "photos/126.jpg", landscape: true, cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 III" },
       { id: "127", src: "photos/127.jpg", cat: "fansign", date: "2021-11-07", dateNote: "팬싸인회", label: "스트라이프 후드 가디건 · 전신" },
       { id: "132", src: "photos/132.jpg", cat: "fansign", date: "2021-10-30", dateNote: "팬싸인회", label: "분홍 토끼귀 · 놀란 표정" },
       { id: "133", src: "photos/133.jpg", cat: "fansign", date: "2021-10-30", dateNote: "팬싸인회", label: "분홍 토끼귀 · 미소" },
@@ -1231,7 +1238,7 @@
       { id: "165", src: "photos/165.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "호랑이 귀 · 옆선 II" },
       { id: "166", src: "photos/166.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "분홍 토끼귀 · 정면" },
       { id: "167", src: "photos/167.jpg", cat: "outdoor", date: "2021-03-17", dateNote: "아이돌스쿨", label: "기타 가방 · 퇴근길 I" },
-      { id: "168", src: "photos/168.jpg", cat: "outdoor", date: "2021-03-17", dateNote: "아이돌스쿨", label: "기타 가방 · 퇴근길 II" },
+      { id: "168", src: "photos/168.jpg", landscape: true, cat: "outdoor", date: "2021-03-17", dateNote: "아이돌스쿨", label: "기타 가방 · 퇴근길 II" },
       { id: "169", src: "photos/169.jpg", cat: "outdoor", date: "2021-01-26", dateNote: "아라TV", label: "블랙 패딩 · 가방끈" },
       { id: "170", src: "photos/170.jpg", cat: "outdoor", date: "2021-01-26", dateNote: "아라TV", label: "블랙 패딩 · 옆모습 I" },
       { id: "171", src: "photos/171.jpg", cat: "outdoor", date: "2021-01-26", dateNote: "아라TV", label: "블랙 패딩 · 옆모습 II" },
@@ -1239,8 +1246,8 @@
       { id: "173", src: "photos/173.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "노르딕 니트 · 손인사" },
       { id: "174", src: "photos/174.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 햇살 눈빛 I" },
       { id: "175", src: "photos/175.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 전신 출근길" },
-      { id: "176", src: "photos/176.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "SBS 앞 · 90도 인사" },
-      { id: "177", src: "photos/177.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 차량 탑승" },
+      { id: "176", src: "photos/176.jpg", landscape: true, cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "SBS 앞 · 90도 인사" },
+      { id: "177", src: "photos/177.jpg", landscape: true, cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 차량 탑승" },
       { id: "178", src: "photos/178.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 햇살 눈빛 II" },
       { id: "179", src: "photos/179.jpg", cat: "outdoor", date: "2021-02-05", dateNote: "정모 생일 기념", label: "블랙 체인 셔츠 · 공항" },
       { id: "180", src: "photos/180.jpg", cat: "outdoor", date: "2021-02-05", dateNote: "정모 생일 기념", label: "보라 머리 · 펩시 캔" },
@@ -1255,11 +1262,11 @@
       { id: "189", src: "photos/189.jpg", cat: "fansign", date: "2020-11-21", dateNote: "yes24 팬싸인회", label: "보라 터틀넥 · 폼폼푸린" },
       { id: "190", src: "photos/190.jpg", cat: "fansign", date: "2020-11-21", dateNote: "yes24 팬싸인회", label: "보라 터틀넥 · 시나모롤 뾰루퉁" },
       { id: "191", src: "photos/191.jpg", cat: "fansign", date: "2020-11-21", dateNote: "yes24 팬싸인회", label: "보라 터틀넥 · 정면" },
-      { id: "192", src: "photos/192.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 토끼 귀" },
-      { id: "193", src: "photos/193.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 빨간 리본 웃음" },
+      { id: "192", src: "photos/192.jpg", landscape: true, cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 토끼 귀" },
+      { id: "193", src: "photos/193.jpg", landscape: true, cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 빨간 리본 웃음" },
       { id: "194", src: "photos/194.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 당근 2컷" },
       { id: "195", src: "photos/195.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 당근" },
-      { id: "196", src: "photos/196.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 빨간 리본" },
+      { id: "196", src: "photos/196.jpg", landscape: true, cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 빨간 리본" },
       { id: "197", src: "photos/197.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 당근 냠" },
       { id: "198", src: "photos/198.jpg", cat: "fansign", date: "2020-11-22", dateNote: "뮤직코리아 팬싸인회", label: "뮤직코리아 · 경찰 모자 정면" },
       { id: "199", src: "photos/199.jpg", cat: "fansign", date: "2020-11-22", dateNote: "뮤직코리아 팬싸인회", label: "뮤직코리아 · 경찰 모자 볼빵빵" },
@@ -1270,10 +1277,10 @@
       { id: "204", src: "photos/204.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 시나모롤 모자" },
       { id: "205", src: "photos/205.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 분홍 화관" },
       { id: "206", src: "photos/206.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 여우 귀" },
-      { id: "207", src: "photos/207.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 아이보리 니트" },
+      { id: "207", src: "photos/207.jpg", landscape: true, cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 아이보리 니트" },
       { id: "208", src: "photos/208.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 개구리 모자" },
-      { id: "209", src: "photos/209.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 파란 후드 귀핀" },
-      { id: "210", src: "photos/210.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 파란 후드 웃음" },
+      { id: "209", src: "photos/209.jpg", landscape: true, cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 파란 후드 귀핀" },
+      { id: "210", src: "photos/210.jpg", landscape: true, cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 파란 후드 웃음" },
       { id: "211", src: "photos/211.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 손가림 1" },
       { id: "212", src: "photos/212.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 손가림 2" },
       { id: "213", src: "photos/213.jpg", cat: "fansign", date: "2020-11-20", dateNote: "팬싸인회", label: "헤링본 재킷 · 여우 귀 옆모습" },
@@ -1282,16 +1289,16 @@
       { id: "216", src: "photos/216.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 손하트" },
       { id: "217", src: "photos/217.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 꽃 화관" },
       { id: "218", src: "photos/218.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 팔씨름 클로즈업" },
-      { id: "219", src: "photos/219.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 팔씨름" },
+      { id: "219", src: "photos/219.jpg", landscape: true, cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 팔씨름" },
       { id: "220", src: "photos/220.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 하얀 고양이 귀" },
       { id: "221", src: "photos/221.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 전신" },
       { id: "222", src: "photos/222.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 레드 조명 무대 1" },
-      { id: "223", src: "photos/223.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 정면" },
+      { id: "223", src: "photos/223.jpg", landscape: true, cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 정면" },
       { id: "224", src: "photos/224.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 무대 1" },
       { id: "225", src: "photos/225.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 열창" },
       { id: "226", src: "photos/226.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 클로즈업" },
-      { id: "227", src: "photos/227.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 레드 조명 무대 2" },
-      { id: "228", src: "photos/228.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 무대 2" },
+      { id: "227", src: "photos/227.jpg", landscape: true, cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 레드 조명 무대 2" },
+      { id: "228", src: "photos/228.jpg", landscape: true, cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 무대 2" },
       { id: "229", src: "photos/229.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 손인사 미소" },
       { id: "230", src: "photos/230.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 손인사" },
       { id: "231", src: "photos/231.jpg", cat: "outdoor", date: "2020-10-12", dateNote: "브랜드대상", label: "블랙 턱시도 · 이동" },
@@ -1304,14 +1311,14 @@
       { id: "238", src: "photos/238.jpg", cat: "outdoor", date: "2020-09-09", dateNote: "쇼챔피언 커피차", label: "쇼챔피언 커피차 · 클로즈업 2" },
       { id: "239", src: "photos/239.jpg", cat: "outdoor", date: "2020-08-19", dateNote: "아이돌다방", label: "네이비 니트 조끼 · 출근" },
       { id: "240", src: "photos/240.jpg", cat: "outdoor", date: "2020-08-19", dateNote: "아이돌다방", label: "네이비 니트 조끼 · 퇴근" },
-      { id: "241", src: "photos/241.jpg", cat: "outdoor", date: "2020-07-05", dateNote: "인기가요 퇴근", label: "데님 셔츠 · 손인사" },
+      { id: "241", src: "photos/241.jpg", landscape: true, cat: "outdoor", date: "2020-07-05", dateNote: "인기가요 퇴근", label: "데님 셔츠 · 손인사" },
       { id: "242", src: "photos/242.jpg", cat: "outdoor", date: "2020-07-05", dateNote: "인기가요 퇴근", label: "데님 셔츠 · 클로즈업" },
       { id: "243", src: "photos/243.jpg", cat: "outdoor", date: "2020-06-24", dateNote: "쇼챔피언 퇴근길라이브", label: "보라머리 · 커피 1" },
       { id: "244", src: "photos/244.jpg", cat: "outdoor", date: "2020-06-24", dateNote: "쇼챔피언 퇴근길라이브", label: "보라머리 · 커피 2" },
       { id: "245", src: "photos/245.jpg", cat: "outdoor", date: "2020-06-24", dateNote: "쇼챔피언 퇴근길라이브", label: "보라머리 · 빨대" },
       { id: "246", src: "photos/246.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 블루퍼플 헤어 1" },
       { id: "247", src: "photos/247.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 블루퍼플 헤어 2" },
-      { id: "248", src: "photos/248.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 옆모습 1" },
+      { id: "248", src: "photos/248.jpg", landscape: true, cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 옆모습 1" },
       { id: "249", src: "photos/249.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 옆모습 2" }
     ];
 
@@ -1797,6 +1804,11 @@
         return b.date.localeCompare(a.date);
       });
 
+      // Portrait/square photos first, landscape photos below (full-width)
+      groups.forEach(g => {
+        g.items.sort((a, b) => (a.landscape ? 1 : 0) - (b.landscape ? 1 : 0));
+      });
+
       filtered = [];
       const indexOfItem = new Map();
       groups.forEach(g => g.items.forEach(item => {
@@ -1862,7 +1874,7 @@
         group.items.forEach(item => {
           const myIdx = indexOfItem.get(item);
           const fig = document.createElement("figure");
-          fig.className = "frame";
+          fig.className = item.landscape ? "frame landscape" : "frame";
           fig.tabIndex = 0;
 
           const img = document.createElement("img");
