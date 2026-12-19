@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>mellow apricot · 고화질 사진 아카이브</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+  <style>
+    /*
+     * Three looks this page could be:
+     * 1. Darkroom light table — deep charcoal (#111013) with illuminated 35mm contact-sheet frames and amber numbers.
+     * 2. Sunlit apricot-linen gallery wall — warm cream-apricot (#FBF5EF) ground, crisp white gallery mats, mellow apricot (#DF7A3B) accents.
+     * 3. Velvet concert-program folio — deep plum-black with silver foil borders.
+     *
+     * Chosen: #2 Sunlit apricot-linen gallery wall ("mellow apricot" — matching the watermark and the bright, luminous mood of Jungmo's photos).
+     * Ground: #FBF5EF (light) / #14100E (dark), gallery mats sit directly on the linen wall with crisp 1px hairlines,
+     * topped by a Bodoni Moda serif masthead and JetBrains Mono frame numbers.
+     */
+
+    :root {
+      --bg: #FBF5EF;
+      --bg-elev: #FFFFFF;
+      --bg-soft: #F3E8DD;
+      --ink: #231B16;
+      --ink-muted: #766356;
+      --line: #E8D9CA;
+      --accent: #DF7A3B;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(223, 122, 59, 0.13);
+      --shadow: 0 8px 24px rgba(56, 33, 16, 0.06);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14100E;
+        --bg-elev: #1F1916;
+        --bg-soft: #2A211C;
+        --ink: #F6EDE6;
+        --ink-muted: #A99588;
+        --line: #332822;
+        --accent: #F09458;
+        --accent-ink: #1B120C;
+        --accent-soft: rgba(240, 148, 88, 0.16);
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 2px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Bodoni Moda', 'Hahmlet', serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .count-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Controls bar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 0 18px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .date-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .date-btn:active {
+      transform: scale(0.97);
+    }
+
+    .date-btn.has-filter {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .date-reset {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .date-reset.show {
+      display: inline-flex;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 40px 0 36px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show {
+      display: inline-flex;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--ink-muted);
+      font-size: 14px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    /* Calendar sheet */
+    .cal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 14, 10, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 600px) {
+      .cal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .cal-backdrop.open {
+      display: flex;
+    }
+
+    .cal-sheet {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 18px 48px rgba(20, 12, 6, 0.25);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cal-selects {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-select {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .cal-jumps {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .cal-jump {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cal-jump.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-nav-btn:active {
+      background: var(--bg-soft);
+    }
+
+    .cal-weekdays,
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .cal-wd {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      min-height: 44px;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 2px;
+      opacity: 0.4;
+    }
+
+    .cal-day.has-photos {
+      opacity: 1;
+      color: var(--ink);
+      background: var(--bg-soft);
+      border-color: var(--line);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cal-day.has-photos:active {
+      transform: scale(0.95);
+    }
+
+    .cal-day.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .cal-dot {
+      font-size: 10px;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .cal-day.selected .cal-dot {
+      color: var(--accent-ink);
+    }
+
+    .cal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .cal-foot-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .cal-foot-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      min-width: 44px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .view-btn.active {
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Date groups */
+    .date-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .date-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 2px 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .date-group-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-group-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .date-group-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Gallery masonry */
+    .gallery {
+      column-count: 2;
+      column-gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .gallery {
+        column-count: 3;
+        column-gap: 16px;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .gallery {
+        column-count: 4;
+        column-gap: 18px;
+      }
+    }
+
+    .date-groups.single .gallery {
+      column-count: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .frame {
+      break-inside: avoid;
+      margin: 0 0 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .frame:active {
+      transform: scale(0.985);
+    }
+
+    .frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--bg-soft);
+    }
+
+    .frame-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+
+    .frame-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .frame-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .frame-label {
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .frame-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(16, 12, 10, 0.94);
+      color: #F8F2EC;
+      display: none;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      gap: 12px;
+    }
+
+    .lb-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: rgba(248, 242, 236, 0.78);
+    }
+
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lb-btn:active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 12px;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .lb-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px 16px;
+    }
+
+    .lb-caption {
+      font-size: 14px;
+      color: rgba(248, 242, 236, 0.9);
+      font-weight: 500;
+    }
+
+    .lb-nav {
+      display: flex;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="masthead-top">
+        <h1 class="brand">mellow <span>apricot</span></h1>
+        <span class="count-badge" id="countBadge">245 PHOTOS</span>
+      </div>
+      <p class="subtitle">CRAVITY JUNGMO · 고화질 사진 아카이브</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="search-input" id="searchInput" type="search" placeholder="날짜(260205, 02.05) · 키워드 검색" aria-label="날짜나 키워드 검색" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">×</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="date-btn" id="datePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <span aria-hidden="true">📅</span>
+            <span id="datePickerLabel">전체 날짜</span>
+          </button>
+          <button class="date-reset" id="dateResetBtn" type="button">전체 보기</button>
+        </div>
+        <div class="view-toggle" aria-label="보기 방식">
+          <button class="view-btn active" id="gridBtn" type="button">모아보기</button>
+          <button class="view-btn" id="singleBtn" type="button">크게보기</button>
+        </div>
+      </div>
+      <div class="filters" role="tablist" aria-label="사진 분류">
+        <button class="pill active" data-cat="all" role="tab" aria-selected="true">전체 245</button>
+        <button class="pill" data-cat="stage" role="tab" aria-selected="false">무대</button>
+        <button class="pill" data-cat="fansign" role="tab" aria-selected="false">팬싸·이벤트</button>
+        <button class="pill" data-cat="outdoor" role="tab" aria-selected="false">공항·야외</button>
+      </div>
+    </div>
+
+    <main class="date-groups" id="gallery"></main>
+  </div>
+
+  <div class="cal-backdrop" id="calBackdrop" role="dialog" aria-modal="true" aria-label="날짜 선택 달력">
+    <div class="cal-sheet">
+      <div class="cal-head">
+        <div class="cal-selects">
+          <select class="cal-select" id="calYearSelect" aria-label="연도 선택"></select>
+          <select class="cal-select" id="calMonthSelect" aria-label="월 선택"></select>
+        </div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" id="calPrevMonth" type="button" aria-label="이전 달">‹</button>
+          <button class="cal-nav-btn" id="calNextMonth" type="button" aria-label="다음 달">›</button>
+        </div>
+      </div>
+      <div class="cal-weekdays" aria-hidden="true">
+        <div class="cal-wd">일</div>
+        <div class="cal-wd">월</div>
+        <div class="cal-wd">화</div>
+        <div class="cal-wd">수</div>
+        <div class="cal-wd">목</div>
+        <div class="cal-wd">금</div>
+        <div class="cal-wd">토</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-jumps" id="calJumps" aria-label="사진 있는 달 바로가기"></div>
+      <div class="cal-foot">
+        <button class="cal-foot-btn" id="calAllBtn" type="button">전체 날짜</button>
+        <button class="cal-foot-btn primary" id="calCloseBtn" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="고화질 사진 보기">
+    <div class="lb-bar">
+      <span class="lb-counter" id="lbCounter">01 / 20</span>
+      <div class="lb-actions">
+        <a class="lb-btn" id="lbDownload" download="mellow-apricot.jpg" href="#" style="text-decoration:none;">저장</a>
+        <button class="lb-btn" id="lbClose" type="button" aria-label="닫기">닫기</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-foot">
+      <span class="lb-caption" id="lbCaption"></span>
+      <div class="lb-nav">
+        <button class="lb-btn" id="lbPrev" type="button">이전</button>
+        <button class="lb-btn" id="lbNext" type="button">다음</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHOTOS = [
+      { id: "01", src: "photos/01.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "블랙 수트" },
+      { id: "02", src: "photos/02.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "레드 헤어 · 젓가락" },
+      { id: "03", src: "photos/03.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "그레이 수트" },
+      { id: "04", src: "photos/04.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "데님 재킷 무대" },
+      { id: "05", src: "photos/05.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 티셔츠 무대" },
+      { id: "06", src: "photos/06.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 수트" },
+      { id: "07", src: "photos/07.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "라이프가드" },
+      { id: "08", src: "photos/08.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "핑크 니트 · 꽃다발" },
+      { id: "09", src: "photos/09.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "블루 리본 · 춘리" },
+      { id: "10", src: "photos/10.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "체리 보닛" },
+      { id: "11", src: "photos/11.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "헬로키티" },
+      { id: "12", src: "photos/12.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "레드 레이서 I" },
+      { id: "13", src: "photos/13.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "일렉기타 무대" },
+      { id: "14", src: "photos/14.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "그레이 가디건 · 공항" },
+      { id: "15", src: "photos/15.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "레드 레이서 II" },
+      { id: "16", src: "photos/16.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "올블랙 수트 · 야외" },
+      { id: "17", src: "photos/17.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 셔츠 · 넥타이" },
+      { id: "18", src: "photos/18.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "토토로" },
+      { id: "19", src: "photos/19.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "두산 후드 집업" },
+      { id: "20", src: "photos/20.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "체크 머플러" },
+      { id: "21", src: "photos/21.jpg", cat: "outdoor", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 셔츠 · 헤드셋" },
+      { id: "22", src: "photos/22.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "차콜 티 · 퍼플 마이크 I" },
+      { id: "23", src: "photos/23.jpg", cat: "stage", date: "2026-02-05", dateNote: "정모 생일 기념", label: "차콜 티 · 퍼플 마이크 II" },
+      { id: "24", src: "photos/24.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "레드 헤어 · 토끼 귀" },
+      { id: "25", src: "photos/25.jpg", cat: "fansign", date: "2026-02-05", dateNote: "정모 생일 기념", label: "화이트 니트 · 급식판" },
+      { id: "26", src: "photos/26.jpg", cat: "fansign", date: "2022-05-01", dateNote: "원더월 팬싸인회", label: "블루 셔츠 · 꽃받침 미소" },
+      { id: "27", src: "photos/27.jpg", cat: "fansign", date: "2022-05-01", dateNote: "원더월 팬싸인회", label: "블루 셔츠 · 입술 쭉" },
+      { id: "28", src: "photos/28.jpg", cat: "fansign", date: "2022-05-01", dateNote: "원더월 팬싸인회", label: "블루 셔츠 · 볼콕" },
+      { id: "29", src: "photos/29.jpg", cat: "fansign", date: "2022-05-01", dateNote: "원더월 팬싸인회", label: "블루 셔츠 · 스파이더맨 포즈" },
+      { id: "30", src: "photos/30.jpg", cat: "fansign", date: "2022-03-07", dateNote: "사운드웨이브 팬싸인회", label: "병아리 케이프 · 리본" },
+      { id: "31", src: "photos/31.jpg", cat: "fansign", date: "2022-03-07", dateNote: "사운드웨이브 팬싸인회", label: "병아리 케이프 · 미소" },
+      { id: "32", src: "photos/32.jpg", cat: "fansign", date: "2022-03-07", dateNote: "사운드웨이브 팬싸인회", label: "그린 셔츠 · 눈인사" },
+      { id: "33", src: "photos/33.jpg", cat: "fansign", date: "2022-03-07", dateNote: "사운드웨이브 팬싸인회", label: "그린 셔츠 · 볼하트" },
+      { id: "34", src: "photos/34.jpg", cat: "fansign", date: "2022-03-07", dateNote: "사운드웨이브 팬싸인회", label: "병아리 케이프 · 4컷" },
+      { id: "35", src: "photos/35.jpg", cat: "fansign", date: "2022-03-26", dateNote: "팬싸인회", label: "그레이 후드집업 · 올려다보기" },
+      { id: "36", src: "photos/36.jpg", cat: "fansign", date: "2022-03-26", dateNote: "팬싸인회", label: "그레이 후드집업 · 볼콕" },
+      { id: "37", src: "photos/37.jpg", cat: "fansign", date: "2022-03-26", dateNote: "팬싸인회", label: "그레이 후드집업 · 옆모습" },
+      { id: "38", src: "photos/38.jpg", cat: "fansign", date: "2022-03-26", dateNote: "팬싸인회", label: "그레이 후드집업 · 미소" },
+      { id: "39", src: "photos/39.jpg", cat: "fansign", date: "2022-04-10", dateNote: "원더월 팬싸인회", label: "하트 스티커 · 인사" },
+      { id: "40", src: "photos/40.jpg", cat: "fansign", date: "2022-04-10", dateNote: "원더월 팬싸인회", label: "강아지 귀 · 꽃받침" },
+      { id: "41", src: "photos/41.jpg", cat: "fansign", date: "2022-04-10", dateNote: "원더월 팬싸인회", label: "강아지 귀 · 뾰루퉁" },
+      { id: "42", src: "photos/42.jpg", cat: "stage", date: "2022-07-17", dateNote: "시즌 썸머콘서트", label: "마린 세일러 · 무대 I" },
+      { id: "43", src: "photos/43.jpg", cat: "stage", date: "2022-07-17", dateNote: "시즌 썸머콘서트", label: "마린 세일러 · 무대 II" },
+      { id: "44", src: "photos/44.jpg", cat: "stage", date: "2022-07-17", dateNote: "시즌 썸머콘서트", label: "블루 스트라이프 · 앙코르" },
+      { id: "45", src: "photos/45.jpg", cat: "fansign", date: "2022-10-09", dateNote: "모켓샵 팬싸인회", label: "니트 베스트 · 볼콕" },
+      { id: "46", src: "photos/46.jpg", cat: "fansign", date: "2022-10-09", dateNote: "모켓샵 팬싸인회", label: "니트 베스트 · 뾰루퉁" },
+      { id: "47", src: "photos/47.jpg", cat: "outdoor", date: "2023-02-05", dateNote: "정모 생일 기념", label: "그레이 후드 · 블랙 코트" },
+      { id: "48", src: "photos/48.jpg", cat: "fansign", date: "2023-02-05", dateNote: "정모 생일 기념", label: "그린 니트 · 시나모롤 리본" },
+      { id: "49", src: "photos/49.jpg", cat: "fansign", date: "2023-02-05", dateNote: "정모 생일 기념", label: "시나모롤 귀 · 볼 하트" },
+      { id: "50", src: "photos/50.jpg", cat: "fansign", date: "2023-02-05", dateNote: "정모 생일 기념", label: "핑크 파자마 · 고양이 귀" },
+      { id: "51", src: "photos/51.jpg", cat: "stage", date: "2023-02-18", dateNote: "팬콘서트", label: "그레이 후드 · 클로즈업" },
+      { id: "52", src: "photos/52.jpg", cat: "stage", date: "2023-02-18", dateNote: "팬콘서트", label: "그레이 후드 · 엔딩" },
+      { id: "53", src: "photos/53.jpg", cat: "stage", date: "2023-02-18", dateNote: "팬콘서트", label: "그레이 후드 · 옆모습" },
+      { id: "54", src: "photos/54.jpg", cat: "stage", date: "2023-02-18", dateNote: "팬콘서트", label: "그레이 후드 · 마이크 미소" },
+      { id: "55", src: "photos/55.jpg", cat: "fansign", date: "2023-03-25", dateNote: "팬싸인회", label: "큐빅 하트 · 화이트 재킷" },
+      { id: "56", src: "photos/56.jpg", cat: "fansign", date: "2023-03-25", dateNote: "팬싸인회", label: "브라운 곰돌이 · 곰인형" },
+      { id: "57", src: "photos/57.jpg", cat: "outdoor", date: "2023-03-27", dateNote: "퇴근", label: "블랙 패딩 · 퇴근길 I" },
+      { id: "58", src: "photos/58.jpg", cat: "outdoor", date: "2023-03-27", dateNote: "퇴근", label: "블랙 패딩 · 퇴근길 II" },
+      { id: "59", src: "photos/59.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "바시티 재킷 · 벚꽃 머리핀" },
+      { id: "60", src: "photos/60.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "화이트 저지 · 벚꽃 포즈" },
+      { id: "61", src: "photos/61.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "화이트 저지 · 벚꽃 핀" },
+      { id: "62", src: "photos/62.jpg", cat: "fansign", date: "2023-04-02", dateNote: "팬싸인회", label: "바시티 재킷 · 두 손 모으기" },
+      { id: "63", src: "photos/63.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 눈감기" },
+      { id: "64", src: "photos/64.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 정면" },
+      { id: "65", src: "photos/65.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 시선 아래" },
+      { id: "66", src: "photos/66.jpg", cat: "fansign", date: "2023-04-01", dateNote: "팬싸인회", label: "레드 리본 · 사과 미소" },
+      { id: "67", src: "photos/67.jpg", cat: "stage", date: "2023-07-08", dateNote: "대만콘서트", label: "데님 재킷 · 대만콘서트" },
+      { id: "68", src: "photos/68.jpg", cat: "stage", date: "2023-07-08", dateNote: "대만콘서트", label: "블루 니트 · 머리 위 하트" },
+      { id: "69", src: "photos/69.jpg", cat: "stage", date: "2023-07-08", dateNote: "대만콘서트", label: "버건디 수트 · 대만콘서트" },
+      { id: "70", src: "photos/70.jpg", cat: "fansign", date: "2023-10-14", dateNote: "팬싸인회", label: "크림 니트 · 꽃다발" },
+      { id: "71", src: "photos/71.jpg", cat: "fansign", date: "2023-10-14", dateNote: "팬싸인회", label: "크림 니트 · 손키스" },
+      { id: "72", src: "photos/72.jpg", cat: "fansign", date: "2023-10-14", dateNote: "팬싸인회", label: "크림 니트 · 고양이 귀" },
+      { id: "73", src: "photos/73.jpg", cat: "fansign", date: "2023-10-14", dateNote: "팬싸인회", label: "크림 니트 · 미소" },
+      { id: "74", src: "photos/74.jpg", cat: "stage", date: "2025-07-13", dateNote: "콘서트", label: "블랙 티 · 인이어" },
+      { id: "75", src: "photos/75.jpg", cat: "stage", date: "2025-07-13", dateNote: "콘서트", label: "차콜 티 · 핀버튼 I" },
+      { id: "76", src: "photos/76.jpg", cat: "stage", date: "2025-07-13", dateNote: "콘서트", label: "차콜 티 · 물병" },
+      { id: "77", src: "photos/77.jpg", cat: "stage", date: "2025-07-13", dateNote: "콘서트", label: "차콜 티 · 핀버튼 II" },
+      { id: "78", src: "photos/78.jpg", cat: "stage", date: "2024-05-19", dateNote: "메가콘서트", label: "스파클 재킷 · 메가콘서트 I" },
+      { id: "79", src: "photos/79.jpg", cat: "stage", date: "2024-05-19", dateNote: "메가콘서트", label: "스파클 재킷 · 메가콘서트 II" },
+      { id: "80", src: "photos/80.jpg", cat: "stage", date: "2024-05-19", dateNote: "메가콘서트", label: "스파클 재킷 · 메가콘서트 III" },
+      { id: "81", src: "photos/81.jpg", cat: "stage", date: "2024-05-19", dateNote: "메가콘서트", label: "스파클 재킷 · 메가콘서트 IV" },
+      { id: "82", src: "photos/82.jpg", cat: "stage", date: "2024-04-06", dateNote: "팬콘서트", label: "네이비 블레이저 · 미소" },
+      { id: "83", src: "photos/83.jpg", cat: "stage", date: "2024-04-06", dateNote: "팬콘서트", label: "네이비 블레이저 · 클로즈업 I" },
+      { id: "84", src: "photos/84.jpg", cat: "stage", date: "2024-04-06", dateNote: "팬콘서트", label: "네이비 블레이저 · 옆모습" },
+      { id: "85", src: "photos/85.jpg", cat: "stage", date: "2024-04-06", dateNote: "팬콘서트", label: "네이비 블레이저 · 클로즈업 II" },
+      { id: "86", src: "photos/86.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 미소 I" },
+      { id: "87", src: "photos/87.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 올려다보기" },
+      { id: "88", src: "photos/88.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 손인사 I" },
+      { id: "89", src: "photos/89.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 가로컷 I" },
+      { id: "90", src: "photos/90.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 가로컷 II" },
+      { id: "91", src: "photos/91.jpg", cat: "stage", date: "2022-04-03", dateNote: "콘서트", label: "콘페티 엔딩 · 손인사 II" },
+      { id: "92", src: "photos/92.jpg", cat: "stage", date: "2022-02-05", dateNote: "정모 생일 기념", label: "스터드 재킷 · 무대 I" },
+      { id: "93", src: "photos/93.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", label: "사슴뿔 · 볼콕 하트" },
+      { id: "94", src: "photos/94.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-07", dateNote: "팬싸인회" }], label: "보라 베레모 · 꽃받침 I" },
+      { id: "95", src: "photos/95.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-07", dateNote: "팬싸인회" }], label: "보라 베레모 · 윙크" },
+      { id: "96", src: "photos/96.jpg", cat: "stage", date: "2022-02-05", dateNote: "정모 생일 기념", label: "스터드 재킷 · 무대 II" },
+      { id: "97", src: "photos/97.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-07", dateNote: "팬싸인회" }], label: "보라 베레모 · 꽃받침 II" },
+      { id: "98", src: "photos/98.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-07", dateNote: "팬싸인회" }], label: "보라 베레모 · 뾰루퉁" },
+      { id: "99", src: "photos/99.jpg", cat: "stage", date: "2022-02-05", dateNote: "정모 생일 기념", label: "스터드 재킷 · 무대 III" },
+      { id: "100", src: "photos/100.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", label: "곰돌이 세일러 · 주먹" },
+      { id: "101", src: "photos/101.jpg", cat: "outdoor", date: "2022-02-05", dateNote: "정모 생일 기념", label: "곰돌이 티셔츠 · 출근길" },
+      { id: "102", src: "photos/102.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", label: "네이비 니트 · 칸막이" },
+      { id: "103", src: "photos/103.jpg", cat: "outdoor", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-03-17", dateNote: "아이돌스쿨" }], label: "기타 가방 · 퇴근길" },
+      { id: "104", src: "photos/104.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", label: "마법사 망토 · 하트" },
+      { id: "105", src: "photos/105.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-06", dateNote: "원더월 팬싸인회" }], label: "나무 니트 · 양손 하트" },
+      { id: "106", src: "photos/106.jpg", cat: "fansign", date: "2022-02-05", dateNote: "정모 생일 기념", extraDates: [{ date: "2021-11-06", dateNote: "원더월 팬싸인회" }], label: "토끼 모자 · 뾰루퉁" },
+      { id: "107", src: "photos/107.jpg", cat: "outdoor", date: "2022-02-05", dateNote: "정모 생일 기념", label: "블랙 재킷 · 출근길" },
+      { id: "108", src: "photos/108.jpg", cat: "outdoor", date: "2022-02-05", dateNote: "정모 생일 기념", label: "아이보리 후드 · 출근길" },
+      { id: "109", src: "photos/109.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 옆모습 I" },
+      { id: "110", src: "photos/110.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 눈웃음" },
+      { id: "111", src: "photos/111.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "화이트 니트 · 무대 I" },
+      { id: "112", src: "photos/112.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "화이트 레이스 베스트 · 무대 I" },
+      { id: "113", src: "photos/113.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 미소" },
+      { id: "114", src: "photos/114.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 옆모습 II" },
+      { id: "115", src: "photos/115.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "화이트 레이스 베스트 · 무대 II" },
+      { id: "116", src: "photos/116.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 슬로건" },
+      { id: "117", src: "photos/117.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "베이지 점프수트 · 반쪽 하트" },
+      { id: "118", src: "photos/118.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "블루 수트 · 엔딩 포즈" },
+      { id: "119", src: "photos/119.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 뾰루퉁" },
+      { id: "120", src: "photos/120.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "화이트 레이스 베스트 · 가창" },
+      { id: "121", src: "photos/121.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "오렌지 티셔츠 · 수건 멘트" },
+      { id: "122", src: "photos/122.jpg", cat: "stage", date: "2021-11-21", dateNote: "211120–21 팬미팅", searchExtra: "2021-11-20 2021.11.20 211120 20211120 2021-11-21 2021.11.21 211121 20211121", label: "베이지 점프수트 · 원 카드" },
+      { id: "123", src: "photos/123.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "나무 니트 · 전신" },
+      { id: "124", src: "photos/124.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 I" },
+      { id: "125", src: "photos/125.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 II" },
+      { id: "126", src: "photos/126.jpg", cat: "fansign", date: "2021-11-06", dateNote: "원더월 팬싸인회", label: "아이보리 니트 · 엎드린 컷 III" },
+      { id: "127", src: "photos/127.jpg", cat: "fansign", date: "2021-11-07", dateNote: "팬싸인회", label: "스트라이프 후드 가디건 · 전신" },
+      { id: "132", src: "photos/132.jpg", cat: "fansign", date: "2021-10-30", dateNote: "팬싸인회", label: "분홍 토끼귀 · 놀란 표정" },
+      { id: "133", src: "photos/133.jpg", cat: "fansign", date: "2021-10-30", dateNote: "팬싸인회", label: "분홍 토끼귀 · 미소" },
+      { id: "134", src: "photos/134.jpg", cat: "fansign", date: "2021-10-30", dateNote: "팬싸인회", label: "분홍 토끼귀 · 목도리 컷" },
+      { id: "135", src: "photos/135.jpg", cat: "fansign", date: "2021-10-30", dateNote: "팬싸인회", label: "분홍 토끼귀 · 수줍은 눈빛" },
+      { id: "136", src: "photos/136.jpg", cat: "outdoor", date: "2021-06-10", dateNote: "영스트리트 퇴근", label: "차 안 손인사 · 퇴근길 I" },
+      { id: "137", src: "photos/137.jpg", cat: "outdoor", date: "2021-06-10", dateNote: "영스트리트 퇴근", label: "차 안 손인사 · 퇴근길 II" },
+      { id: "138", src: "photos/138.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "주디 토끼 경찰 · 당근펜 I" },
+      { id: "139", src: "photos/139.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "주디 토끼 경찰 · 눈웃음" },
+      { id: "140", src: "photos/140.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "차콜 수트 · 장미 I" },
+      { id: "141", src: "photos/141.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "차콜 수트 · 장미 눈웃음" },
+      { id: "142", src: "photos/142.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "차콜 수트 · 귀 장미" },
+      { id: "143", src: "photos/143.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "차콜 수트 · 장미 II" },
+      { id: "144", src: "photos/144.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "베레모 · 장미 뾰루퉁" },
+      { id: "145", src: "photos/145.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "차콜 수트 · 볼콕" },
+      { id: "146", src: "photos/146.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "베레모 · 볼꼬집" },
+      { id: "147", src: "photos/147.jpg", cat: "fansign", date: "2021-03-20", dateNote: "팬싸인회", label: "하얀 강아지 · 호랑이 인형 어흥" },
+      { id: "148", src: "photos/148.jpg", cat: "fansign", date: "2021-03-20", dateNote: "팬싸인회", label: "하얀 강아지 · 호랑이 인형 미소" },
+      { id: "149", src: "photos/149.jpg", cat: "fansign", date: "2021-03-20", dateNote: "팬싸인회", label: "하얀 강아지 · 학사모" },
+      { id: "150", src: "photos/150.jpg", cat: "outdoor", date: "2021-04-17", dateNote: "라자다 팬미팅", label: "화이트 플리스 · 정면" },
+      { id: "151", src: "photos/151.jpg", cat: "outdoor", date: "2021-04-17", dateNote: "라자다 팬미팅", label: "화이트 플리스 · 옆모습" },
+      { id: "152", src: "photos/152.jpg", cat: "outdoor", date: "2021-04-17", dateNote: "라자다 팬미팅", label: "화이트 플리스 · 퇴근길" },
+      { id: "153", src: "photos/153.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "바시티 재킷 · 비눗방울 I" },
+      { id: "154", src: "photos/154.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "바시티 재킷 · 비눗방울 눈웃음" },
+      { id: "155", src: "photos/155.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "바시티 재킷 · 비눗방울 II" },
+      { id: "156", src: "photos/156.jpg", cat: "fansign", date: "2021-03-21", dateNote: "팬싸인회", label: "바시티 재킷 · 비눗방울 미소" },
+      { id: "157", src: "photos/157.jpg", cat: "fansign", date: "2021-03-20", dateNote: "팬싸인회", label: "하얀 강아지 · 손모아 미소" },
+      { id: "158", src: "photos/158.jpg", cat: "fansign", date: "2021-03-20", dateNote: "팬싸인회", label: "하얀 강아지 · 손모아 윙크" },
+      { id: "159", src: "photos/159.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "토끼 인형 머리띠 · 스케치북" },
+      { id: "160", src: "photos/160.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "토끼 인형 머리띠 · 손인사" },
+      { id: "161", src: "photos/161.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "호랑이 귀 · 어흥" },
+      { id: "162", src: "photos/162.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "분홍 토끼귀 · 옆모습" },
+      { id: "163", src: "photos/163.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "호랑이 귀 · 미소" },
+      { id: "164", src: "photos/164.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "호랑이 귀 · 옆선 I" },
+      { id: "165", src: "photos/165.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "호랑이 귀 · 옆선 II" },
+      { id: "166", src: "photos/166.jpg", cat: "fansign", date: "2021-03-14", dateNote: "팬싸인회", label: "분홍 토끼귀 · 정면" },
+      { id: "167", src: "photos/167.jpg", cat: "outdoor", date: "2021-03-17", dateNote: "아이돌스쿨", label: "기타 가방 · 퇴근길 I" },
+      { id: "168", src: "photos/168.jpg", cat: "outdoor", date: "2021-03-17", dateNote: "아이돌스쿨", label: "기타 가방 · 퇴근길 II" },
+      { id: "169", src: "photos/169.jpg", cat: "outdoor", date: "2021-01-26", dateNote: "아라TV", label: "블랙 패딩 · 가방끈" },
+      { id: "170", src: "photos/170.jpg", cat: "outdoor", date: "2021-01-26", dateNote: "아라TV", label: "블랙 패딩 · 옆모습 I" },
+      { id: "171", src: "photos/171.jpg", cat: "outdoor", date: "2021-01-26", dateNote: "아라TV", label: "블랙 패딩 · 옆모습 II" },
+      { id: "172", src: "photos/172.jpg", cat: "outdoor", date: "2021-01-26", dateNote: "아라TV", label: "블랙 패딩 · 고개 숙인 컷" },
+      { id: "173", src: "photos/173.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "노르딕 니트 · 손인사" },
+      { id: "174", src: "photos/174.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 햇살 눈빛 I" },
+      { id: "175", src: "photos/175.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 전신 출근길" },
+      { id: "176", src: "photos/176.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "SBS 앞 · 90도 인사" },
+      { id: "177", src: "photos/177.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 차량 탑승" },
+      { id: "178", src: "photos/178.jpg", cat: "outdoor", date: "2021-02-09", dateNote: "최화정의 파워타임", label: "롱패딩 · 햇살 눈빛 II" },
+      { id: "179", src: "photos/179.jpg", cat: "outdoor", date: "2021-02-05", dateNote: "정모 생일 기념", label: "블랙 체인 셔츠 · 공항" },
+      { id: "180", src: "photos/180.jpg", cat: "outdoor", date: "2021-02-05", dateNote: "정모 생일 기념", label: "보라 머리 · 펩시 캔" },
+      { id: "181", src: "photos/181.jpg", cat: "fansign", date: "2021-02-05", dateNote: "정모 생일 기념", label: "장미 화관 · 하트" },
+      { id: "182", src: "photos/182.jpg", cat: "fansign", date: "2021-02-05", dateNote: "정모 생일 기념", label: "블루 후드 · 고양이 귀" },
+      { id: "183", src: "photos/183.jpg", cat: "fansign", date: "2021-02-05", dateNote: "정모 생일 기념", label: "안개꽃 화관 · 체리 스티커" },
+      { id: "184", src: "photos/184.jpg", cat: "outdoor", date: "2021-02-05", dateNote: "정모 생일 기념", label: "동글이 안경 · 차 안 손인사" },
+      { id: "185", src: "photos/185.jpg", cat: "outdoor", date: "", dateNote: "2019 · 프로듀스 X 101", searchExtra: "2019 프로듀스x 프로듀스 x 프듀", label: "베이지 셔츠 · 프리뷰" },
+      { id: "186", src: "photos/186.jpg", cat: "stage", date: "", dateNote: "2019 · 프로듀스 X 101", searchExtra: "2019 프로듀스x 프로듀스 x 프듀", label: "블루 수트 · 옆모습" },
+      { id: "187", src: "photos/187.jpg", cat: "stage", date: "", dateNote: "2019 · 프로듀스 X 101", searchExtra: "2019 프로듀스x 프로듀스 x 프듀", label: "블루 수트 · 인사" },
+      { id: "188", src: "photos/188.jpg", cat: "fansign", date: "2020-11-21", dateNote: "yes24 팬싸인회", label: "보라 터틀넥 · 주먹 쥔 손" },
+      { id: "189", src: "photos/189.jpg", cat: "fansign", date: "2020-11-21", dateNote: "yes24 팬싸인회", label: "보라 터틀넥 · 폼폼푸린" },
+      { id: "190", src: "photos/190.jpg", cat: "fansign", date: "2020-11-21", dateNote: "yes24 팬싸인회", label: "보라 터틀넥 · 시나모롤 뾰루퉁" },
+      { id: "191", src: "photos/191.jpg", cat: "fansign", date: "2020-11-21", dateNote: "yes24 팬싸인회", label: "보라 터틀넥 · 정면" },
+      { id: "192", src: "photos/192.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 토끼 귀" },
+      { id: "193", src: "photos/193.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 빨간 리본 웃음" },
+      { id: "194", src: "photos/194.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 당근 2컷" },
+      { id: "195", src: "photos/195.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 당근" },
+      { id: "196", src: "photos/196.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 빨간 리본" },
+      { id: "197", src: "photos/197.jpg", cat: "fansign", date: "2020-11-22", dateNote: "인터파크 팬싸인회", label: "네이비·아이보리 니트 · 당근 냠" },
+      { id: "198", src: "photos/198.jpg", cat: "fansign", date: "2020-11-22", dateNote: "뮤직코리아 팬싸인회", label: "뮤직코리아 · 경찰 모자 정면" },
+      { id: "199", src: "photos/199.jpg", cat: "fansign", date: "2020-11-22", dateNote: "뮤직코리아 팬싸인회", label: "뮤직코리아 · 경찰 모자 볼빵빵" },
+      { id: "200", src: "photos/200.jpg", cat: "fansign", date: "2020-11-22", dateNote: "뮤직코리아 팬싸인회", label: "뮤직코리아 · 경찰 모자 손" },
+      { id: "201", src: "photos/201.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 시나모롤 모자 미소" },
+      { id: "202", src: "photos/202.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 시나모롤 모자 옆모습" },
+      { id: "203", src: "photos/203.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 시나모롤 모자 정면" },
+      { id: "204", src: "photos/204.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 시나모롤 모자" },
+      { id: "205", src: "photos/205.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 분홍 화관" },
+      { id: "206", src: "photos/206.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 여우 귀" },
+      { id: "207", src: "photos/207.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 아이보리 니트" },
+      { id: "208", src: "photos/208.jpg", cat: "fansign", date: "2020-11-21", dateNote: "알라딘 팬싸인회", label: "알라딘 · 개구리 모자" },
+      { id: "209", src: "photos/209.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 파란 후드 귀핀" },
+      { id: "210", src: "photos/210.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 파란 후드 웃음" },
+      { id: "211", src: "photos/211.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 손가림 1" },
+      { id: "212", src: "photos/212.jpg", cat: "fansign", date: "2020-11-22", dateNote: "사운드웨이브 팬싸인회", label: "사운드웨이브 · 손가림 2" },
+      { id: "213", src: "photos/213.jpg", cat: "fansign", date: "2020-11-20", dateNote: "팬싸인회", label: "헤링본 재킷 · 여우 귀 옆모습" },
+      { id: "214", src: "photos/214.jpg", cat: "fansign", date: "2020-11-20", dateNote: "팬싸인회", label: "헤링본 재킷 · 털 귀마개" },
+      { id: "215", src: "photos/215.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 손하트 전신" },
+      { id: "216", src: "photos/216.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 손하트" },
+      { id: "217", src: "photos/217.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 꽃 화관" },
+      { id: "218", src: "photos/218.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 팔씨름 클로즈업" },
+      { id: "219", src: "photos/219.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 팔씨름" },
+      { id: "220", src: "photos/220.jpg", cat: "fansign", date: "2020-11-14", dateNote: "팬싸인회", label: "검정 가디건 · 하얀 고양이 귀" },
+      { id: "221", src: "photos/221.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 전신" },
+      { id: "222", src: "photos/222.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 레드 조명 무대 1" },
+      { id: "223", src: "photos/223.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 정면" },
+      { id: "224", src: "photos/224.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 무대 1" },
+      { id: "225", src: "photos/225.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 열창" },
+      { id: "226", src: "photos/226.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 클로즈업" },
+      { id: "227", src: "photos/227.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 레드 조명 무대 2" },
+      { id: "228", src: "photos/228.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 데님 재킷 무대 2" },
+      { id: "229", src: "photos/229.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 손인사 미소" },
+      { id: "230", src: "photos/230.jpg", cat: "stage", date: "2020-10-31", dateNote: "KMDF", label: "KMDF · 손인사" },
+      { id: "231", src: "photos/231.jpg", cat: "outdoor", date: "2020-10-12", dateNote: "브랜드대상", label: "블랙 턱시도 · 이동" },
+      { id: "232", src: "photos/232.jpg", cat: "outdoor", date: "2020-10-12", dateNote: "브랜드대상", label: "블랙 턱시도 · 보타이 정면" },
+      { id: "233", src: "photos/233.jpg", cat: "outdoor", date: "2020-10-12", dateNote: "브랜드대상", label: "블랙 턱시도 · 손인사" },
+      { id: "234", src: "photos/234.jpg", cat: "outdoor", date: "2020-10-12", dateNote: "브랜드대상", label: "블랙 턱시도 · 보타이" },
+      { id: "235", src: "photos/235.jpg", cat: "outdoor", date: "2020-09-09", dateNote: "쇼챔피언 커피차", label: "쇼챔피언 커피차 · 박수 미소" },
+      { id: "236", src: "photos/236.jpg", cat: "outdoor", date: "2020-09-09", dateNote: "쇼챔피언 커피차", label: "쇼챔피언 커피차 · 클로즈업 1" },
+      { id: "237", src: "photos/237.jpg", cat: "outdoor", date: "2020-09-09", dateNote: "쇼챔피언 커피차", label: "쇼챔피언 커피차 · 환한 미소" },
+      { id: "238", src: "photos/238.jpg", cat: "outdoor", date: "2020-09-09", dateNote: "쇼챔피언 커피차", label: "쇼챔피언 커피차 · 클로즈업 2" },
+      { id: "239", src: "photos/239.jpg", cat: "outdoor", date: "2020-08-19", dateNote: "아이돌다방", label: "네이비 니트 조끼 · 출근" },
+      { id: "240", src: "photos/240.jpg", cat: "outdoor", date: "2020-08-19", dateNote: "아이돌다방", label: "네이비 니트 조끼 · 퇴근" },
+      { id: "241", src: "photos/241.jpg", cat: "outdoor", date: "2020-07-05", dateNote: "인기가요 퇴근", label: "데님 셔츠 · 손인사" },
+      { id: "242", src: "photos/242.jpg", cat: "outdoor", date: "2020-07-05", dateNote: "인기가요 퇴근", label: "데님 셔츠 · 클로즈업" },
+      { id: "243", src: "photos/243.jpg", cat: "outdoor", date: "2020-06-24", dateNote: "쇼챔피언 퇴근길라이브", label: "보라머리 · 커피 1" },
+      { id: "244", src: "photos/244.jpg", cat: "outdoor", date: "2020-06-24", dateNote: "쇼챔피언 퇴근길라이브", label: "보라머리 · 커피 2" },
+      { id: "245", src: "photos/245.jpg", cat: "outdoor", date: "2020-06-24", dateNote: "쇼챔피언 퇴근길라이브", label: "보라머리 · 빨대" },
+      { id: "246", src: "photos/246.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 블루퍼플 헤어 1" },
+      { id: "247", src: "photos/247.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 블루퍼플 헤어 2" },
+      { id: "248", src: "photos/248.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 옆모습 1" },
+      { id: "249", src: "photos/249.jpg", cat: "outdoor", date: "2020-04-27", dateNote: "아라TV", label: "아라TV · 옆모습 2" }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const countBadge = document.getElementById("countBadge");
+    const pills = document.querySelectorAll(".pill[data-cat]");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const datePickerBtn = document.getElementById("datePickerBtn");
+    const datePickerLabel = document.getElementById("datePickerLabel");
+    const dateResetBtn = document.getElementById("dateResetBtn");
+    const calBackdrop = document.getElementById("calBackdrop");
+    const calYearSelect = document.getElementById("calYearSelect");
+    const calMonthSelect = document.getElementById("calMonthSelect");
+    const calPrevMonth = document.getElementById("calPrevMonth");
+    const calNextMonth = document.getElementById("calNextMonth");
+    const calGrid = document.getElementById("calGrid");
+    const calJumps = document.getElementById("calJumps");
+    const calAllBtn = document.getElementById("calAllBtn");
+    const calCloseBtn = document.getElementById("calCloseBtn");
+    const gridBtn = document.getElementById("gridBtn");
+    const singleBtn = document.getElementById("singleBtn");
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCounter = document.getElementById("lbCounter");
+    const lbCaption = document.getElementById("lbCaption");
+    const lbDownload = document.getElementById("lbDownload");
+    const lbClose = document.getElementById("lbClose");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+    const lbStage = document.getElementById("lbStage");
+
+    let currentCat = "all";
+    let currentDate = "all";
+    if (location.hash && location.hash.startsWith("#date=")) {
+      const hDate = location.hash.slice(6).trim();
+      if (PHOTOS.some(p => p.date === hDate)) {
+        currentDate = hDate;
+      }
+    }
+    let currentQuery = "";
+    let filtered = [];
+    let lbIndex = 0;
+
+    const CAT_TEXT = {
+      stage: "무대",
+      fansign: "팬싸 이벤트",
+      outdoor: "공항 야외"
+    };
+
+    function matchesQuery(p, q) {
+      if (!q) return true;
+      const normQ = q.toLowerCase().replace(/\s+/g, "");
+      const dotDate = formatDotDate(p.date);
+      const yymmdd = p.date ? p.date.replace(/-/g, "").slice(2) : "";
+      const yyyymmdd = p.date ? p.date.replace(/-/g, "") : "";
+      const extraHay = (p.extraDates || []).map(ed => [
+        ed.date,
+        formatDotDate(ed.date),
+        ed.date.replace(/-/g, "").slice(2),
+        ed.date.replace(/-/g, ""),
+        ed.dateNote || ""
+      ].join(" ")).join(" ");
+      const hay = [
+        "#" + p.id,
+        p.id,
+        p.label,
+        p.date,
+        dotDate,
+        yymmdd,
+        yyyymmdd,
+        p.dateNote,
+        p.searchExtra || "",
+        extraHay,
+        CAT_TEXT[p.cat] || ""
+      ].join(" ").toLowerCase().replace(/\s+/g, "");
+      return hay.includes(normQ);
+    }
+
+    const latestDated = PHOTOS.map(p => p.date).filter(Boolean).sort().pop() || "2026-02-05";
+    let calYear = Number(latestDated.slice(0, 4));
+    let calMonth = Number(latestDated.slice(5, 7)) - 1;
+
+    function formatDotDate(iso) {
+      return iso ? iso.replace(/-/g, ".") : "";
+    }
+
+    function getDateCounts() {
+      const map = new Map();
+      PHOTOS.forEach(p => {
+        if (p.date) map.set(p.date, (map.get(p.date) || 0) + 1);
+        (p.extraDates || []).forEach(ed => {
+          if (ed.date) map.set(ed.date, (map.get(ed.date) || 0) + 1);
+        });
+      });
+      return map;
+    }
+
+    function updateDateButton() {
+      if (currentDate === "all") {
+        datePickerLabel.textContent = "달력으로 날짜 선택";
+        datePickerBtn.classList.remove("has-filter");
+        dateResetBtn.classList.remove("show");
+      } else {
+        datePickerLabel.textContent = formatDotDate(currentDate);
+        datePickerBtn.classList.add("has-filter");
+        dateResetBtn.classList.add("show");
+      }
+    }
+
+    function populateCalSelects() {
+      const years = PHOTOS.map(p => p.date ? Number(p.date.slice(0, 4)) : 2026);
+      const minYear = Math.min(2020, ...years);
+      const maxYear = Math.max(2026, ...years);
+
+      calYearSelect.textContent = "";
+      for (let y = maxYear; y >= minYear; y--) {
+        const opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = y + "년";
+        calYearSelect.appendChild(opt);
+      }
+
+      calMonthSelect.textContent = "";
+      for (let m = 0; m < 12; m++) {
+        const opt = document.createElement("option");
+        opt.value = String(m);
+        opt.textContent = (m + 1) + "월";
+        calMonthSelect.appendChild(opt);
+      }
+    }
+    populateCalSelects();
+
+    function renderCalendarJumps() {
+      const monthCounts = new Map();
+      PHOTOS.forEach(p => {
+        if (!p.date) return;
+        const ym = p.date.slice(0, 7);
+        monthCounts.set(ym, (monthCounts.get(ym) || 0) + 1);
+      });
+      const sorted = Array.from(monthCounts.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+      calJumps.textContent = "";
+      sorted.forEach(([ym, cnt]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const curYm = calYear + "-" + String(calMonth + 1).padStart(2, "0");
+        btn.className = "cal-jump" + (curYm === ym ? " active" : "");
+        btn.textContent = ym.replace("-", ".") + " (" + cnt + ")";
+        btn.addEventListener("click", () => {
+          calYear = Number(ym.slice(0, 4));
+          calMonth = Number(ym.slice(5, 7)) - 1;
+          renderCalendar();
+        });
+        calJumps.appendChild(btn);
+      });
+    }
+
+    function renderCalendar() {
+      const counts = getDateCounts();
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      calYearSelect.value = String(calYear);
+      calMonthSelect.value = String(calMonth);
+      renderCalendarJumps();
+      calGrid.textContent = "";
+
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement("div");
+        calGrid.appendChild(blank);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = calYear + "-" + String(calMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+        const count = counts.get(iso) || 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day";
+
+        const num = document.createElement("span");
+        num.textContent = String(d);
+        btn.appendChild(num);
+
+        if (count > 0) {
+          btn.classList.add("has-photos");
+          if (currentDate === iso) btn.classList.add("selected");
+          const dot = document.createElement("span");
+          dot.className = "cal-dot";
+          dot.textContent = count + "장";
+          btn.appendChild(dot);
+          btn.addEventListener("click", () => {
+            currentDate = iso;
+            closeCalendar();
+            render();
+          });
+        } else {
+          btn.disabled = true;
+        }
+
+        calGrid.appendChild(btn);
+      }
+    }
+
+    function openCalendar() {
+      renderCalendar();
+      calBackdrop.classList.add("open");
+      datePickerBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeCalendar() {
+      calBackdrop.classList.remove("open");
+      datePickerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    datePickerBtn.addEventListener("click", openCalendar);
+    dateResetBtn.addEventListener("click", () => {
+      currentDate = "all";
+      render();
+    });
+    calAllBtn.addEventListener("click", () => {
+      currentDate = "all";
+      closeCalendar();
+      render();
+    });
+    calCloseBtn.addEventListener("click", closeCalendar);
+    calBackdrop.addEventListener("click", (e) => {
+      if (e.target === calBackdrop) closeCalendar();
+    });
+    calYearSelect.addEventListener("change", () => {
+      calYear = Number(calYearSelect.value);
+      renderCalendar();
+    });
+    calMonthSelect.addEventListener("change", () => {
+      calMonth = Number(calMonthSelect.value);
+      renderCalendar();
+    });
+    calPrevMonth.addEventListener("click", () => {
+      calMonth -= 1;
+      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+      renderCalendar();
+    });
+    calNextMonth.addEventListener("click", () => {
+      calMonth += 1;
+      if (calMonth > 11) { calMonth = 0; calYear += 1; }
+      renderCalendar();
+    });
+
+    searchInput.addEventListener("input", () => {
+      currentQuery = searchInput.value.trim();
+      searchClear.classList.toggle("show", currentQuery.length > 0);
+      render();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      currentQuery = "";
+      searchClear.classList.remove("show");
+      render();
+      searchInput.focus();
+    });
+
+    function render() {
+      updateDateButton();
+
+      const list = PHOTOS.filter(p => {
+        const catOk = currentCat === "all" || p.cat === currentCat;
+        const allDates = [p.date || "undated", ...((p.extraDates || []).map(ed => ed.date))];
+        const dateOk = currentDate === "all" || allDates.includes(currentDate);
+        const queryOk = matchesQuery(p, currentQuery);
+        return catOk && dateOk && queryOk;
+      });
+
+      const groupsMap = new Map();
+      list.forEach(item => {
+        const placements = [{ dateKey: item.date || "undated", key: (item.date || "undated") + "||" + (item.dateNote || ""), date: item.date, note: item.dateNote }];
+        (item.extraDates || []).forEach(ed => {
+          placements.push({ dateKey: ed.date, key: ed.date + "||" + (ed.dateNote || ""), date: ed.date, note: ed.dateNote });
+        });
+        placements.forEach(pl => {
+          if (currentDate !== "all" && pl.dateKey !== currentDate) return;
+          if (!groupsMap.has(pl.key)) {
+            groupsMap.set(pl.key, { key: pl.dateKey, date: pl.date, note: pl.note, items: [] });
+          }
+          groupsMap.get(pl.key).items.push(item);
+        });
+      });
+
+      const groups = Array.from(groupsMap.values()).sort((a, b) => {
+        if (a.key === "undated") return 1;
+        if (b.key === "undated") return -1;
+        return b.date.localeCompare(a.date);
+      });
+
+      filtered = [];
+      groups.forEach(g => g.items.forEach(item => filtered.push(item)));
+
+      countBadge.textContent = filtered.length + " PHOTOS";
+      gallery.textContent = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "조건에 맞는 사진이 없어요. 다른 날짜나 키워드로 찾아보세요.";
+        gallery.appendChild(empty);
+        return;
+      }
+
+      let globalIdx = 0;
+      groups.forEach(group => {
+        const section = document.createElement("section");
+        section.className = "date-group";
+
+        const head = document.createElement("div");
+        head.className = "date-group-head";
+
+        const title = document.createElement("h2");
+        title.className = "date-group-title";
+        if (group.key === "undated") {
+          const code = document.createElement("span");
+          code.className = "date-group-code";
+          code.textContent = "날짜 미정";
+          title.appendChild(code);
+          if (group.note) {
+            const noteSpan = document.createElement("span");
+            noteSpan.textContent = group.note;
+            title.appendChild(noteSpan);
+          }
+        } else {
+          const code = document.createElement("span");
+          code.className = "date-group-code";
+          code.textContent = formatDotDate(group.date);
+          title.appendChild(code);
+          if (group.note) {
+            const noteSpan = document.createElement("span");
+            noteSpan.textContent = group.note;
+            title.appendChild(noteSpan);
+          }
+        }
+
+        const count = document.createElement("span");
+        count.className = "date-group-count";
+        count.textContent = group.items.length + "장";
+
+        head.appendChild(title);
+        head.appendChild(count);
+        section.appendChild(head);
+
+        const grid = document.createElement("div");
+        grid.className = "gallery";
+
+        group.items.forEach(item => {
+          const myIdx = globalIdx++;
+          const fig = document.createElement("figure");
+          fig.className = "frame";
+          fig.tabIndex = 0;
+
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.alt = "정모 " + item.label;
+          img.loading = "lazy";
+          img.decoding = "async";
+
+          const meta = document.createElement("figcaption");
+          meta.className = "frame-meta";
+
+          const left = document.createElement("div");
+          left.className = "frame-meta-left";
+
+          const num = document.createElement("span");
+          num.className = "frame-num";
+          num.textContent = "#" + item.id;
+
+          const label = document.createElement("span");
+          label.className = "frame-label";
+          label.textContent = item.label;
+
+          left.appendChild(num);
+          left.appendChild(label);
+          meta.appendChild(left);
+
+          if (item.date) {
+            const dateSpan = document.createElement("span");
+            dateSpan.className = "frame-date";
+            dateSpan.textContent = formatDotDate(item.date);
+            meta.appendChild(dateSpan);
+          }
+
+          fig.appendChild(img);
+          fig.appendChild(meta);
+
+          fig.addEventListener("click", () => openLightbox(myIdx));
+          fig.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(myIdx);
+            }
+          });
+
+          grid.appendChild(fig);
+        });
+
+        section.appendChild(grid);
+        gallery.appendChild(section);
+      });
+    }
+
+    function openLightbox(idx) {
+      lbIndex = idx;
+      updateLightbox();
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function updateLightbox() {
+      const item = filtered[lbIndex];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbImg.decoding = "async";
+      lbDownload.href = item.src;
+      lbDownload.download = "mellow-apricot-" + item.id + ".jpg";
+      lbImg.alt = "정모 " + item.label;
+      lbCounter.textContent = String(lbIndex + 1).padStart(2, "0") + " / " + String(filtered.length).padStart(2, "0");
+      lbCaption.textContent = "#" + item.id + " · " + item.label + (item.date ? " · " + formatDotDate(item.date) : "");
+    }
+
+    lbDownload.addEventListener("click", (e) => {
+      const item = filtered[lbIndex];
+      if (!item) { e.preventDefault(); return; }
+      lbDownload.href = item.src;
+      lbDownload.download = "mellow-apricot-" + item.id + ".jpg";
+    });
+
+    function step(delta) {
+      if (!filtered.length) return;
+      lbIndex = (lbIndex + delta + filtered.length) % filtered.length;
+      updateLightbox();
+    }
+
+    pills.forEach(btn => {
+      btn.addEventListener("click", () => {
+        pills.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        currentCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    gridBtn.addEventListener("click", () => {
+      gallery.classList.remove("single");
+      gridBtn.classList.add("active");
+      singleBtn.classList.remove("active");
+    });
+
+    singleBtn.addEventListener("click", () => {
+      gallery.classList.add("single");
+      singleBtn.classList.add("active");
+      gridBtn.classList.remove("active");
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", () => step(-1));
+    lbNext.addEventListener("click", () => step(1));
+
+    lbStage.addEventListener("click", (e) => {
+      if (e.target === lbStage) closeLightbox();
+    });
+
+    let touchStartX = 0;
+    lbStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lbStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+
+    render();
+  </script>
+</body>
+</html>
