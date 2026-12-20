@@ -1476,6 +1476,277 @@
       margin: 0 0 20px;
       line-height: 1.7;
     }
+
+    /* Projects view */
+    .projects-view {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2px 0 24px;
+    }
+
+    .pj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pj-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .pj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px 10px;
+    }
+
+    .pj-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .pj-cat-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .pj-cover {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: block;
+      width: 100%;
+      background: var(--bg-soft);
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .pj-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 560px;
+      object-fit: contain;
+      background: var(--bg-soft);
+    }
+
+    .pj-imgcount {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(20, 14, 10, 0.72);
+      border-radius: 6px;
+      padding: 3px 7px;
+    }
+
+    .pj-body {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pj-title {
+      margin: 0;
+      font-family: 'Bodoni Moda', 'Hahmlet', serif;
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .pj-sub {
+      margin: -5px 0 0;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .pj-sum {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pj-sum li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .pj-sum li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .pj-thumbs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .pj-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pj-thumb {
+      appearance: none;
+      border: 1px solid var(--line);
+      padding: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      width: 58px;
+      height: 58px;
+      flex: 0 0 auto;
+      background: var(--bg-soft);
+      cursor: zoom-in;
+    }
+
+    .pj-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pj-more {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .pj-more summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+    }
+
+    .pj-more summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pj-more summary::after {
+      content: "▾";
+      font-size: 11px;
+      margin-left: auto;
+      transition: transform 0.15s ease;
+    }
+
+    .pj-more[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .pj-more ul {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pj-more li a {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 7px 2px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .pj-more li a:active {
+      background: var(--bg-soft);
+    }
+
+    .pj-more-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .pj-xlink {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 34px;
+    }
+
+    .pj-xlink:active {
+      background: var(--accent-soft);
+    }
+
+    .lb-foot.pj-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .lb-foot.pj-foot .lb-caption {
+      line-height: 1.45;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .lb-foot.pj-foot .lb-nav .lb-btn {
+      flex: 1;
+    }
   </style>
 </head>
 <body>
@@ -1615,11 +1886,32 @@
       <div class="pv-hint" id="vidHint" hidden></div>
     </section>
 
-    <section class="coming-view" id="projectsView" hidden aria-label="프로젝트">
-      <div class="coming-kicker">MELLOW APRICOT · PROJECTS</div>
-      <h2 class="coming-title">프로젝트</h2>
-      <p class="coming-desc">프로젝트 페이지는 다음 단계에서 준비하고 있어요.</p>
-      <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
+    <section class="projects-view" id="projectsView" hidden aria-label="프로젝트">
+      <div class="pv-top">
+        <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
+        <span class="gallery-title" id="pjTitle">프로젝트</span>
+      </div>
+      <p class="vid-lead">X <b>@Mellowapricot_9</b>가 함께한 정모 팬 프로젝트 공지(생일카페 · 슬로건·우치와 · 캘린더·시즌그리팅 등)를 모아 두었어요. 공지 이미지는 크게 보고 <b>저장</b>할 수 있고, 관련 공지와 해외 G.O 안내도 카드 안에서 이어져요.</p>
+      <div class="pv-search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="search-input" id="pjSearchInput" type="search" placeholder="연도(2026) · 날짜(202602, 02.05) · 키워드 검색" aria-label="프로젝트 연도, 날짜, 키워드 검색" />
+          <button class="search-clear" id="pjSearchClear" type="button" aria-label="프로젝트 검색어 지우기">×</button>
+        </div>
+      </div>
+      <div class="vid-filters" id="pjFilters" role="tablist" aria-label="프로젝트 분류">
+        <button class="vid-pill active" type="button" role="tab" aria-selected="true" data-cat="all">전체 <span class="vid-pill-count" id="pjCountAll"></span></button>
+        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="birthday">생일카페 <span class="vid-pill-count" id="pjCountBirthday"></span></button>
+        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="cheering">슬로건·우치와 <span class="vid-pill-count" id="pjCountCheering"></span></button>
+        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="calendar">캘린더·시즌그리팅 <span class="vid-pill-count" id="pjCountCalendar"></span></button>
+        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="goods">기타 굿즈 <span class="vid-pill-count" id="pjCountGoods"></span></button>
+      </div>
+      <div class="pv-result-head" id="pjResultHead">
+        <h2 class="date-group-title" id="pjResultTitle">전체 프로젝트</h2>
+        <span class="date-group-count" id="pjResultCount"></span>
+      </div>
+      <div class="pj-list" id="pjList"></div>
+      <div class="pv-hint" id="pjHint" hidden></div>
     </section>
   </div>
 
@@ -1693,6 +1985,27 @@
       <div class="vm-nav">
         <button class="lb-btn" id="vmPrev" type="button">이전</button>
         <button class="lb-btn" id="vmNext" type="button">다음</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="projectModal" role="dialog" aria-modal="true" aria-label="프로젝트 공지 이미지 보기">
+    <div class="lb-bar">
+      <span class="lb-counter" id="pmCounter"></span>
+      <div class="lb-actions">
+        <a class="lb-btn" id="pmSave" download href="#" style="text-decoration:none;">저장</a>
+        <a class="lb-btn" id="pmXLink" href="#" target="_blank" rel="noopener noreferrer">X 원문</a>
+        <button class="lb-btn" id="pmClose" type="button" aria-label="닫기">닫기</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="pmStage">
+      <img id="pmImg" src="" alt="" />
+    </div>
+    <div class="lb-foot pj-foot">
+      <span class="lb-caption" id="pmCaption"></span>
+      <div class="lb-nav">
+        <button class="lb-btn" id="pmPrev" type="button">이전</button>
+        <button class="lb-btn" id="pmNext" type="button">다음</button>
       </div>
     </div>
   </div>
@@ -2019,6 +2332,31 @@
     const vidGallery = document.getElementById("vidGallery");
     const vidHint = document.getElementById("vidHint");
 
+    const pjTitle = document.getElementById("pjTitle");
+    const pjSearchInput = document.getElementById("pjSearchInput");
+    const pjSearchClear = document.getElementById("pjSearchClear");
+    const pjFilterBtns = document.querySelectorAll(".vid-pill[data-cat]");
+    const pjCountAll = document.getElementById("pjCountAll");
+    const pjCountBirthday = document.getElementById("pjCountBirthday");
+    const pjCountCheering = document.getElementById("pjCountCheering");
+    const pjCountCalendar = document.getElementById("pjCountCalendar");
+    const pjCountGoods = document.getElementById("pjCountGoods");
+    const pjResultTitle = document.getElementById("pjResultTitle");
+    const pjResultCount = document.getElementById("pjResultCount");
+    const pjList = document.getElementById("pjList");
+    const pjHint = document.getElementById("pjHint");
+
+    const projectModal = document.getElementById("projectModal");
+    const pmCounter = document.getElementById("pmCounter");
+    const pmImg = document.getElementById("pmImg");
+    const pmCaption = document.getElementById("pmCaption");
+    const pmSave = document.getElementById("pmSave");
+    const pmXLink = document.getElementById("pmXLink");
+    const pmClose = document.getElementById("pmClose");
+    const pmPrev = document.getElementById("pmPrev");
+    const pmNext = document.getElementById("pmNext");
+    const pmStage = document.getElementById("pmStage");
+
     const videoModal = document.getElementById("videoModal");
     const vmVideo = document.getElementById("vmVideo");
     const vmCounter = document.getElementById("vmCounter");
@@ -2090,6 +2428,19 @@
         views: v.v
       }))
     ];
+    const PROJECT_DATA = [{"id":"2026-12-kit","cat":"cheering","date":"2026-12-10","title":"2026 CRAVITY JUNGMO CHEERING KIT — 크리스마스 팬파티 현장 수령 예약","sub":"tooth fairy ver. / hoodie ver. / 재고판매","sum":["기간 · 12/10 ~ 12/15","수령 · 택배 / 현장수령 (주문수량 맞춰 추가제작 · 현장 판매 없음)","구성 · tooth fairy ver. / hoodie ver. / 재고판매"],"main":"https://x.com/Mellowapricot_9/status/2131039869610996205","imgs":[{"s":"projects/2026-12-kit/01.jpg","w":1391,"h":1600,"l":"키트 공지 이미지 (10/27 원 공지)"},{"s":"projects/2026-12-kit/02.jpg","w":1391,"h":1600,"l":"키트 공지 이미지 (10/27 원 공지)"}],"posts":[{"l":"메인 공지 — 크리스마스 팬파티 현장 수령 예약","u":"https://x.com/Mellowapricot_9/status/2131039869610996205"},{"l":"12/15 마감 임박 안내","u":"https://x.com/Mellowapricot_9/status/2132834810662150593"}]},{"id":"2026-10-kit","cat":"cheering","date":"2026-10-27","title":"2026 CRAVITY JUNGMO CHEERING KIT — tooth fairy / hoodie","sub":"우치와 / 슬로건 / 미니우치와","sum":["기간 · 10/27 ~ 11/1 11:59pm","구성 · tooth fairy ver. / hoodie ver. / 재고판매","수령 · 택배 / 현장수령 · RT 추첨 1명 택 1"],"main":"https://x.com/Mellowapricot_9/status/2115045795011682380","imgs":[{"s":"projects/2026-10-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"},{"s":"projects/2026-10-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"}],"posts":[{"l":"메인 공지 (10/27)","u":"https://x.com/Mellowapricot_9/status/2115045795011682380"},{"l":"11/1 입금 마감 안내","u":"https://x.com/Mellowapricot_9/status/2116789823428321521"},{"l":"11/25 슬로건 카드결제 거래종료 안내","u":"https://x.com/Mellowapricot_9/status/2125450078731256284"}]},{"id":"2026-01-kit","cat":"cheering","date":"2026-01-20","title":"2026 CRAVITY JUNGMO CHEERING KIT — 만두우치와 / 만두건 / 구셀럽건","sub":"만두우치와 / 만두건 / 구셀럽건","sum":["기간 · 01/20 ~ 01/25 11:59pm","구성 · 만두우치와 / 만두건 / 구셀럽건","수령 · 2월 초 예정 / 현장수령 · RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/2013591183935840387","imgs":[{"s":"projects/2026-01-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"},{"s":"projects/2026-01-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"}],"posts":[{"l":"메인 공지 (1/20)","u":"https://x.com/Mellowapricot_9/status/2013591183935840387"}]},{"id":"2026-day-cafe","cat":"birthday","date":"2026-01-09","title":"2026 JUNGMO DAY CAFE EVENT — BAD TOFU RECIPE","sub":"말랑두부정모 만드는법 · 니나니노카페 @peepeep_mogu","sum":["기간 · 2/5 ~ 2/7 (8일 오전 디피 나눔)","장소 · 니나니노카페","2/5 2시 오픈 · 선착특전은 2시 이용객부터","굿즈 & 액자 통판 · 2/18 ~ 2/25"],"main":"https://x.com/Mellowapricot_9/status/2009491691204644965","imgs":[{"s":"projects/2026-day-cafe/01.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/02.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/03.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/04.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/05.jpg","w":768,"h":1024,"l":"2/4 진행 안내"},{"s":"projects/2026-day-cafe/06.jpg","w":1136,"h":1600,"l":"2/4 진행 안내"}],"posts":[{"l":"메인 공지 (1/9)","u":"https://x.com/Mellowapricot_9/status/2009491691204644965"},{"l":"특전 & 럭키드로우 (1/29)","u":"https://x.com/Mellowapricot_9/status/2016831207393395045"},{"l":"2/4 진행 안내","u":"https://x.com/Mellowapricot_9/status/2019044743179874622"},{"l":"굿즈 & 액자 통판 (2/18)","u":"https://x.com/Mellowapricot_9/status/2024041082380603511"}]},{"id":"2025-kit-jun","cat":"cheering","date":"2025-06-30","title":"2025 CRAVITY JUNGMO CHEERING KIT — 체리 모치와 / 체리건 / 구인턴건","sub":"체리 모치와 / 체리건 / 구인턴건","sum":["기간 · 6/30 ~ 7/2","구성 · 체리 모치와 / 체리건 / 구인턴건","수령 · 7월 9~10일 예정 / 현장수령","RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/1939690510240932109","imgs":[{"s":"projects/2025-kit-jun/01.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"},{"s":"projects/2025-kit-jun/02.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"}],"posts":[{"l":"메인 공지 (6/30)","u":"https://x.com/Mellowapricot_9/status/1939690510240932109"}]},{"id":"2025-motakuday","cat":"birthday","date":"2025-01-25","title":"2025 JUNGMO Birthday Cartoon Cafe — 모타쿠 발동 (もたく はつどう)","sub":"만화카페 딩굴딩굴 알타미라 · @motakuday","sum":["기간 · 2/5 ~ 2/7","장소 · 만화카페 딩굴딩굴 알타미라","이벤트 · 럭키드로우 / 해시태그 이벤트 / 모랑단 버킷 리스트","굿즈 & 액자 통판 · 02.18 ~ 02.25"],"main":"https://x.com/motakuday/status/1882805576503283987","imgs":[{"s":"projects/2025-motakuday/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/03.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/04.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/05.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/06.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/07.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/08.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/09.jpg","w":1599,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/10.jpg","w":1200,"h":1600,"l":"시크릿 럭키 선물 안내 (2/5)"},{"s":"projects/2025-motakuday/11.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"},{"s":"projects/2025-motakuday/12.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"}],"posts":[{"l":"메인 공지 (1/25) — @motakuday","u":"https://x.com/motakuday/status/1882805576503283987"},{"l":"이벤트 및 럭키드로우 안내 (2/3)","u":"https://x.com/motakuday/status/1886414350824726794"},{"l":"카페 오픈 공지 (2/5)","u":"https://x.com/motakuday/status/1886963547282022608"},{"l":"모랑단 버킷 리스트 (2/5)","u":"https://x.com/motakuday/status/1886964682386440397"},{"l":"시크릿 럭키 선물 안내 (2/5)","u":"https://x.com/motakuday/status/1886966317003235404"},{"l":"럭키드로우 시간 연장 (2/6)","u":"https://x.com/motakuday/status/1887429725062373774"},{"l":"잔여 액자·포스터 나눔 (2/7)","u":"https://x.com/motakuday/status/1887798389527777447"},{"l":"만화책 럭키 선물 발송 (2/14)","u":"https://x.com/motakuday/status/1890322668395852042"},{"l":"해시태그 이벤트 당첨 (2/17)","u":"https://x.com/motakuday/status/1891475927093166320"},{"l":"굿즈 & 액자 통판 안내 (2/18)","u":"https://x.com/motakuday/status/1891815413719445693"},{"l":"주문 마감 하루 전 (2/24)","u":"https://x.com/motakuday/status/1893986134750888212"}]},{"id":"2024-kit-aug","cat":"cheering","date":"2024-08-22","title":"2024 CRAVITY JUNGMO CHEERING KIT — 하트 모치와 / 벚꽃건·메가건·모린이건","sub":"하트 모치와 / 벚꽃건 / 메가건 / 모린이건","sum":["기간 · 08/22 ~ 09/01 11:59pm","구성 · 하트 모치와 / 벚꽃건 / 메가건 / 모린이건","수령 · 9월 넷째주 예정 / 현장수령","일본·홍콩·타이베이 현장구매 사전예약 (10/3)"],"main":"https://x.com/Mellowapricot_9/status/1826545041286037625","imgs":[{"s":"projects/2024-kit-aug/01.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/02.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/03.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/04.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/05.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/06.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/07.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/08.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"}],"posts":[{"l":"메인 공지 (8/22)","u":"https://x.com/Mellowapricot_9/status/1826545041286037625"},{"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)","u":"https://x.com/Mellowapricot_9/status/1841714608769532250"}]},{"id":"2024-kit-mar","cat":"cheering","date":"2024-03-14","title":"2024 CRAVITY JUNGMO CHEERING KIT — 볼따구 / 시나모 ver.","sub":"볼따구 / 시나모 ver.","sum":["기간 · 03/14 ~ 03/22 11:59pm","구성 · 볼따구 / 시나모 ver.","수령 · 4월 초 예정 / 현장수령","해외 G.O — 인도네시아 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1768207867541402105","imgs":[{"s":"projects/2024-kit-mar/01.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"},{"s":"projects/2024-kit-mar/02.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"}],"posts":[{"l":"메인 공지 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768207867541402105"},{"l":"생일카페 가챠 슬로건 구매권 안내 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768209294649180609"},{"l":"G.O LIST (3/18)","u":"https://x.com/Mellowapricot_9/status/1769658545602183626"},{"l":"입금 마감 안내 (3/22)","u":"https://x.com/Mellowapricot_9/status/1771084879012204717"},{"l":"RT 이벤트 당첨 (3/25)","u":"https://x.com/Mellowapricot_9/status/1772120124390306054"}]},{"id":"2024-day-cafe","cat":"birthday","date":"2024-01-25","title":"2024 JUNGMO DAY CAFE — 사랑해 생일축하해 뿅","sub":"카페 헤르츠 · @9hada0205","sum":["기간 · 240203 ~ 240205 (2/5 마감 17:00)","장소 · 카페 헤르츠","특전 & 가챠 · 포토 프레임 · 띠부띠부씰 · 아크릴 액자","생일 카페 특전 & 액자 통판 · 02.16 ~ 02.19"],"main":"https://x.com/Mellowapricot_9/status/1750473014188409007","imgs":[{"s":"projects/2024-day-cafe/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/03.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/04.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/05.jpg","w":1132,"h":1600,"l":"포토 프레임 PREVIEW (2/1)"},{"s":"projects/2024-day-cafe/06.jpg","w":1282,"h":1600,"l":"온라인 키링 가챠 — @9hada0205 (2/5)"},{"s":"projects/2024-day-cafe/07.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/10.jpg","w":1500,"h":1334,"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)"}],"posts":[{"l":"메인 공지 (1/25)","u":"https://x.com/Mellowapricot_9/status/1750473014188409007"},{"l":"특전 & 가챠 PREVIEW (1/29)","u":"https://x.com/Mellowapricot_9/status/1752000123977228506"},{"l":"포토 프레임 PREVIEW (2/1)","u":"https://x.com/Mellowapricot_9/status/1753014266364559683"},{"l":"운영 시간 안내 (2/2)","u":"https://x.com/Mellowapricot_9/status/1753425504135471430"},{"l":"온라인 키링 가챠 — @9hada0205 (2/5)","u":"https://x.com/9hada0205/status/1754368746368741476"},{"l":"생일 카페 특전 & 액자 통판 (2/16)","u":"https://x.com/Mellowapricot_9/status/1758483036528951470"},{"l":"입금 마감 안내 (2/19)","u":"https://x.com/Mellowapricot_9/status/1759561412047994983"},{"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)","u":"https://x.com/Mellowapricot_9/status/1760232636923146711"},{"l":"띠부띠부씰 구매 안내 (2/23)","u":"https://x.com/Mellowapricot_9/status/1760921844599898553"},{"l":"입금 마감 안내 (2/24)","u":"https://x.com/Mellowapricot_9/status/1761387448935018821"}]},{"id":"2024-season-greeting","cat":"calendar","date":"2023-11-20","title":"2024 Season's Greeting for Cravity Jungmo — 모짱이의 버킷리스트","sub":"모짱이의 버킷리스트 💭","sum":["기간 · 11/20 21:00 ~ 11/29 23:59 (추가입금 12/2까지)","배송 · 12월 말 예정","럭키넘버 특전 · 재고판매 1/3 ~ 소진 시"],"main":"https://x.com/Mellowapricot_9/status/1726536240953262178","imgs":[{"s":"projects/2024-season-greeting/01.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/02.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/03.jpg","w":1000,"h":949,"l":"럭키넘버 당첨자 (11/30)"},{"s":"projects/2024-season-greeting/04.jpg","w":1131,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"},{"s":"projects/2024-season-greeting/05.jpg","w":1600,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"}],"posts":[{"l":"메인 공지 (11/20)","u":"https://x.com/Mellowapricot_9/status/1726536240953262178"},{"l":"럭키넘버 당첨자 (11/30)","u":"https://x.com/Mellowapricot_9/status/1730207158716055759"},{"l":"추가입금 · 폼 마감 연장 (12/1)","u":"https://x.com/Mellowapricot_9/status/1730558842369691853"},{"l":"RT 이벤트 당첨 (12/20)","u":"https://x.com/Mellowapricot_9/status/1737326753134395529"},{"l":"출고 완료 (1/2)","u":"https://x.com/Mellowapricot_9/status/1742063538787782693"},{"l":"송장 등록 안내 (1/3)","u":"https://x.com/Mellowapricot_9/status/1742383790805389807"},{"l":"재고판매 (1/3 ~ 소진 시)","u":"https://x.com/Mellowapricot_9/status/1742522791285698689"},{"l":"재고판매 1차 출고 · 마감 예고 (1/8)","u":"https://x.com/Mellowapricot_9/status/1744317473024029121"},{"l":"2차 출고 완료 · 재고판매 마감 (1/15)","u":"https://x.com/Mellowapricot_9/status/1746744369225388370"}]},{"id":"2023-kit-apr","cat":"cheering","date":"2023-04-19","title":"2023 CRAVITY JUNGMO CHEERING KIT — 키키건 / 팬콘건 / 냥모건 (콘서트)","sub":"키키건 / 팬콘건 / 냥모건 + 재고 (강모건 / 가요대전건)","sum":["기간 · 04/19 21:00 ~ 04/29 23:59 (04/30까지 연장)","배송 · 5월 둘째주 예정 / 콘서트 현장수령","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 대만 · 인도네시아 · 일본"],"main":"https://x.com/Mellowapricot_9/status/1648587232675233793","imgs":[{"s":"projects/2023-kit-apr/01.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/02.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/03.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/04.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/05.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/06.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/07.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/08.jpg","w":1600,"h":1526,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/09.jpg","w":1600,"h":1568,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/10.jpg","w":1600,"h":1600,"l":"현장수령·현장판매 위치 (5/13)"},{"s":"projects/2023-kit-apr/11.jpg","w":1600,"h":1267,"l":"현장수령·현장판매 위치 (5/13)"}],"posts":[{"l":"메인 공지 (4/19)","u":"https://x.com/Mellowapricot_9/status/1648587232675233793"},{"l":"구매 오픈 안내","u":"https://x.com/Mellowapricot_9/status/1648587845458878466"},{"l":"재고(강모건/가요대전건) 함께 구매 가능","u":"https://x.com/Mellowapricot_9/status/1648587678915624960"},{"l":"입금 마감 안내 (4/29)","u":"https://x.com/Mellowapricot_9/status/1652173481788973057"},{"l":"입금 기간 하루 연장 (4/30)","u":"https://x.com/Mellowapricot_9/status/1652509256300756994"},{"l":"현장수령·현장판매 위치 (5/13)","u":"https://x.com/Mellowapricot_9/status/1657258172187574274"},{"l":"현장 수령 시간 변경 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657600384125501440"},{"l":"현장판매 종료 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657623101721673728"},{"l":"태국 G.O — @Blancrose_","u":"https://x.com/Blancrose_/status/1648621194223165441"},{"l":"대만 G.O — @chahohostore","u":"https://x.com/chahohostore/status/1648602843295936512"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1648885577025228800"},{"l":"일본 G.O — @jy_ty_hs_ca","u":"https://x.com/jy_ty_hs_ca/status/1649313453117706240"}]},{"id":"2023-day-cafe","cat":"birthday","date":"2023-01-03","title":"HAPPY JUNGMO DAY — 정모의 24번째 돌잔치","sub":"홍대 해피 리틀 클럽 · 홍대네컷 합정점 · @9hada0205","sum":["기간 · 230204 ~ 230205 (홍대네컷 합정점 2/5)","장소 · 홍대 해피 리틀 클럽 / 홍대네컷 합정점","돌잔치 포토존 · 해시태그 이벤트 (액자 추첨)","생일 카페 특전 & 액자 통판 · 02.13 ~ 02.18","2023 정모 캘린더 RT추첨 · 재고판매 02/24 ~ 02/26"],"main":"https://x.com/Mellowapricot_9/status/1615323133837455365","imgs":[{"s":"projects/2023-day-cafe/01.jpg","w":1436,"h":1600,"l":"COMING SOON (1/3)"},{"s":"projects/2023-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/03.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/04.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/05.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/06.jpg","w":1600,"h":1468,"l":"2023 정모 캘린더 RT추첨 (2/5)"},{"s":"projects/2023-day-cafe/07.jpg","w":1131,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/10.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/11.jpg","w":1600,"h":1468,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-day-cafe/12.jpg","w":1066,"h":1600,"l":"생일 축하 (2/5)"}],"posts":[{"l":"COMING SOON (1/3)","u":"https://x.com/Mellowapricot_9/status/1610220210929426432"},{"l":"메인 공지 (1/17)","u":"https://x.com/Mellowapricot_9/status/1615323133837455365"},{"l":"홍대네컷 이벤트 시간 안내 (2/3)","u":"https://x.com/Mellowapricot_9/status/1621465718935146498"},{"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621827057809502209"},{"l":"겸상 테이블·랑모 고깔 안내 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621826066284425217"},{"l":"2023 정모 캘린더 RT추첨 (2/5)","u":"https://x.com/Mellowapricot_9/status/1621888170634928128"},{"l":"생일 축하 (2/5)","u":"https://x.com/Mellowapricot_9/status/1622098944749895683"},{"l":"해시태그 이벤트 당첨 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625084263069798400"},{"l":"생일 카페 특전 & 액자 통판 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625087487210328065"},{"l":"캘린더·슬로건 재고판매 (2/24)","u":"https://x.com/Mellowapricot_9/status/1629084792473157632"}]},{"id":"2023-kit-jan","cat":"cheering","date":"2023-01-10","title":"2023 CRAVITY JUNGMO CHEERING KIT — 슬로건 (팬콘)","sub":"슬로건 · 팬콘 현장수령","sum":["기간 · 01/10 ~ 01/25","배송 · 2월 초 예정 / 팬콘 현장수령 가능","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 인도네시아 · 미국/캐나다 · 일본 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1612803851685593089","imgs":[{"s":"projects/2023-kit-jan/01.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/02.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/03.jpg","w":1200,"h":1600,"l":"현장수령 장소 안내 — 일요일 (2/19)"},{"s":"projects/2023-kit-jan/04.jpg","w":1200,"h":1600,"l":"현장수령 장소 변경 (2/19)"}],"posts":[{"l":"메인 공지 (1/10)","u":"https://x.com/Mellowapricot_9/status/1612803851685593089"},{"l":"RT 이벤트 당첨 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623583137149370368"},{"l":"슬로건 포장 완료 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623628395325304832"},{"l":"택배 출고 완료 (2/10)","u":"https://x.com/Mellowapricot_9/status/1623969818335649792"},{"l":"현장수령 장소 안내 — 토요일 (2/18)","u":"https://x.com/Mellowapricot_9/status/1626822385012977665"},{"l":"현장수령 장소 안내 — 일요일 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627169211377385472"},{"l":"현장수령 장소 변경 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627178489479831553"},{"l":"모두 발송 완료 (2/28)","u":"https://x.com/Mellowapricot_9/status/1630482864369442816"},{"l":"태국 G.O — @tinkyaroundu_","u":"https://x.com/tinkyaroundu_/status/1613124864277348352"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1612997103571304449"},{"l":"미국/캐나다 G.O — @hallyuhamkke","u":"https://x.com/hallyuhamkke/status/1613425387253407745"},{"l":"일본 G.O — @HAM9jpgo","u":"https://x.com/HAM9jpgo/status/1613474407615455232"},{"l":"대만 G.O — @dolayuling","u":"https://x.com/dolayuling/status/1613837397640503296"}]},{"id":"2022-calendar","cat":"calendar","date":"2022-01-11","title":"2022 MELLOWAPRICOT CALENDAR — FLORESCENCE for Jungmo","sub":"FLORESCENCE 🌷 for Jungmo","sum":["정모와 함께하는 2022 달력 나눔","RT추첨 3명 (국내 거주자 한정) · 1/12 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1480799222807285761","imgs":[{"s":"projects/2022-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/11)"},{"s":"projects/2022-calendar/02.jpg","w":1600,"h":1453,"l":"메인 공지 (1/11)"}],"posts":[{"l":"메인 공지 (1/11)","u":"https://x.com/Mellowapricot_9/status/1480799222807285761"},{"l":"RT 이벤트 당첨 (1/12)","u":"https://x.com/Mellowapricot_9/status/1481266739476242435"}]},{"id":"2021-calendar","cat":"calendar","date":"2021-01-08","title":"2021 달력 나눔 — Mellow apricot calendar","sub":"직접 제작한 달력 RT추첨 나눔","sum":["지인 선물용으로 제작한 달력 나눔","RT추첨 3명 (+여분 2명) · 1/10 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1347409028863852552","imgs":[{"s":"projects/2021-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/8)"},{"s":"projects/2021-calendar/02.jpg","w":1574,"h":1600,"l":"메인 공지 (1/8)"}],"posts":[{"l":"메인 공지 (1/8)","u":"https://x.com/Mellowapricot_9/status/1347409028863852552"},{"l":"RT 이벤트 당첨 (1/10)","u":"https://x.com/Mellowapricot_9/status/1348246640667234305"}]},{"id":"2020-photocard-holder","cat":"goods","date":"2020-12-03","title":"JUNGMO PHOTOCARD HOLDER — 강모 / 냥모 2ver.","sub":"크래비티 정모 포토카드 홀더","sum":["기간 · 12.03 22:00 ~ 12.11 23:59 (폼 작성 12/12까지)","구성 · 강모 / 냥모 2ver.","12/28 업체 출고 → 12/30 입고 → 12/31 발송 완료"],"main":"https://x.com/Mellowapricot_9/status/1334482642452942848","imgs":[{"s":"projects/2020-photocard-holder/01.jpg","w":1600,"h":1511,"l":"메인 공지 (12/3)"},{"s":"projects/2020-photocard-holder/02.jpg","w":1600,"h":1600,"l":"입고 완료 (12/30)"}],"posts":[{"l":"메인 공지 (12/3)","u":"https://x.com/Mellowapricot_9/status/1334482642452942848"},{"l":"RT 이벤트 안내","u":"https://x.com/Mellowapricot_9/status/1334484806839595009"},{"l":"폼 작성 기한 정정 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337432880771829760"},{"l":"RT 이벤트 당첨 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337740758657376256"},{"l":"업체 출고 예정 (12/24)","u":"https://x.com/Mellowapricot_9/status/1342063867149443079"},{"l":"입고 완료 (12/30)","u":"https://x.com/Mellowapricot_9/status/1344163470766436354"},{"l":"발송 완료 (12/31)","u":"https://x.com/Mellowapricot_9/status/1344546272653398017"},{"l":"후기 이벤트 안내 (1/4)","u":"https://x.com/Mellowapricot_9/status/1345901530839351296"}]}];
+
+    const PJ_CAT_TEXT = {
+      birthday: "생일카페",
+      cheering: "슬로건·우치와",
+      calendar: "캘린더·시즌그리팅",
+      goods: "기타 굿즈"
+    };
+    let pjQuery = "";
+    let pjCat = "all";
+    let pjViewerProject = null;
+    let pjViewerImgs = [];
+    let pjViewerIndex = 0;
     let vidQuery = "";
     let vidSource = "all";
     let vidFilteredX = [];
@@ -2214,6 +2565,7 @@
 
     function hideExtraViews() {
       closeVideoViewer();
+      closeProjectViewer();
       previewsView.hidden = true;
       videosView.hidden = true;
       projectsView.hidden = true;
@@ -2290,6 +2642,31 @@
       renderVideos();
     }
 
+    function showProjects() {
+      viewingGallery = false;
+      toolbar.hidden = true;
+      hideExtraViews();
+      setActiveTab("projects");
+      eraHub.hidden = true;
+      eraSocial.hidden = true;
+      galleryTop.hidden = true;
+      viewToggle.hidden = true;
+      catFilters.hidden = true;
+      gallery.hidden = true;
+      gallery.textContent = "";
+      projectsView.hidden = false;
+      pjQuery = "";
+      pjSearchInput.value = "";
+      pjSearchClear.classList.remove("show");
+      pjCat = "all";
+      pjFilterBtns.forEach(b => {
+        const on = b.dataset.cat === "all";
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      renderProjects();
+    }
+
     function route() {
       const r = parseRoute();
       if (r.key !== lastRouteKey) {
@@ -2329,7 +2706,7 @@
         return;
       }
       if (r.view === "projects") {
-        showComing(r.view);
+        showProjects();
         return;
       }
       if (r.view === "era") {
@@ -2934,6 +3311,217 @@
       } finally {
         vidSaving = false;
       }
+    }
+
+    function pjDateVariants(iso) {
+      if (!iso) return "";
+      const parts = iso.split("-");
+      const y = parts[0], m = parts[1], d = parts[2];
+      const compact = y + m + d;
+      return [iso, iso.replace(/-/g, "."), compact, (y + m + d).slice(2), m + "." + d, m + d, y,
+        m.replace(/^0/, "") + "월", d.replace(/^0/, "") + "일", Number(m) + "월"].join(" ");
+    }
+
+    function matchesProjectQuery(p, q) {
+      if (!q) return true;
+      const normQ = q.toLowerCase().replace(/\s+/g, "");
+      const hay = [
+        p.id, p.title, p.sub || "", (p.sum || []).join(" "), PJ_CAT_TEXT[p.cat] || "", p.cat,
+        pjDateVariants(p.date),
+        (p.posts || []).map(x => x.l).join(" ")
+      ].join(" ").toLowerCase().replace(/\s+/g, "");
+      return hay.includes(normQ);
+    }
+
+    function updatePjCounts() {
+      const counts = { all: PROJECT_DATA.length, birthday: 0, cheering: 0, calendar: 0, goods: 0 };
+      PROJECT_DATA.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
+      pjCountAll.textContent = String(counts.all);
+      pjCountBirthday.textContent = String(counts.birthday);
+      pjCountCheering.textContent = String(counts.cheering);
+      pjCountCalendar.textContent = String(counts.calendar);
+      pjCountGoods.textContent = String(counts.goods);
+    }
+
+    function renderProjects() {
+      pjList.textContent = "";
+      const query = pjQuery.trim();
+      const list = PROJECT_DATA
+        .filter(p => (pjCat === "all" || p.cat === pjCat) && matchesProjectQuery(p, query))
+        .slice()
+        .sort((a, b) => b.date.localeCompare(a.date));
+      if (query) {
+        pjResultTitle.textContent = "\u201C" + query + "\u201D 검색 결과";
+      } else if (pjCat === "all") {
+        pjResultTitle.textContent = "전체 프로젝트";
+      } else {
+        pjResultTitle.textContent = PJ_CAT_TEXT[pjCat] || pjCat;
+      }
+      pjResultCount.textContent = list.length + "개";
+      countBadge.textContent = list.length + " PROJECTS";
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = query
+          ? "\u201C" + query + "\u201D에 맞는 프로젝트가 없어요. 연도(2026)나 키워드(생일카페, 슬로건, 우치와, 캘린더…)로 찾아보세요."
+          : "이 분류에는 등록된 프로젝트가 없어요.";
+        pjList.appendChild(empty);
+        return;
+      }
+      list.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "pj-card";
+
+        const top = document.createElement("div");
+        top.className = "pj-top";
+        const dateEl = document.createElement("span");
+        dateEl.className = "pj-date";
+        dateEl.textContent = formatDotDate(p.date);
+        const catEl = document.createElement("span");
+        catEl.className = "pj-cat-chip";
+        catEl.textContent = PJ_CAT_TEXT[p.cat] || p.cat;
+        top.appendChild(dateEl);
+        top.appendChild(catEl);
+        card.appendChild(top);
+
+        if (p.imgs.length) {
+          const cover = document.createElement("button");
+          cover.type = "button";
+          cover.className = "pj-cover";
+          cover.setAttribute("aria-label", p.title + " 공지 이미지 크게 보기");
+          const covImg = document.createElement("img");
+          covImg.src = p.imgs[0].s;
+          covImg.alt = p.title + " 공지 이미지";
+          covImg.loading = "lazy";
+          covImg.decoding = "async";
+          cover.appendChild(covImg);
+          if (p.imgs.length > 1) {
+            const cnt = document.createElement("span");
+            cnt.className = "pj-imgcount";
+            cnt.textContent = "1 / " + p.imgs.length;
+            cover.appendChild(cnt);
+          }
+          cover.addEventListener("click", () => openProjectViewer(p, 0));
+          card.appendChild(cover);
+        }
+
+        const body = document.createElement("div");
+        body.className = "pj-body";
+
+        const h3 = document.createElement("h3");
+        h3.className = "pj-title";
+        h3.textContent = p.title;
+        body.appendChild(h3);
+
+        if (p.sub) {
+          const subEl = document.createElement("p");
+          subEl.className = "pj-sub";
+          subEl.textContent = p.sub;
+          body.appendChild(subEl);
+        }
+
+        const ul = document.createElement("ul");
+        ul.className = "pj-sum";
+        (p.sum || []).forEach(line => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+
+        if (p.imgs.length > 1) {
+          const thumbs = document.createElement("div");
+          thumbs.className = "pj-thumbs";
+          p.imgs.forEach((im, i) => {
+            const tb = document.createElement("button");
+            tb.type = "button";
+            tb.className = "pj-thumb";
+            tb.setAttribute("aria-label", p.title + " 이미지 " + (i + 1) + " 크게 보기");
+            const ti = document.createElement("img");
+            ti.src = im.s;
+            ti.alt = "";
+            ti.loading = "lazy";
+            ti.decoding = "async";
+            tb.appendChild(ti);
+            tb.addEventListener("click", () => openProjectViewer(p, i));
+            thumbs.appendChild(tb);
+          });
+          body.appendChild(thumbs);
+        }
+
+        const det = document.createElement("details");
+        det.className = "pj-more";
+        const sm = document.createElement("summary");
+        sm.textContent = "관련 공지 " + p.posts.length + "개";
+        det.appendChild(sm);
+        const pul = document.createElement("ul");
+        p.posts.forEach((po, i) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = po.u;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          const idx = document.createElement("span");
+          idx.className = "pj-more-idx";
+          idx.textContent = String(i + 1).padStart(2, "0");
+          const txt = document.createElement("span");
+          txt.textContent = po.l;
+          a.appendChild(idx);
+          a.appendChild(txt);
+          li.appendChild(a);
+          pul.appendChild(li);
+        });
+        det.appendChild(pul);
+        body.appendChild(det);
+
+        const xlink = document.createElement("a");
+        xlink.className = "pj-xlink";
+        xlink.href = p.main;
+        xlink.target = "_blank";
+        xlink.rel = "noopener noreferrer";
+        xlink.textContent = "X 원문에서 보기 ↗";
+        body.appendChild(xlink);
+
+        card.appendChild(body);
+        pjList.appendChild(card);
+      });
+    }
+
+    function openProjectViewer(p, idx) {
+      if (!p || !p.imgs.length) return;
+      closeLightbox();
+      closeVideoViewer();
+      pjViewerProject = p;
+      pjViewerImgs = p.imgs;
+      pjViewerIndex = ((idx % p.imgs.length) + p.imgs.length) % p.imgs.length;
+      updateProjectViewer();
+      projectModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectViewer() {
+      if (!projectModal.classList.contains("open")) return;
+      projectModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function updateProjectViewer() {
+      const p = pjViewerProject;
+      const im = pjViewerImgs[pjViewerIndex];
+      if (!p || !im) return;
+      pmImg.src = im.s;
+      pmImg.alt = p.title + " 공지 이미지 " + (pjViewerIndex + 1);
+      pmCounter.textContent = String(pjViewerIndex + 1).padStart(2, "0") + " / " + String(pjViewerImgs.length).padStart(2, "0");
+      pmCaption.textContent = p.title + " · " + pjDateVariants(p.date).split(" ")[1] + (im.l ? " · " + im.l : "");
+      pmSave.href = im.s;
+      pmSave.download = "mellowapricot-" + p.id + "-" + String(pjViewerIndex + 1).padStart(2, "0") + ".jpg";
+      pmXLink.href = p.main;
+    }
+
+    function stepProject(delta) {
+      if (!pjViewerImgs.length) return;
+      pjViewerIndex = (pjViewerIndex + delta + pjViewerImgs.length) % pjViewerImgs.length;
+      updateProjectViewer();
     }
 
     const CAT_TEXT = {
@@ -3543,12 +4131,62 @@
       if (e.key === "Escape") closeVideoViewer();
     });
 
+    pjFilterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        pjCat = btn.dataset.cat;
+        pjFilterBtns.forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderProjects();
+      });
+    });
+
+    pjSearchInput.addEventListener("input", () => {
+      pjQuery = pjSearchInput.value.trim();
+      pjSearchClear.classList.toggle("show", pjQuery.length > 0);
+      renderProjects();
+    });
+
+    pjSearchClear.addEventListener("click", () => {
+      pjSearchInput.value = "";
+      pjQuery = "";
+      pjSearchClear.classList.remove("show");
+      renderProjects();
+      pjSearchInput.focus();
+    });
+
+    pmClose.addEventListener("click", closeProjectViewer);
+    pmPrev.addEventListener("click", () => stepProject(-1));
+    pmNext.addEventListener("click", () => stepProject(1));
+    pmStage.addEventListener("click", (e) => {
+      if (e.target === pmStage) closeProjectViewer();
+    });
+
+    let pjTouchX = 0;
+    pmStage.addEventListener("touchstart", (e) => {
+      pjTouchX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    pmStage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - pjTouchX;
+      if (Math.abs(dx) > 45) stepProject(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (!projectModal.classList.contains("open")) return;
+      if (e.key === "Escape") closeProjectViewer();
+      if (e.key === "ArrowLeft") stepProject(-1);
+      if (e.key === "ArrowRight") stepProject(1);
+    });
+
     window.addEventListener("hashchange", route);
     window.addEventListener("popstate", route);
 
     renderEraHub();
     populatePvSelects();
     updateVidPillCounts();
+    updatePjCounts();
     route();
   </script>
 </body>
