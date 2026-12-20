@@ -2773,7 +2773,7 @@
         grid.className = "gallery";
         group.items.forEach(item => {
           const isYt = item.kind === "yt";
-          const landscape = isYt ? true : item.width >= item.height;
+          const landscape = isYt ? true : item.width > item.height;
           let fig;
           if (isYt) {
             fig = document.createElement("a");
