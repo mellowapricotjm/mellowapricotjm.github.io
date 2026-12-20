@@ -1161,6 +1161,288 @@
       font-weight: 600;
     }
 
+    /* Videos view */
+    .videos-view {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2px 0 24px;
+    }
+
+    .vid-lead {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .vid-lead b {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .vid-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .vid-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .vid-pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .vid-pill:active {
+      transform: scale(0.97);
+    }
+
+    .vid-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      box-shadow: 0 3px 10px var(--accent-glow);
+    }
+
+    .vid-pill-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      opacity: 0.82;
+    }
+
+    .vid-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .vid-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .vid-thumb {
+      position: relative;
+      display: block;
+      width: 100%;
+      background: #1B1512;
+      overflow: hidden;
+    }
+
+    .vid-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--bg-soft);
+    }
+
+    .vid-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      margin: -23px 0 0 -23px;
+      border-radius: 999px;
+      background: rgba(20, 14, 10, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      color: #FFFFFF;
+      font-size: 15px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 3px;
+      box-sizing: border-box;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .vid-card:active .vid-play {
+      transform: scale(0.93);
+    }
+
+    @media (hover: hover) {
+      .vid-card:hover {
+        border-color: var(--accent);
+      }
+
+      .vid-card:hover .vid-play {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+    }
+
+    .vid-card[data-kind="yt"] .vid-play {
+      background: rgba(150, 24, 28, 0.8);
+    }
+
+    @media (hover: hover) {
+      .vid-card[data-kind="yt"]:hover .vid-play {
+        background: #C4302B;
+        border-color: #C4302B;
+      }
+    }
+
+    .vid-tag {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: #FFFFFF;
+      background: rgba(223, 122, 59, 0.94);
+      border-radius: 6px;
+      padding: 3px 6px;
+    }
+
+    .vid-card[data-kind="yt"] .vid-tag {
+      background: rgba(196, 48, 43, 0.94);
+    }
+
+    .vid-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #FFFFFF;
+      background: rgba(20, 14, 10, 0.72);
+      border-radius: 6px;
+      padding: 3px 6px;
+    }
+
+    .vid-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 12px 12px;
+      min-width: 0;
+    }
+
+    .vid-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .vid-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .vid-title {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .vid-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* Video player modal */
+    .vm-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .vm-stage video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      background: #000000;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      outline: none;
+    }
+
+    .vm-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .vm-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .vm-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: rgba(248, 242, 236, 0.62);
+      letter-spacing: 0.01em;
+    }
+
+    .vm-caption {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(248, 242, 236, 0.92);
+      font-weight: 500;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .vm-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .vm-nav .lb-btn {
+      flex: 1;
+    }
+
     /* Coming soon views */
     .coming-view {
       max-width: 560px;
@@ -1307,11 +1589,30 @@
       <div class="pv-hint" id="pvHint">달력에서 프리뷰가 올라온 날짜를 눌러 보거나,<br /><b>전체 모아보기</b>로 모든 프리뷰를 날짜순으로 볼 수 있어요.</div>
     </section>
 
-    <section class="coming-view" id="videosView" hidden aria-label="영상">
-      <div class="coming-kicker">CRAVITY JUNGMO · VIDEO</div>
-      <h2 class="coming-title">영상</h2>
-      <p class="coming-desc">영상 모아보기는 다음 단계에서 준비하고 있어요.</p>
-      <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
+    <section class="videos-view" id="videosView" hidden aria-label="영상">
+      <div class="pv-top">
+        <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
+        <span class="gallery-title" id="vidTitle">영상 모아보기</span>
+      </div>
+      <p class="vid-lead">X <b>@Mellowapricot_9</b> 영상은 이곳에서 바로 재생하고 저장할 수 있고, YouTube <b>@mellowapricot</b> 영상은 썸네일을 누르면 유튜브로 이어져요.</p>
+      <div class="pv-search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="search-input" id="vidSearchInput" type="search" placeholder="날짜(261212, 12.12) · 키워드 검색" aria-label="영상 날짜나 키워드 검색" />
+          <button class="search-clear" id="vidSearchClear" type="button" aria-label="영상 검색어 지우기">×</button>
+        </div>
+      </div>
+      <div class="vid-filters" id="vidFilters" role="tablist" aria-label="영상 출처">
+        <button class="vid-pill active" type="button" role="tab" aria-selected="true" data-src="all">전체 <span class="vid-pill-count" id="vidCountAll"></span></button>
+        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-src="x">X <span class="vid-pill-count" id="vidCountX"></span></button>
+        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-src="yt">YouTube <span class="vid-pill-count" id="vidCountYt"></span></button>
+      </div>
+      <div class="pv-result-head" id="vidResultHead">
+        <h2 class="date-group-title" id="vidResultTitle">전체 영상</h2>
+        <span class="date-group-count" id="vidResultCount"></span>
+      </div>
+      <div class="date-groups" id="vidGallery"></div>
+      <div class="pv-hint" id="vidHint" hidden></div>
     </section>
 
     <section class="coming-view" id="projectsView" hidden aria-label="프로젝트">
@@ -1368,6 +1669,30 @@
       <div class="lb-nav">
         <button class="lb-btn" id="lbPrev" type="button">이전</button>
         <button class="lb-btn" id="lbNext" type="button">다음</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox vid-lightbox" id="videoModal" role="dialog" aria-modal="true" aria-label="영상 보기">
+    <div class="lb-bar">
+      <span class="lb-counter" id="vmCounter"></span>
+      <div class="lb-actions">
+        <button class="lb-btn" id="vmSave" type="button">저장</button>
+        <a class="lb-btn" id="vmXLink" href="#" target="_blank" rel="noopener noreferrer">X 원문</a>
+        <button class="lb-btn" id="vmClose" type="button" aria-label="닫기">닫기</button>
+      </div>
+    </div>
+    <div class="vm-stage" id="vmStage">
+      <video id="vmVideo" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="lb-foot vm-foot">
+      <div class="vm-info">
+        <span class="vm-date" id="vmDate"></span>
+        <span class="vm-caption" id="vmCaption"></span>
+      </div>
+      <div class="vm-nav">
+        <button class="lb-btn" id="vmPrev" type="button">이전</button>
+        <button class="lb-btn" id="vmNext" type="button">다음</button>
       </div>
     </div>
   </div>
@@ -1682,6 +2007,29 @@
     const pvHint = document.getElementById("pvHint");
     const pvSearchInput = document.getElementById("pvSearchInput");
     const pvSearchClear = document.getElementById("pvSearchClear");
+    const vidTitle = document.getElementById("vidTitle");
+    const vidSearchInput = document.getElementById("vidSearchInput");
+    const vidSearchClear = document.getElementById("vidSearchClear");
+    const vidFilterBtns = document.querySelectorAll(".vid-pill");
+    const vidCountAll = document.getElementById("vidCountAll");
+    const vidCountX = document.getElementById("vidCountX");
+    const vidCountYt = document.getElementById("vidCountYt");
+    const vidResultTitle = document.getElementById("vidResultTitle");
+    const vidResultCount = document.getElementById("vidResultCount");
+    const vidGallery = document.getElementById("vidGallery");
+    const vidHint = document.getElementById("vidHint");
+
+    const videoModal = document.getElementById("videoModal");
+    const vmVideo = document.getElementById("vmVideo");
+    const vmCounter = document.getElementById("vmCounter");
+    const vmDate = document.getElementById("vmDate");
+    const vmCaption = document.getElementById("vmCaption");
+    const vmSave = document.getElementById("vmSave");
+    const vmXLink = document.getElementById("vmXLink");
+    const vmClose = document.getElementById("vmClose");
+    const vmPrev = document.getElementById("vmPrev");
+    const vmNext = document.getElementById("vmNext");
+    const vmStage = document.getElementById("vmStage");
 
     const ERAS = [
       { slug: "2426", label: "2024–2026", cover: "covers/cover-2426.jpg" },
@@ -1705,6 +2053,48 @@
       }))
     })).filter(t => t.photos.length > 0);
     const PREVIEW_TOTAL = PREVIEW_DATA.reduce((sum, t) => sum + t.photos.length, 0);
+
+    const R2_BASE = "https://pub-6e174cedd44a496d98d44933a7300c6a.r2.dev";
+    const X_VIDEOS = [{"id":"2131613813095227798","g":"2026-12-06","p":"2026-12-12","ts":"2026-12-12T04:55:11Z","t":"261206 뒷북 정말 ㅈㅅ합니다","u":"https://x.com/Mellowapricot_9/status/2131613813095227798","f":"2131613813095227798.mp4","s":11,"w":2160,"h":2880},{"id":"2131603042911019159","g":"2026-12-11","p":"2026-12-12","ts":"2026-12-12T04:12:23Z","t":"261211 청순모 조음","u":"https://x.com/Mellowapricot_9/status/2131603042911019159","f":"2131603042911019159.mp4","s":6,"w":2160,"h":2880},{"id":"2131602670653997308","g":"2026-12-11","p":"2026-12-12","ts":"2026-12-12T04:10:54Z","t":"261211","u":"https://x.com/Mellowapricot_9/status/2131602670653997308","f":"2131602670653997308.mp4","s":2,"w":2160,"h":2880},{"id":"2131574269478121570","g":"2026-12-11","p":"2026-12-12","ts":"2026-12-12T02:18:03Z","t":"261211 입력한것 : 냥냥펀치하는 척 볼찌빵 출력한것 : 기냥 기여운 냥모","u":"https://x.com/Mellowapricot_9/status/2131574269478121570","f":"2131574269478121570.mp4","s":3,"w":2160,"h":2160},{"id":"2111440960056140090","g":"2026-10-17","p":"2026-10-17","ts":"2026-10-17T12:55:28Z","t":"261017 벨루가타임~","u":"https://x.com/Mellowapricot_9/status/2111440960056140090","f":"2111440960056140090.mp4","s":6,"w":2160,"h":2880},{"id":"2110993035412861418","g":"2026-10-16","p":"2026-10-16","ts":"2026-10-16T07:15:34Z","t":"261016","u":"https://x.com/Mellowapricot_9/status/2110993035412861418","f":"2110993035412861418.mp4","s":5,"w":2160,"h":2880},{"id":"2109588237669044300","g":"2026-10-10","p":"2026-10-12","ts":"2026-10-12T10:13:24Z","t":"261010 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ","u":"https://x.com/Mellowapricot_9/status/2109588237669044300","f":"2109588237669044300.mp4","s":27,"w":2160,"h":2160},{"id":"2109587912434344422","g":"2026-10-10","p":"2026-10-12","ts":"2026-10-12T10:12:07Z","t":"261010 보핍보핍🐱","u":"https://x.com/Mellowapricot_9/status/2109587912434344422","f":"2109587912434344422.mp4","s":11,"w":2160,"h":3840},{"id":"2107255532641976756","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T23:44:04Z","t":"261005 오물오물럽미","u":"https://x.com/Mellowapricot_9/status/2107255532641976756","f":"2107255532641976756.mp4","s":85,"w":2160,"h":2160},{"id":"2107180170637656460","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T18:44:36Z","t":"261005 라우더","u":"https://x.com/Mellowapricot_9/status/2107180170637656460","f":"2107180170637656460.mp4","s":173,"w":2160,"h":2880},{"id":"2107178353350570041","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T18:37:23Z","t":"261005 애교개낌","u":"https://x.com/Mellowapricot_9/status/2107178353350570041","f":"2107178353350570041.mp4","s":2,"w":2160,"h":2880},{"id":"2107176284375970156","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T18:29:10Z","t":"261005","u":"https://x.com/Mellowapricot_9/status/2107176284375970156","f":"2107176284375970156.mp4","s":7,"w":2160,"h":2160},{"id":"2106150447908327792","g":"2026-10-02","p":"2026-10-03","ts":"2026-10-02T22:32:51Z","t":"261002 louder","u":"https://x.com/Mellowapricot_9/status/2106150447908327792","f":"2106150447908327792.mp4","s":184,"w":2160,"h":2160},{"id":"2097270817201742223","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T10:28:22Z","t":"260907 명탐정 구난 (마지막에 귀빨개진거 보실분 ㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/2097270817201742223","f":"2097270817201742223.mp4","s":69,"w":2160,"h":3840},{"id":"2097264018113380412","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T10:01:21Z","t":"260907 핀뱃지도난사건","u":"https://x.com/Mellowapricot_9/status/2097264018113380412","f":"2097264018113380412.mp4","s":13,"w":2160,"h":2160},{"id":"2097262676082909540","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T09:56:01Z","t":"260907 크크루 교환 구함돠 님 : 랑모 저 : 울피","u":"https://x.com/Mellowapricot_9/status/2097262676082909540","f":"2097262676082909540.mp4","s":36,"w":2160,"h":2160},{"id":"2097261228204896350","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T09:50:16Z","t":"260907 그래서 범인 누구래","u":"https://x.com/Mellowapricot_9/status/2097261228204896350","f":"2097261228204896350.mp4","s":17,"w":2160,"h":2160},{"id":"2097260915523461431","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T09:49:02Z","t":"260907 크.꾸","u":"https://x.com/Mellowapricot_9/status/2097260915523461431","f":"2097260915523461431.mp4","s":36,"w":2160,"h":3840},{"id":"2096249463920877884","g":"2026-09-05","p":"2026-09-05","ts":"2026-09-05T14:49:53Z","t":"260905 호응 유도~","u":"https://x.com/Mellowapricot_9/status/2096249463920877884","f":"2096249463920877884.mp4","s":14,"w":2160,"h":2160},{"id":"2096248999946964996","g":"2026-09-05","p":"2026-09-05","ts":"2026-09-05T14:48:02Z","t":"260905 모짱이 짱신남","u":"https://x.com/Mellowapricot_9/status/2096248999946964996","f":"2096248999946964996.mp4","s":43,"w":2160,"h":2160},{"id":"2078405415768051908","g":"2026-07-18","p":"2026-07-18","ts":"2026-07-18T09:04:00Z","t":"260718 재채기플러팅🤤","u":"https://x.com/Mellowapricot_9/status/2078405415768051908","f":"2078405415768051908.mp4","s":3,"w":1080,"h":1080},{"id":"2071197979235512824","g":"2026-06-28","p":"2026-06-28","ts":"2026-06-28T11:44:13Z","t":"260628 아 제발 그만귀여워ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ","u":"https://x.com/Mellowapricot_9/status/2071197979235512824","f":"2071197979235512824.mp4","s":6,"w":720,"h":720},{"id":"2071196302449291328","g":"2026-06-28","p":"2026-06-28","ts":"2026-06-28T11:37:34Z","t":"260628 무야~호~","u":"https://x.com/Mellowapricot_9/status/2071196302449291328","f":"2071196302449291328.mp4","s":6,"w":1080,"h":1080},{"id":"2050903064887079340","g":"2026-05-03","p":"2026-05-03","ts":"2026-05-03T11:39:29Z","t":"260503 청순모","u":"https://x.com/Mellowapricot_9/status/2050903064887079340","f":"2050903064887079340.mp4","s":11,"w":1080,"h":1440},{"id":"2049499596829962507","g":"2026-04-29","p":"2026-04-29","ts":"2026-04-29T14:42:36Z","t":"260429 하트건에서 나온 하트들에 러비티 메세지 써있는거알고 날리면 안된다구 주섬주섬 계속 줍는거 너무 착둥이임🥹","u":"https://x.com/Mellowapricot_9/status/2049499596829962507","f":"2049499596829962507.mp4","s":36,"w":1080,"h":1440},{"id":"2029454180218486968","g":"2026-03-05","p":"2026-03-05","ts":"2026-03-05T07:09:16Z","t":"260305","u":"https://x.com/Mellowapricot_9/status/2029454180218486968","f":"2029454180218486968.mp4","s":40,"w":2160,"h":3840},{"id":"2029452255251022078","g":"2026-03-05","p":"2026-03-05","ts":"2026-03-05T07:01:37Z","t":"260305 나무챌린지ㅋㅋ","u":"https://x.com/Mellowapricot_9/status/2029452255251022078","f":"2029452255251022078.mp4","s":28,"w":1080,"h":1920},{"id":"2005176675060068446","g":"2025-12-28","p":"2025-12-28","ts":"2025-12-28T07:19:08Z","t":"251228 암낫큣애니모어💖","u":"https://x.com/Mellowapricot_9/status/2005176675060068446","f":"2005176675060068446.mp4","s":25,"w":1080,"h":1080},{"id":"2004887989634347407","g":"2025-12-27","p":"2025-12-27","ts":"2025-12-27T12:12:00Z","t":"251227 맛깔나게 추는 고양이들🐱 (근데 이제 쪼끔 고장남)","u":"https://x.com/Mellowapricot_9/status/2004887989634347407","f":"2004887989634347407.mp4","s":17,"w":1080,"h":1080},{"id":"2000188028980244660","g":"2025-12-14","p":"2025-12-14","ts":"2025-12-14T12:56:02Z","t":"251214 화이트보면 아직도 심장뛰는 사람 나야... 근데 이제 4년지남 이슈로 뒤에 안무는 까먹었대요(ㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/2000188028980244660","f":"2000188028980244660.mp4","s":8,"w":1080,"h":1080},{"id":"2000186232979255799","g":"2025-12-14","p":"2025-12-14","ts":"2025-12-14T12:48:54Z","t":"251214 잼민만두","u":"https://x.com/Mellowapricot_9/status/2000186232979255799","f":"2000186232979255799.mp4","s":38,"w":1440,"h":1080},{"id":"1998358653422964839","g":"2025-12-07","p":"2025-12-09","ts":"2025-12-09T11:46:45Z","t":"251207 돈까스즈 착한점 : 버기카타고 가다가 갑자기 마주쳐도 인사해줌","u":"https://x.com/Mellowapricot_9/status/1998358653422964839","f":"1998358653422964839.mp4","s":8,"w":1080,"h":1080},{"id":"1998358419724775521","g":"2025-12-07","p":"2025-12-09","ts":"2025-12-09T11:45:49Z","t":"251207 자연광 냥모(=^˘﹏˘^=)ฅ","u":"https://x.com/Mellowapricot_9/status/1998358419724775521","f":"1998358419724775521.mp4","s":37,"w":2160,"h":2160},{"id":"1998023450045317378","g":"2025-12-06","p":"2025-12-08","ts":"2025-12-08T13:34:46Z","t":"251206 우리 정모 완죤 신남🎶","u":"https://x.com/Mellowapricot_9/status/1998023450045317378","f":"1998023450045317378.mp4","s":90,"w":2160,"h":2160},{"id":"1998019687347810455","g":"2025-12-06","p":"2025-12-08","ts":"2025-12-08T13:19:49Z","t":"251206 세림이형 따라하기 💓","u":"https://x.com/Mellowapricot_9/status/1998019687347810455","f":"1998019687347810455.mp4","s":12,"w":2160,"h":2160},{"id":"1998019338201383360","g":"2025-12-06","p":"2025-12-08","ts":"2025-12-08T13:18:26Z","t":"251206 수상소감 경청 중 ㅋㅋ","u":"https://x.com/Mellowapricot_9/status/1998019338201383360","f":"1998019338201383360.mp4","s":17,"w":1080,"h":1080},{"id":"1991860120884744314","g":"2025-11-21","p":"2025-11-21","ts":"2025-11-21T13:23:54Z","t":"251121 모파게티~🍝","u":"https://x.com/Mellowapricot_9/status/1991860120884744314","f":"1991860120884744314.mp4","s":9,"w":1080,"h":1080},{"id":"1991741446307869067","g":"2025-11-21","p":"2025-11-21","ts":"2025-11-21T05:32:20Z","t":"251121 SHEESH~(ㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/1991741446307869067","f":"1991741446307869067.mp4","s":26,"w":1080,"h":1920},{"id":"1971512367197610156","g":"2025-09-26","p":"2025-09-26","ts":"2025-09-26T09:49:11Z","t":"250926 흔들림 ㅈㅅ..ㅠㅠ","u":"https://x.com/Mellowapricot_9/status/1971512367197610156","f":"1971512367197610156.mp4","s":97,"w":1080,"h":1080},{"id":"1959080035547066461","g":"2025-08-22","p":"2025-08-23","ts":"2025-08-23T02:27:33Z","t":"250822 ☔️","u":"https://x.com/Mellowapricot_9/status/1959080035547066461","f":"1959080035547066461.mp4","s":5,"w":1080,"h":1080},{"id":"1957053754777505819","g":"2025-08-17","p":"2025-08-17","ts":"2025-08-17T12:15:50Z","t":"250817 팬싸장1열 스위시","u":"https://x.com/Mellowapricot_9/status/1957053754777505819","f":"1957053754777505819.mp4","s":154,"w":1080,"h":1920},{"id":"1957022376199417980","g":"2025-08-17","p":"2025-08-17","ts":"2025-08-17T10:11:08Z","t":"250817 すきすきすき❤️","u":"https://x.com/Mellowapricot_9/status/1957022376199417980","f":"1957022376199417980.mp4","s":13,"w":720,"h":720},{"id":"1909624393606873299","g":"2025-04-08","p":"2025-04-09","ts":"2025-04-08T15:08:29Z","t":"250408","u":"https://x.com/Mellowapricot_9/status/1909624393606873299","f":"1909624393606873299.mp4","s":49,"w":1080,"h":1080},{"id":"1845079923393954081","g":"2024-10-12","p":"2024-10-12","ts":"2024-10-12T12:31:48Z","t":"241012 천사가 노래를 부름.....","u":"https://x.com/Mellowapricot_9/status/1845079923393954081","f":"1845079923393954081.mp4","s":167,"w":720,"h":720},{"id":"1840792792798544346","g":"2024-09-28","p":"2024-10-01","ts":"2024-09-30T16:36:16Z","t":"240928-29 BEYOND YOUR MEMORIES FANCON '고래 Dive into you' Jungmo focus multi cam 🎥https://youtu.be/JAgQQ140kk0","u":"https://x.com/Mellowapricot_9/status/1840792792798544346","f":"1840792792798544346.mp4","s":76,"w":1920,"h":1080},{"id":"1840540117716627474","g":"2024-09-28","p":"2024-09-30","ts":"2024-09-29T23:52:14Z","t":"240928-29 BEYOND YOUR MEMORIES FANCON 'Jopping' Jungmo focus multi cam 🎥https://youtu.be/fXR0NR0jFs4","u":"https://x.com/Mellowapricot_9/status/1840540117716627474","f":"1840540117716627474.mp4","s":149,"w":1920,"h":1080},{"id":"1840345587960643942","g":"2024-09-29","p":"2024-09-29","ts":"2024-09-29T10:59:14Z","t":"240929 시카노코 냥모 🐱","u":"https://x.com/Mellowapricot_9/status/1840345587960643942","f":"1840345587960643942.mp4","s":24,"w":1080,"h":1080},{"id":"1831212218874241299","g":"2024-09-04","p":"2024-09-04","ts":"2024-09-04T06:06:29Z","t":"240904 로투킹 커피차 츄러스 한 입 하실래염???","u":"https://x.com/Mellowapricot_9/status/1831212218874241299","f":"1831212218874241299.mp4","s":10,"w":1080,"h":1080},{"id":"1777336536276795462","g":"2024-04-06","p":"2024-04-08","ts":"2024-04-08T14:03:46Z","t":"240406-07 LUVITY GAME FANCON '파이팅해야지' Jungmo focus multi cam 🎥https://youtu.be/3yDqxDknwIA","u":"https://x.com/Mellowapricot_9/status/1777336536276795462","f":"1777336536276795462.mp4","s":206,"w":3840,"h":2160},{"id":"1739638661388575019","g":"2023-12-25","p":"2023-12-26","ts":"2023-12-26T13:25:52Z","t":"231225 가요대전 'Groovy 그루비(Christmas ver.)' Jungmo focus cam 🎥https://youtu.be/AiuBYQsRfec","u":"https://x.com/Mellowapricot_9/status/1739638661388575019","f":"1739638661388575019.mp4","s":190,"w":1920,"h":1080},{"id":"1735688408184520974","g":"2023-12-15","p":"2023-12-16","ts":"2023-12-15T15:48:58Z","t":"231215 Megaphone📣","u":"https://x.com/Mellowapricot_9/status/1735688408184520974","f":"1735688408184520974.mp4","s":181,"w":1080,"h":1080},{"id":"1658727484932898816","g":"2023-05-13","p":"2023-05-17","ts":"2023-05-17T06:53:44Z","t":"230513-14 MASTERPIECE CONCERT '플라이 fly' Jungmo focus multi cam [4k] 🎥 https://youtu.be/2mwW6lgM5ms","u":"https://x.com/Mellowapricot_9/status/1658727484932898816","f":"1658727484932898816.mp4","s":140,"w":1280,"h":720},{"id":"1657752529176756225","g":"2023-05-14","p":"2023-05-14","ts":"2023-05-14T14:19:37Z","t":"📽 230514 온다 새로운 중독이","u":"https://x.com/Mellowapricot_9/status/1657752529176756225","f":"1657752529176756225.mp4","s":64,"w":1280,"h":720},{"id":"1657748107529191428","g":"2023-05-14","p":"2023-05-14","ts":"2023-05-14T14:02:02Z","t":"📽 230514 겜블러모","u":"https://x.com/Mellowapricot_9/status/1657748107529191428","f":"1657748107529191428.mp4","s":26,"w":1280,"h":720},{"id":"1657747248523116544","g":"2023-05-14","p":"2023-05-14","ts":"2023-05-14T13:58:38Z","t":"📽 230514 나 동까스즈 좋 아 하 나 봐","u":"https://x.com/Mellowapricot_9/status/1657747248523116544","f":"1657747248523116544.mp4","s":20,"w":1280,"h":720},{"id":"1657393383579750400","g":"2023-05-13","p":"2023-05-13","ts":"2023-05-13T14:32:30Z","t":"📽 230513 키우시는 강아지가 참 귀엽네요","u":"https://x.com/Mellowapricot_9/status/1657393383579750400","f":"1657393383579750400.mp4","s":44,"w":1280,"h":720},{"id":"1657388960568737793","g":"2023-05-13","p":"2023-05-13","ts":"2023-05-13T14:14:55Z","t":"📽 230513 얘들아(0명) 플라이하자🥸","u":"https://x.com/Mellowapricot_9/status/1657388960568737793","f":"1657388960568737793.mp4","s":55,"w":1280,"h":720},{"id":"1657387980020150272","g":"2023-05-13","p":"2023-05-13","ts":"2023-05-13T14:11:01Z","t":"📽 230513 플라이✈️하나로 증명 가능한 티켓값 일억오천사백만원의 가치","u":"https://x.com/Mellowapricot_9/status/1657387980020150272","f":"1657387980020150272.mp4","s":32,"w":1280,"h":720},{"id":"1639604087498080258","g":"2023-03-25","p":"2023-03-25","ts":"2023-03-25T12:24:11Z","t":"230325 팬싸인회 누나~(흐물) 내일바여~(흐물)","u":"https://x.com/Mellowapricot_9/status/1639604087498080258","f":"1639604087498080258.mp4","s":5,"w":1280,"h":720},{"id":"1636062164132958208","g":"2023-03-15","p":"2023-03-16","ts":"2023-03-15T17:49:51Z","t":"230315 아이돌라디오 잘생긴정모+귀여운정모+바부정모(31초)","u":"https://x.com/Mellowapricot_9/status/1636062164132958208","f":"1636062164132958208.mp4","s":41,"w":720,"h":720},{"id":"1636048232743854082","g":"2023-03-15","p":"2023-03-16","ts":"2023-03-15T16:54:29Z","t":"230315 아이돌라디오 잼민아!!!!!","u":"https://x.com/Mellowapricot_9/status/1636048232743854082","f":"1636048232743854082.mp4","s":8,"w":720,"h":720},{"id":"1634504576291446784","g":"2023-03-11","p":"2023-03-11","ts":"2023-03-11T10:40:33Z","t":"`·. - 테디베어 - 들어보세요 00:00 ─── 🎀 ─── 02:05","u":"https://x.com/Mellowapricot_9/status/1634504576291446784","f":"1634504576291446784.mp4","s":25,"w":720,"h":720},{"id":"1627319360514822144","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:49:04Z","t":"230219 팬콘 엔딩멘트 정모 (2/2)","u":"https://x.com/Mellowapricot_9/status/1627319360514822144","f":"1627319360514822144.mp4","s":125,"w":1920,"h":1080},{"id":"1627319348275851265","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:49:01Z","t":"230219 팬콘 엔딩멘트 정모 (1/2)","u":"https://x.com/Mellowapricot_9/status/1627319348275851265","f":"1627319348275851265.mp4","s":77,"w":1920,"h":1080},{"id":"1627313243063730179","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:24:45Z","t":"230219 팬콘 빵빵준 비선실세","u":"https://x.com/Mellowapricot_9/status/1627313243063730179","f":"1627313243063730179.mp4","s":26,"w":1920,"h":1080},{"id":"1627311183605952513","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:16:34Z","t":"230219 팬콘 편지 보고 눈물 참고 객석 보고🥺","u":"https://x.com/Mellowapricot_9/status/1627311183605952513","f":"1627311183605952513.mp4","s":51,"w":1920,"h":1080},{"id":"1627308415923142657","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:05:34Z","t":"230219 팬콘 내나이 마흔다섯여섯 냥집사의 꿈을 갖다","u":"https://x.com/Mellowapricot_9/status/1627308415923142657","f":"1627308415923142657.mp4","s":35,"w":1920,"h":1080},{"id":"1626963835818221568","g":"2023-02-18","p":"2023-02-19","ts":"2023-02-18T15:16:20Z","t":"230218 팬콘 러비티들 목소리 들으려고 인이어 빼는 벨루가 어때","u":"https://x.com/Mellowapricot_9/status/1626963835818221568","f":"1626963835818221568.mp4","s":34,"w":1920,"h":1080},{"id":"1626956676627849218","g":"2023-02-18","p":"2023-02-18","ts":"2023-02-18T14:47:53Z","t":"230218 팬콘 뽀삐뽀삐 (*･ω･*) 뽀삐뽀삐","u":"https://x.com/Mellowapricot_9/status/1626956676627849218","f":"1626956676627849218.mp4","s":24,"w":1920,"h":1080},{"id":"1607758977328361473","g":"2022-12-24","p":"2022-12-28","ts":"2022-12-27T15:23:05Z","t":"221224 가요대전 '파티락 Party rock' Jungmo focus cam 🎥 https://youtu.be/UIV3REkUCHw","u":"https://x.com/Mellowapricot_9/status/1607758977328361473","f":"1607758977328361473.mp4","s":140,"w":1280,"h":720},{"id":"1607035976626626563","g":"2022-12-24","p":"2022-12-26","ts":"2022-12-25T15:30:08Z","t":"221224 가요대전 'Hype boy & Groove back' Jungmo focus cam 🎥 Hype boy https://youtu.be/XdukVzoAn2U 🎥 Groove back https://youtube.com/shorts/2W73makTY6E?feature=share","u":"https://x.com/Mellowapricot_9/status/1607035976626626563","f":"1607035976626626563.mp4","s":46,"w":1280,"h":676},{"id":"1581506608051654657","g":"2022-10-15","p":"2022-10-16","ts":"2022-10-16T04:45:32Z","t":"221015 마뮤테 해피벨루가🐋🐬","u":"https://x.com/Mellowapricot_9/status/1581506608051654657","f":"1581506608051654657.mp4","s":6,"w":720,"h":1280},{"id":"1548687970948919296","g":"2022-07-17","p":"2022-07-18","ts":"2022-07-17T15:16:00Z","t":"220717 시즌썸머콘 정모가 소개하는 여름 추천곡🎵 바다 여름안에서 러빙유 그리고 클라우드 나인...♥ 🎥 https://youtu.be/3eCAfU7CLE4","u":"https://x.com/Mellowapricot_9/status/1548687970948919296","f":"1548687970948919296.mp4","s":101,"w":1920,"h":1080},{"id":"1548665761979256832","g":"2022-07-17","p":"2022-07-17","ts":"2022-07-17T13:47:45Z","t":"220717 시즌 썸머콘 🎥비비드 Vivid","u":"https://x.com/Mellowapricot_9/status/1548665761979256832","f":"1548665761979256832.mp4","s":34,"w":1920,"h":1080},{"id":"1543955939333513216","g":"2022-07-03","p":"2022-07-04","ts":"2022-07-04T13:52:35Z","t":"220703 UNICON '비비드 vivid' Jungmo focus cam [4k] 🎥 https://youtu.be/pPjnLQhHwCo","u":"https://x.com/Mellowapricot_9/status/1543955939333513216","f":"1543955939333513216.mp4","s":135,"w":1920,"h":1080},{"id":"1517150773280272390","g":"2022-04-02","p":"2022-04-21","ts":"2022-04-21T14:38:26Z","t":"220402-03 CENTER OF GRAVITY 'Believer' Jungmo focus cam 🎥 https://youtu.be/BZjgITZWjNw","u":"https://x.com/Mellowapricot_9/status/1517150773280272390","f":"1517150773280272390.mp4","s":114,"w":1920,"h":1080},{"id":"1516800733802221571","g":"2022-04-02","p":"2022-04-21","ts":"2022-04-20T15:27:30Z","t":"220402-03 CENTER OF GRAVITY '좋아하나봐' Jungmo focus cam 🎥 https://youtu.be/EOeRHb2jWRg","u":"https://x.com/Mellowapricot_9/status/1516800733802221571","f":"1516800733802221571.mp4","s":77,"w":1920,"h":1080},{"id":"1516441544639021056","g":"2022-04-02","p":"2022-04-20","ts":"2022-04-19T15:40:00Z","t":"220402-03 CENTER OF GRAVITY 'Divin' Jungmo focus cam 🎥 https://youtu.be/IudYRZDKp_w","u":"https://x.com/Mellowapricot_9/status/1516441544639021056","f":"1516441544639021056.mp4","s":89,"w":1280,"h":720},{"id":"1510615707091804161","g":"2022-04-03","p":"2022-04-03","ts":"2022-04-03T13:50:25Z","t":"220403 콘서트는 끝이 났지만 우리는 계속 함께일거니까💗","u":"https://x.com/Mellowapricot_9/status/1510615707091804161","f":"1510615707091804161.mp4","s":36,"w":1920,"h":1080},{"id":"1510613982146555914","g":"2022-04-03","p":"2022-04-03","ts":"2022-04-03T13:43:33Z","t":"220403 Divin'🌊","u":"https://x.com/Mellowapricot_9/status/1510613982146555914","f":"1510613982146555914.mp4","s":27,"w":1920,"h":1080},{"id":"1510613686901088257","g":"2022-04-03","p":"2022-04-03","ts":"2022-04-03T13:42:23Z","t":"220403 좋아하나봐💗","u":"https://x.com/Mellowapricot_9/status/1510613686901088257","f":"1510613686901088257.mp4","s":20,"w":1920,"h":1080},{"id":"1508340634561966081","g":"2022-03-28","p":"2022-03-28","ts":"2022-03-28T07:10:05Z","t":"220328 마뮤테 영통 정모 주먹 안 작고 강력하다고 주먹 보여주는데 너무 짝음🤣🤣","u":"https://x.com/Mellowapricot_9/status/1508340634561966081","f":"1508340634561966081.mp4","s":5,"w":720,"h":1280},{"id":"1482689203129688065","g":"2022-01-15","p":"2022-01-16","ts":"2022-01-16T12:20:27Z","t":"220115 케이팝클릭 'Celebrate' Jungmo focus cam 🎥 https://youtu.be/GyUxS7neuSg","u":"https://x.com/Mellowapricot_9/status/1482689203129688065","f":"1482689203129688065.mp4","s":124,"w":1280,"h":720},{"id":"1463841738213134344","g":"2021-11-07","p":"2021-11-25","ts":"2021-11-25T12:07:21Z","t":"211107 'VENI VIDI VICI' fansign event Jungmo focus cam Full🎥 https://youtu.be/WLDek9YkyZU","u":"https://x.com/Mellowapricot_9/status/1463841738213134344","f":"1463841738213134344.mp4","s":114,"w":1920,"h":1080},{"id":"1463028082550341633","g":"2021-11-21","p":"2021-11-23","ts":"2021-11-23T06:14:11Z","t":"211121 C-DELIVERY 'Sunrise' Jungmo focus cam 4K full🎥 https://youtu.be/H7lh3WqRcQM","u":"https://x.com/Mellowapricot_9/status/1463028082550341633","f":"1463028082550341633.mp4","s":133,"w":1920,"h":1080},{"id":"1462723169542832129","g":"2021-11-21","p":"2021-11-22","ts":"2021-11-22T10:02:34Z","t":"211121 C-DELIVERY 'give me your love' Jungmo focus cam 4K full 🎥 https://youtu.be/FDPZeFpu4eI","u":"https://x.com/Mellowapricot_9/status/1462723169542832129","f":"1462723169542832129.mp4","s":129,"w":1920,"h":1080},{"id":"1462717858383732736","g":"2021-11-20","p":"2021-11-22","ts":"2021-11-22T09:41:28Z","t":"211120 C-DELIVERY '고고 gogo' Jungmo focus cam 🎥 https://youtu.be/VlhAPvXMT9c","u":"https://x.com/Mellowapricot_9/status/1462717858383732736","f":"1462717858383732736.mp4","s":131,"w":1920,"h":1080},{"id":"1462432887668555778","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:49:05Z","t":"211121 (원진이가 머리에 꽃잎 올려놓은것도 못알아챈) 바보가 (구정모 슬로건 거꾸로 들고있던) 바보에게","u":"https://x.com/Mellowapricot_9/status/1462432887668555778","f":"1462432887668555778.mp4","s":19,"w":1920,"h":1080},{"id":"1462425003962474496","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:17:46Z","t":"211121 먹깨비에 진심인 정모","u":"https://x.com/Mellowapricot_9/status/1462425003962474496","f":"1462425003962474496.mp4","s":10,"w":1920,"h":1080},{"id":"1462424824060338182","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:17:03Z","t":"211121 마.피.삼 (마침내 피할수 없는 삼행시라는 뜻)","u":"https://x.com/Mellowapricot_9/status/1462424824060338182","f":"1462424824060338182.mp4","s":80,"w":1920,"h":1080},{"id":"1462424457587220486","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:15:35Z","t":"211121 정모 엔딩멘트 정모: 나는 이 일을 하길 잘했다😄 멜리콧: 나는 러비티 하길 잘했다😭","u":"https://x.com/Mellowapricot_9/status/1462424457587220486","f":"1462424457587220486.mp4","s":41,"w":1920,"h":1080},{"id":"1462414495767154693","g":"2021-11-20","p":"2021-11-21","ts":"2021-11-21T13:36:00Z","t":"211120 '내가누구게'팀의 결성과정❣️","u":"https://x.com/Mellowapricot_9/status/1462414495767154693","f":"1462414495767154693.mp4","s":42,"w":1920,"h":1080},{"id":"1462080719950213128","g":"2021-11-20","p":"2021-11-21","ts":"2021-11-20T15:29:42Z","t":"211120 ... 아모르 파티 ♪ O","u":"https://x.com/Mellowapricot_9/status/1462080719950213128","f":"1462080719950213128.mp4","s":70,"w":1920,"h":1080},{"id":"1462071449800347651","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:52:52Z","t":"211120 아이폰을사랑하는정모: 갤럭시? 아주 대단하신 분들이지~!","u":"https://x.com/Mellowapricot_9/status/1462071449800347651","f":"1462071449800347651.mp4","s":23,"w":1920,"h":1080},{"id":"1462068505189273601","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:41:10Z","t":"211120 스물둘... 중앙제어 요술봉이 신기할 나이","u":"https://x.com/Mellowapricot_9/status/1462068505189273601","f":"1462068505189273601.mp4","s":13,"w":1920,"h":1080},{"id":"1462064453516734466","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:25:04Z","t":"211120 ?? : 구정모바보","u":"https://x.com/Mellowapricot_9/status/1462064453516734466","f":"1462064453516734466.mp4","s":9,"w":1920,"h":1080},{"id":"1462063634859782146","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:21:49Z","t":"211120 러 비티야!😍 비 가 오나 눈이 오나🌨 티 비 안에서나 밖에서나 항상 응원할게 (사랑해❣)","u":"https://x.com/Mellowapricot_9/status/1462063634859782146","f":"1462063634859782146.mp4","s":29,"w":1920,"h":1080},{"id":"1462058662462210058","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:02:03Z","t":"211120 정모친구 호랑모를 소개합니다","u":"https://x.com/Mellowapricot_9/status/1462058662462210058","f":"1462058662462210058.mp4","s":25,"w":1920,"h":1080},{"id":"1460254099576799240","g":"2021-11-06","p":"2021-11-15","ts":"2021-11-15T14:31:22Z","t":"211106 'VENI VIDI VICI' fansign event Jungmo focus cam Full🎥 https://youtu.be/rU3OFWWYd-Y","u":"https://x.com/Mellowapricot_9/status/1460254099576799240","f":"1460254099576799240.mp4","s":112,"w":1920,"h":1080},{"id":"1457707770338103299","g":"2021-11-07","p":"2021-11-08","ts":"2021-11-08T13:53:10Z","t":"211107 토끼친구 만난 정모🐰","u":"https://x.com/Mellowapricot_9/status/1457707770338103299","f":"1457707770338103299.mp4","s":51,"w":720,"h":720},{"id":"1450383673295998976","g":"2021-10-19","p":"2021-10-19","ts":"2021-10-19T08:49:49Z","t":"211019 영상통화 팬싸인회 정모 놀리는게 세상에서 젤 재밌어서 미안하다...","u":"https://x.com/Mellowapricot_9/status/1450383673295998976","f":"1450383673295998976.mp4","s":25,"w":720,"h":1280},{"id":"1450378742031794177","g":"2021-10-19","p":"2021-10-19","ts":"2021-10-19T08:30:13Z","t":"211019 영상통화 팬싸인회 정모가 어제 넷플에서 봤다는 애니메이션 뭔지 물어봤는데 걍 초딩임ㅜㅜㅋㅋㅋㅋ","u":"https://x.com/Mellowapricot_9/status/1450378742031794177","f":"1450378742031794177.mp4","s":21,"w":720,"h":1280},{"id":"1431641815929688069","g":"2021-08-29","p":"2021-08-29","ts":"2021-08-28T15:36:22Z","t":"210829 영상통화 팬싸인회 정모한테 연기수업듣다가 별안간 화면 멈춘 썰푼다(ㅋㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/1431641815929688069","f":"1431641815929688069.mp4","s":45,"w":720,"h":720},{"id":"1431640786269999106","g":"2021-08-29","p":"2021-08-29","ts":"2021-08-28T15:32:16Z","t":"210829 영상통화 팬싸인회 아기 정모 팝콘 먹이기🍿","u":"https://x.com/Mellowapricot_9/status/1431640786269999106","f":"1431640786269999106.mp4","s":26,"w":720,"h":720},{"id":"1429670106066427906","g":"2021-08-21","p":"2021-08-23","ts":"2021-08-23T05:01:29Z","t":"210821 영상통화 팬싸인회 하늘에서 자발적으로 내려왔는데 고양이가 되어버린(?) 천사정모🤍😇","u":"https://x.com/Mellowapricot_9/status/1429670106066427906","f":"1429670106066427906.mp4","s":23,"w":720,"h":1280},{"id":"1389576393487384576","g":"2021-03-20","p":"2021-05-04","ts":"2021-05-04T13:43:23Z","t":"210320 '배드해빗 Bad habit' fansign event Jungmo focus cam Full🎥 https://youtu.be/MgV34q0CiEk","u":"https://x.com/Mellowapricot_9/status/1389576393487384576","f":"1389576393487384576.mp4","s":125,"w":1280,"h":720},{"id":"1376784703319994375","g":"2021-03-30","p":"2021-03-30","ts":"2021-03-30T06:33:47Z","t":"210330 영상통화 팬싸인회 야외에서 영통하는데 제법 아이돌같은 드립치길래 오구오구해줬더니 넿ㅎㅎ☺☺하는게 너무 귀여움..","u":"https://x.com/Mellowapricot_9/status/1376784703319994375","f":"1376784703319994375.mp4","s":10,"w":720,"h":1280},{"id":"1370690858836582401","g":"2021-03-13","p":"2021-03-13","ts":"2021-03-13T10:59:01Z","t":"210313 영상통화 팬싸인회 구정모 아기냐ㅜ","u":"https://x.com/Mellowapricot_9/status/1370690858836582401","f":"1370690858836582401.mp4","s":8,"w":720,"h":1280},{"id":"1365997712747864069","g":"2021-02-28","p":"2021-02-28","ts":"2021-02-28T12:10:08Z","t":"210228 영상통화 팬싸인회 멤버들이 연습생 시절 정모같다고 했다구 회춘...?했대요(?)😁","u":"https://x.com/Mellowapricot_9/status/1365997712747864069","f":"1365997712747864069.mp4","s":5,"w":720,"h":1280},{"id":"1363479242286235651","g":"2021-02-21","p":"2021-02-21","ts":"2021-02-21T13:22:38Z","t":"210221 영상통화 팬싸인회 정모 예쁜거 정모도 알지요.. 하지만 진정해야함... 정모가 진정하랬음....🥺","u":"https://x.com/Mellowapricot_9/status/1363479242286235651","f":"1363479242286235651.mp4","s":14,"w":720,"h":1280},{"id":"1363065569063309312","g":"2021-02-20","p":"2021-02-20","ts":"2021-02-20T09:58:50Z","t":"210220 영상통화 팬싸인회 오늘 얼굴 미쳤다","u":"https://x.com/Mellowapricot_9/status/1363065569063309312","f":"1363065569063309312.mp4","s":7,"w":720,"h":1280},{"id":"1359399604479905793","g":"2021-02-10","p":"2021-02-10","ts":"2021-02-10T07:11:36Z","t":"210210 영상통화 팬싸인회 앞으로도 행복한 일만 가득할거야🧡","u":"https://x.com/Mellowapricot_9/status/1359399604479905793","f":"1359399604479905793.mp4","s":3,"w":720,"h":1280},{"id":"1358012506074013698","g":"2021-02-06","p":"2021-02-06","ts":"2021-02-06T11:19:46Z","t":"210206 영상통화 팬싸인회 아기고양이강아지 볼따구 만지는 모습 공유","u":"https://x.com/Mellowapricot_9/status/1358012506074013698","f":"1358012506074013698.mp4","s":11,"w":720,"h":1280},{"id":"1358011118531190784","g":"2021-02-06","p":"2021-02-06","ts":"2021-02-06T11:14:15Z","t":"210206 영상통화 팬싸인회 어제 하루 정말 행복했다는 정모🥺","u":"https://x.com/Mellowapricot_9/status/1358011118531190784","f":"1358011118531190784.mp4","s":6,"w":720,"h":1280},{"id":"1355841574505074691","g":"2021-01-31","p":"2021-01-31","ts":"2021-01-31T11:33:16Z","t":"210131 영상통화 팬싸인회 기특고양이 천재고양이 랜선 쓰담쓰담 칭찬해주기👋👋","u":"https://x.com/Mellowapricot_9/status/1355841574505074691","f":"1355841574505074691.mp4","s":6,"w":720,"h":1280},{"id":"1355837576272199681","g":"2021-01-31","p":"2021-01-31","ts":"2021-01-31T11:17:23Z","t":"210131 영상통화 팬싸인회 보컬모 칭찬했더니 또 막 할거라고 기대해달래요🤤","u":"https://x.com/Mellowapricot_9/status/1355837576272199681","f":"1355837576272199681.mp4","s":2,"w":720,"h":1280},{"id":"1355834037957402626","g":"2021-01-31","p":"2021-01-31","ts":"2021-01-31T11:03:19Z","t":"210131 영상통화 팬싸인회 구정모 너...강아지야..?🥺","u":"https://x.com/Mellowapricot_9/status/1355834037957402626","f":"1355834037957402626.mp4","s":3,"w":720,"h":1280},{"id":"1322861795535589376","g":"2020-11-01","p":"2020-11-01","ts":"2020-11-01T11:23:24Z","t":"201101 영상통화 팬싸인회 막방이지만 안울고 기다리겠다니까 더 성숙해진 모습 좋다고 어른스러워졌다고..(?) 칭찬작렬해주는 정모ㅋㅋㅋ🤣🤣🧡","u":"https://x.com/Mellowapricot_9/status/1322861795535589376","f":"1322861795535589376.mp4","s":12,"w":720,"h":1278},{"id":"1322860569125249024","g":"2020-11-01","p":"2020-11-01","ts":"2020-11-01T11:18:31Z","t":"201101 영상통화 팬싸인회 머리 귀엽다고 했을 뿐인데🤣 필사적으로 홍합 아니라는 정모ㅋㅋ🤣","u":"https://x.com/Mellowapricot_9/status/1322860569125249024","f":"1322860569125249024.mp4","s":8,"w":720,"h":1278},{"id":"1320373146810155008","g":"2020-10-25","p":"2020-10-25","ts":"2020-10-25T14:34:24Z","t":"201025 영상통화 팬싸인회 브이앱에서 말했던 연습 중인 곡들 꼭 들려주겠다고 약속도 하고 말도 예쁘게하는 구천사😭😇🧡","u":"https://x.com/Mellowapricot_9/status/1320373146810155008","f":"1320373146810155008.mp4","s":17,"w":720,"h":1278},{"id":"1319954788260298758","g":"2020-10-24","p":"2020-10-24","ts":"2020-10-24T10:51:59Z","t":"201024 영상통화 팬싸인회 머리 자른거 바로 알아봐서 칭찬작렬해줬더니 뿌듯모됨😍🧡","u":"https://x.com/Mellowapricot_9/status/1319954788260298758","f":"1319954788260298758.mp4","s":15,"w":720,"h":1278},{"id":"1319951253808377856","g":"2020-10-24","p":"2020-10-24","ts":"2020-10-24T10:37:57Z","t":"201024 영상통화 팬싸인회 정모가 오늘 한 머리는 뽀글..뽀..글머리☺","u":"https://x.com/Mellowapricot_9/status/1319951253808377856","f":"1319951253808377856.mp4","s":7,"w":720,"h":1278},{"id":"1319948644397662208","g":"2020-10-24","p":"2020-10-24","ts":"2020-10-24T10:27:34Z","t":"201024 영상통화 팬싸인회 태영이한테 칭찬하고 넘어갔더니 둘만 아는 얘기했다구 -.-+ 이 표정하는 귀여운 정모ㅋㅋㅋ🧡","u":"https://x.com/Mellowapricot_9/status/1319948644397662208","f":"1319948644397662208.mp4","s":11,"w":720,"h":1278},{"id":"1302211332905734144","g":"2020-09-05","p":"2020-09-05","ts":"2020-09-05T11:45:50Z","t":"200905 영상통화 팬싸인회 짧지만 별안간 어깨터는 정모가 귀여워서..😭😭🧡","u":"https://x.com/Mellowapricot_9/status/1302211332905734144","f":"1302211332905734144.mp4","s":8,"w":720,"h":1278},{"id":"1300818763336396800","g":"2020-09-01","p":"2020-09-02","ts":"2020-09-01T15:32:15Z","t":"200901 더쇼 퇴근🧡 1위해서 짱 신남비티🤩🤩🎶","u":"https://x.com/Mellowapricot_9/status/1300818763336396800","f":"1300818763336396800.mp4","s":14,"w":1280,"h":720},{"id":"1300763611619405824","g":"2020-09-01","p":"2020-09-01","ts":"2020-09-01T11:53:06Z","t":"200901 더쇼 퇴근🧡 우리 정모 1위 축하해🥳 앞으로 더 오레오래 보자😭😭","u":"https://x.com/Mellowapricot_9/status/1300763611619405824","f":"1300763611619405824.mp4","s":8,"w":1280,"h":720}];
+    const YT_VIDEOS = [{"id":"JtucRQimhCA","k":"s","g":"2026-09-07","p":"2026-09-09","t":"260907 탐정 크크루 팝업 | 크래비티 정모 | 정모가 알려주는 범인 힌트","d":"0:17","v":null,"u":"https://www.youtube.com/shorts/JtucRQimhCA"},{"id":"IZs5QHmX6Qs","k":"s","g":"2026-09-07","p":"2026-09-09","t":"260907 탐정 크크루 팝업 크래비티 정모 | 크크루 꾸미기","d":"0:36","v":null,"u":"https://www.youtube.com/shorts/IZs5QHmX6Qs"},{"id":"r1NBbmFNfOs","k":"s","g":"2026-09-07","p":"2026-09-09","t":"260907 크래비티 탐정 크크루 팝업에 나타난 구코난 | 마지막에 귀 빨개진거 보실 분","d":"1:09","v":null,"u":"https://www.youtube.com/shorts/r1NBbmFNfOs"},{"id":"U3v2PjfzB8M","k":"s","g":"2026-03-05","p":"2026-03-05","t":"260305 무신사x나이키에어맥스 팝업 정모","d":"0:40","v":null,"u":"https://www.youtube.com/shorts/U3v2PjfzB8M"},{"id":"tFHku5zfPkw","k":"s","g":"2026-03-05","p":"2026-03-05","t":"정모의 나무 챌린지","d":"0:29","v":null,"u":"https://www.youtube.com/shorts/tFHku5zfPkw"},{"id":"jl0CNpbsDrU","k":"s","g":"2025-09-26","p":"2025-09-26","t":"250926 캣워크페스타 정모","d":"1:38","v":null,"u":"https://www.youtube.com/shorts/jl0CNpbsDrU"},{"id":"M1eoq10ahP4","k":"s","g":"2024-10-01","p":"2024-10-01","t":"[크래비티/정모] 240929 팬콘 '시나노코 챌린지'","d":"0:25","v":null,"u":"https://www.youtube.com/shorts/M1eoq10ahP4"},{"id":"JAgQQ140kk0","k":"v","g":"2024-09-28","p":"2024-10-01","t":"240928-29 BEYOND YOUR MEMORIES FAN CONCERT 크래비티 정모 '고래'/ Jungmo focus multi cam (구정모 직캠)","d":"3:16","v":2000,"u":"https://www.youtube.com/watch?v=JAgQQ140kk0"},{"id":"fXR0NR0jFs4","k":"v","g":"2024-09-28","p":"2024-09-30","t":"240928-29 BEYOND YOUR MEMORIES FAN CONCERT 크래비티 정모 'Jopping'/ Jungmo focus multi cam (구정모 직캠)","d":"4:11","v":1200,"u":"https://www.youtube.com/watch?v=fXR0NR0jFs4"},{"id":"3yDqxDknwIA","k":"v","g":"2024-04-06","p":"2024-04-08","t":"240406-07 LUVITY GAME FAN CONCERT 크래비티 정모 '파이팅해야지'/ Jungmo focus multi cam (구정모 직캠)","d":"3:27","v":737,"u":"https://www.youtube.com/watch?v=3yDqxDknwIA"},{"id":"AiuBYQsRfec","k":"v","g":"2023-12-25","p":"2023-12-26","t":"231225 가요대전 크래비티 정모 'GROOVY 그루비(Christmas ver.)''/ Jungmo focus cam (구정모 직캠)","d":"3:10","v":608,"u":"https://www.youtube.com/watch?v=AiuBYQsRfec"},{"id":"2mwW6lgM5ms","k":"v","g":"2023-05-13","p":"2023-05-17","t":"230513-14 MASTERPIECE CONCERT 크래비티 정모 'FLY 플라이'/ Jungmo focus multi cam (구정모 직캠)","d":"3:20","v":3700,"u":"https://www.youtube.com/watch?v=2mwW6lgM5ms"},{"id":"UIV3REkUCHw","k":"v","g":"2022-12-24","p":"2022-12-28","t":"221224 가요대전 크래비티 정모 '파티락 Party rock' / jungmo focus cam (구정모 직캠)","d":"3:32","v":1700,"u":"https://www.youtube.com/watch?v=UIV3REkUCHw"},{"id":"XdukVzoAn2U","k":"v","g":"2022-12-24","p":"2022-12-26","t":"221224 가요대전 크래비티 정모 '하입보이 Hype Boy' / jungmo focus cam (구정모 직캠)","d":"0:47","v":11000,"u":"https://www.youtube.com/watch?v=XdukVzoAn2U"},{"id":"2W73makTY6E","k":"s","g":"2022-12-24","p":"2022-12-26","t":"221224 가요대전 Groove back 그루브백 정모","d":"0:27","v":null,"u":"https://www.youtube.com/shorts/2W73makTY6E"},{"id":"3eCAfU7CLE4","k":"v","g":"2022-07-17","p":"2022-07-18","t":"220717 크래비티 정모의 여름 플레이리스트 추천 (구정모 직캠)","d":"1:42","v":988,"u":"https://www.youtube.com/watch?v=3eCAfU7CLE4"},{"id":"pPjnLQhHwCo","k":"v","g":"2022-07-03","p":"2022-07-04","t":"220703 유니콘 크래비티 정모 '비비드 VIVID' / jungmo focus multi cam (구정모 직캠)","d":"3:28","v":5300,"u":"https://www.youtube.com/watch?v=pPjnLQhHwCo"},{"id":"BZjgITZWjNw","k":"v","g":"2022-04-02","p":"2022-04-21","t":"220402-03 CENTER OF GRAVITY 크래비티 정모 'Believer' / Jungmo focus cam (구정모 직캠)","d":"3:38","v":4600,"u":"https://www.youtube.com/watch?v=BZjgITZWjNw"},{"id":"EOeRHb2jWRg","k":"v","g":"2022-04-02","p":"2022-04-20","t":"220402-03 CENTER OF GRAVITY 크래비티 정모 '좋아하나봐' / Jungmo focus cam (구정모 직캠)","d":"2:52","v":4500,"u":"https://www.youtube.com/watch?v=EOeRHb2jWRg"},{"id":"IudYRZDKp_w","k":"v","g":"2022-04-02","p":"2022-04-20","t":"220402-03 CENTER OF GRAVITY 크래비티 정모 'Divin' / Jungmo focus cam (구정모 직캠)","d":"3:14","v":5200,"u":"https://www.youtube.com/watch?v=IudYRZDKp_w"},{"id":"4UGK8z8LFEE","k":"s","g":"2022-02-10","p":"2022-02-10","t":"[크래비티/정모] 정모 끼모 맞다","d":"0:28","v":null,"u":"https://www.youtube.com/shorts/4UGK8z8LFEE"},{"id":"xqr-05i_sGA","k":"s","g":"2022-02-10","p":"2022-02-10","t":"[크래비티/정모] 애교 3종세트 ♡","d":"0:07","v":null,"u":"https://www.youtube.com/shorts/xqr-05i_sGA"},{"id":"GyUxS7neuSg","k":"v","g":"2022-01-15","p":"2022-01-16","t":"220115 케이팝클릭 크래비티 정모 'celebrate' / jungmo focus cam (구정모 직캠)","d":"2:24","v":3700,"u":"https://www.youtube.com/watch?v=GyUxS7neuSg"},{"id":"H7lh3WqRcQM","k":"v","g":"2021-11-21","p":"2021-11-23","t":"211121 C-DELIVERY 크래비티 정모 'sunrise' / Jungmo focus cam (구정모 직캠)","d":"3:18","v":9800,"u":"https://www.youtube.com/watch?v=H7lh3WqRcQM"},{"id":"FDPZeFpu4eI","k":"v","g":"2021-11-21","p":"2021-11-22","t":"211121 C-DELIVERY 크래비티 정모 'give me your love' / Jungmo focus cam (구정모 직캠)","d":"3:27","v":7700,"u":"https://www.youtube.com/watch?v=FDPZeFpu4eI"},{"id":"tUbD_imcuCs","k":"v","g":"2021-11-20","p":"2021-11-23","t":"211120-21 C-DELIVERY 크래비티 정모 'celebrate' / Jungmo focus cam (구정모 직캠)","d":"3:19","v":4000,"u":"https://www.youtube.com/watch?v=tUbD_imcuCs"},{"id":"VlhAPvXMT9c","k":"v","g":"2021-11-20","p":"2021-11-22","t":"211120 C-DELIVERY 크래비티 정모 '고고 GOGO' / Jungmo focus cam (구정모 직캠)","d":"3:29","v":14000,"u":"https://www.youtube.com/watch?v=VlhAPvXMT9c"},{"id":"WLDek9YkyZU","k":"v","g":"2021-11-07","p":"2021-11-25","t":"211107 크래비티 vvv 팬싸인회 정모 focus","d":"2:25","v":1700,"u":"https://www.youtube.com/watch?v=WLDek9YkyZU"},{"id":"rU3OFWWYd-Y","k":"v","g":"2021-11-06","p":"2021-11-15","t":"211106 크래비티 vvv 팬싸인회 정모 focus","d":"1:56","v":3300,"u":"https://www.youtube.com/watch?v=rU3OFWWYd-Y"},{"id":"MgV34q0CiEk","k":"v","g":"2021-03-20","p":"2021-05-04","t":"210320 크래비티 배드해빗 팬싸인회 정모 focus","d":"3:27","v":3000,"u":"https://www.youtube.com/watch?v=MgV34q0CiEk"},{"id":"fsTCTns2V-A","k":"v","g":"2020-10-31","p":"2020-11-02","t":"201031 KMDF 크래비티 정모 '우아 Ohh Ahh' / Jungmo focus cam","d":"3:28","v":3100,"u":"https://www.youtube.com/watch?v=fsTCTns2V-A"},{"id":"k6iBfAlehyg","k":"v","g":"2020-10-31","p":"2020-11-01","t":"201031 KMDF 크래비티 정모 '플레임 flame' / Jungmo focus cam","d":"3:01","v":2000,"u":"https://www.youtube.com/watch?v=k6iBfAlehyg"}];
+
+    const VIDEO_DATA = [
+      ...X_VIDEOS.map(v => ({
+        kind: "x",
+        id: v.id,
+        groupDate: v.g,
+        postedDate: v.p,
+        ts: v.ts || v.p,
+        title: v.t,
+        caption: v.t,
+        tweetUrl: v.u,
+        fileName: v.f,
+        src: R2_BASE + "/videos/" + v.f,
+        thumb: R2_BASE + "/thumbs/x/" + v.id + ".jpg",
+        seconds: v.s || 0,
+        width: v.w || 0,
+        height: v.h || 0
+      })),
+      ...YT_VIDEOS.map(v => ({
+        kind: "yt",
+        ytType: v.k,
+        id: v.id,
+        groupDate: v.g,
+        postedDate: v.p,
+        ts: v.p,
+        title: v.t,
+        caption: v.t,
+        url: v.u,
+        thumb: R2_BASE + "/thumbs/yt/" + v.id + ".jpg",
+        durationText: v.d || "",
+        views: v.v
+      }))
+    ];
+    let vidQuery = "";
+    let vidSource = "all";
+    let vidFilteredX = [];
+    let vidViewerIndex = 0;
+    let vidSaving = false;
     const pvDateCounts = new Map();
     PREVIEW_DATA.forEach(t => {
       pvDateCounts.set(t.date, (pvDateCounts.get(t.date) || 0) + t.photos.length);
@@ -1823,6 +2213,7 @@
     }
 
     function hideExtraViews() {
+      closeVideoViewer();
       previewsView.hidden = true;
       videosView.hidden = true;
       projectsView.hidden = true;
@@ -1874,6 +2265,31 @@
       countBadge.textContent = "COMING SOON";
     }
 
+    function showVideos() {
+      viewingGallery = false;
+      toolbar.hidden = true;
+      hideExtraViews();
+      setActiveTab("videos");
+      eraHub.hidden = true;
+      eraSocial.hidden = true;
+      galleryTop.hidden = true;
+      viewToggle.hidden = true;
+      catFilters.hidden = true;
+      gallery.hidden = true;
+      gallery.textContent = "";
+      videosView.hidden = false;
+      vidQuery = "";
+      vidSearchInput.value = "";
+      vidSearchClear.classList.remove("show");
+      vidSource = "all";
+      vidFilterBtns.forEach(b => {
+        const on = b.dataset.src === "all";
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      renderVideos();
+    }
+
     function route() {
       const r = parseRoute();
       if (r.key !== lastRouteKey) {
@@ -1908,7 +2324,11 @@
         }
         return;
       }
-      if (r.view === "videos" || r.view === "projects") {
+      if (r.view === "videos") {
+        showVideos();
+        return;
+      }
+      if (r.view === "projects") {
         showComing(r.view);
         return;
       }
@@ -2236,6 +2656,284 @@
         section.appendChild(grid);
         pvGallery.appendChild(section);
       });
+    }
+
+    function videoDateCode(iso) {
+      return iso ? iso.slice(2).replace(/-/g, "") : "";
+    }
+
+    function videoDuration(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m + ":" + String(r).padStart(2, "0");
+    }
+
+    function updateVidPillCounts() {
+      const xc = VIDEO_DATA.filter(v => v.kind === "x").length;
+      const yc = VIDEO_DATA.filter(v => v.kind === "yt").length;
+      vidCountAll.textContent = String(xc + yc);
+      vidCountX.textContent = String(xc);
+      vidCountYt.textContent = String(yc);
+    }
+
+    function matchesVideoQuery(v, q) {
+      if (!q) return true;
+      const normQ = q.toLowerCase().replace(/\s+/g, "");
+      const g = v.groupDate || "";
+      const p = v.postedDate || "";
+      const gc = g.replace(/-/g, "");
+      const pc = p.replace(/-/g, "");
+      const hay = [
+        v.title || "",
+        v.caption || "",
+        v.kind === "yt" ? (v.ytType === "s" ? "youtube 유튜브 shorts 쇼츠" : "youtube 유튜브") : "x twitter 트위터",
+        g,
+        gc,
+        gc.slice(2),
+        g.replace(/-/g, "."),
+        g.slice(2).replace(/-/g, "."),
+        p,
+        pc,
+        pc.slice(2),
+        p.replace(/-/g, "."),
+        p.slice(2).replace(/-/g, "."),
+        v.kind === "x" ? v.id : ""
+      ].join(" ").toLowerCase().replace(/\s+/g, "");
+      return hay.includes(normQ);
+    }
+
+    function renderVideos() {
+      vidGallery.textContent = "";
+      const query = vidQuery.trim();
+      const searching = query.length > 0;
+      const list = VIDEO_DATA.filter(v => (vidSource === "all" || v.kind === vidSource) && matchesVideoQuery(v, query));
+      const groupsMap = new Map();
+      list.forEach(v => {
+        if (!groupsMap.has(v.groupDate)) groupsMap.set(v.groupDate, { date: v.groupDate, items: [] });
+        groupsMap.get(v.groupDate).items.push(v);
+      });
+      const groups = Array.from(groupsMap.values()).sort((a, b) => b.date.localeCompare(a.date));
+      groups.forEach(g => {
+        g.items.sort((a, b) => {
+          if (a.kind !== b.kind) return a.kind === "x" ? -1 : 1;
+          return (b.ts || "").localeCompare(a.ts || "");
+        });
+      });
+      vidFilteredX = [];
+      let seq = 0;
+      groups.forEach(g => g.items.forEach(item => {
+        item.seq = seq++;
+        if (item.kind === "x") {
+          item.xIndex = vidFilteredX.length;
+          vidFilteredX.push(item);
+        }
+      }));
+      if (searching) {
+        vidResultTitle.textContent = "\u201C" + query + "\u201D 검색 결과";
+      } else if (vidSource === "x") {
+        vidResultTitle.textContent = "X @Mellowapricot_9 영상";
+      } else if (vidSource === "yt") {
+        vidResultTitle.textContent = "YouTube @mellowapricot 영상";
+      } else {
+        vidResultTitle.textContent = "전체 영상";
+      }
+      vidResultCount.textContent = list.length + "개";
+      countBadge.textContent = list.length + " VIDEOS";
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = searching
+          ? "\u201C" + query + "\u201D에 맞는 영상이 없어요. 다른 날짜나 키워드로 찾아보세요."
+          : "이 출처에는 등록된 영상이 없어요.";
+        vidGallery.appendChild(empty);
+        return;
+      }
+      groups.forEach(group => {
+        const section = document.createElement("section");
+        section.className = "date-group";
+        const head = document.createElement("div");
+        head.className = "date-group-head";
+        const title = document.createElement("h2");
+        title.className = "date-group-title";
+        const code = document.createElement("span");
+        code.className = "date-group-code";
+        code.textContent = formatDotDate(group.date);
+        title.appendChild(code);
+        const noteSpan = document.createElement("span");
+        noteSpan.textContent = "영상";
+        title.appendChild(noteSpan);
+        const count = document.createElement("span");
+        count.className = "date-group-count";
+        count.textContent = group.items.length + "개";
+        head.appendChild(title);
+        head.appendChild(count);
+        section.appendChild(head);
+        const grid = document.createElement("div");
+        grid.className = "gallery";
+        group.items.forEach(item => {
+          const isYt = item.kind === "yt";
+          const landscape = isYt ? true : item.width >= item.height;
+          let fig;
+          if (isYt) {
+            fig = document.createElement("a");
+            fig.className = "frame vid-card landscape";
+            fig.href = item.url;
+            fig.target = "_blank";
+            fig.rel = "noopener noreferrer";
+          } else {
+            fig = document.createElement("figure");
+            fig.className = landscape ? "frame vid-card landscape" : "frame vid-card";
+            fig.tabIndex = 0;
+            fig.setAttribute("role", "button");
+            fig.setAttribute("aria-label", "영상 재생: " + item.title);
+            fig.addEventListener("click", () => openVideoViewer(item.xIndex));
+            fig.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openVideoViewer(item.xIndex);
+              }
+            });
+          }
+          fig.dataset.kind = item.kind;
+          const thumbWrap = document.createElement("div");
+          thumbWrap.className = "vid-thumb";
+          const img = document.createElement("img");
+          img.src = item.thumb;
+          img.alt = (isYt ? "유튜브 영상 " : "X 영상 ") + item.title;
+          img.loading = "lazy";
+          img.decoding = "async";
+          const play = document.createElement("span");
+          play.className = "vid-play";
+          play.setAttribute("aria-hidden", "true");
+          play.textContent = "▶";
+          const tag = document.createElement("span");
+          tag.className = "vid-tag";
+          tag.textContent = isYt ? (item.ytType === "s" ? "SHORTS" : "YOUTUBE") : "X";
+          const badge = document.createElement("span");
+          badge.className = "vid-badge";
+          badge.textContent = isYt ? (item.durationText || "YouTube") : videoDuration(item.seconds);
+          thumbWrap.appendChild(img);
+          thumbWrap.appendChild(play);
+          thumbWrap.appendChild(tag);
+          thumbWrap.appendChild(badge);
+          const meta = document.createElement("figcaption");
+          meta.className = "vid-meta";
+          const top = document.createElement("div");
+          top.className = "vid-meta-top";
+          const num = document.createElement("span");
+          num.className = "frame-num";
+          num.textContent = "#" + String(item.seq + 1).padStart(2, "0");
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "vid-date";
+          dateSpan.textContent = videoDateCode(item.groupDate) + (item.postedDate && item.postedDate !== item.groupDate ? " · 게시 " + videoDateCode(item.postedDate) : "");
+          top.appendChild(num);
+          top.appendChild(dateSpan);
+          const titleEl = document.createElement("div");
+          titleEl.className = "vid-title";
+          titleEl.textContent = item.title;
+          const subEl = document.createElement("div");
+          subEl.className = "vid-sub";
+          if (isYt) {
+            subEl.textContent = "YouTube에서 보기 ↗" + (item.views ? " · 조회 " + item.views.toLocaleString() : "");
+          } else {
+            subEl.textContent = videoDuration(item.seconds) + (item.width ? " · " + item.width + "×" + item.height : "");
+          }
+          meta.appendChild(top);
+          meta.appendChild(titleEl);
+          meta.appendChild(subEl);
+          fig.appendChild(thumbWrap);
+          fig.appendChild(meta);
+          grid.appendChild(fig);
+        });
+        section.appendChild(grid);
+        vidGallery.appendChild(section);
+      });
+    }
+
+    function openVideoViewer(idx) {
+      if (!vidFilteredX.length) return;
+      closeLightbox();
+      vidViewerIndex = ((idx % vidFilteredX.length) + vidFilteredX.length) % vidFilteredX.length;
+      updateVideoViewer();
+      videoModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeVideoViewer() {
+      if (!videoModal.classList.contains("open")) return;
+      vmVideo.pause();
+      vmVideo.removeAttribute("src");
+      vmVideo.load();
+      videoModal.classList.remove("open");
+      document.body.style.overflow = "";
+      vmSave.textContent = "저장";
+    }
+
+    function updateVideoViewer() {
+      const v = vidFilteredX[vidViewerIndex];
+      if (!v) return;
+      vmVideo.pause();
+      vmVideo.src = v.src;
+      vmVideo.poster = v.thumb;
+      vmVideo.load();
+      vmCounter.textContent = String(vidViewerIndex + 1).padStart(2, "0") + " / " + String(vidFilteredX.length).padStart(2, "0");
+      vmDate.textContent = formatDotDate(v.groupDate) + (v.postedDate && v.postedDate !== v.groupDate ? " · 게시 " + formatDotDate(v.postedDate) : "") + " · " + videoDuration(v.seconds) + (v.width ? " · " + v.width + "×" + v.height : "");
+      vmCaption.textContent = v.caption;
+      vmXLink.href = v.tweetUrl;
+      vmSave.textContent = "저장";
+    }
+
+    function stepVideo(delta) {
+      if (!vidFilteredX.length) return;
+      vidViewerIndex = (vidViewerIndex + delta + vidFilteredX.length) % vidFilteredX.length;
+      updateVideoViewer();
+    }
+
+    async function saveCurrentVideo() {
+      const v = vidFilteredX[vidViewerIndex];
+      if (!v || vidSaving) return;
+      vidSaving = true;
+      vmSave.textContent = "저장 중…";
+      try {
+        const res = await fetch(v.src);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const total = Number(res.headers.get("content-length") || 0);
+        let blob;
+        if (res.body && typeof res.body.getReader === "function") {
+          const reader = res.body.getReader();
+          const chunks = [];
+          let received = 0;
+          while (true) {
+            const step = await reader.read();
+            if (step.done) break;
+            chunks.push(step.value);
+            received += step.value.length;
+            if (total > 0) {
+              const pct = Math.min(99, Math.round((received / total) * 100));
+              vmSave.textContent = "저장 " + pct + "%";
+            }
+          }
+          blob = new Blob(chunks, { type: res.headers.get("content-type") || "video/mp4" });
+        } else {
+          blob = await res.blob();
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mellowapricot-" + v.id + ".mp4";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        vmSave.textContent = "저장 완료";
+        setTimeout(() => { if (!vidSaving) vmSave.textContent = "저장"; }, 1800);
+      } catch (err) {
+        vmSave.textContent = "저장 실패";
+        setTimeout(() => { if (!vidSaving) vmSave.textContent = "저장"; }, 1800);
+      } finally {
+        vidSaving = false;
+      }
     }
 
     const CAT_TEXT = {
@@ -2708,6 +3406,7 @@
     document.querySelectorAll(".site-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         closeLightbox();
+        closeVideoViewer();
         const tab = btn.dataset.tab;
         if (tab === "high") {
           if (location.hash) {
@@ -2802,11 +3501,54 @@
       pvSearchInput.focus();
     });
 
+    vidFilterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        vidSource = btn.dataset.src;
+        vidFilterBtns.forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderVideos();
+      });
+    });
+
+    vidSearchInput.addEventListener("input", () => {
+      vidQuery = vidSearchInput.value.trim();
+      vidSearchClear.classList.toggle("show", vidQuery.length > 0);
+      renderVideos();
+    });
+
+    vidSearchClear.addEventListener("click", () => {
+      vidSearchInput.value = "";
+      vidQuery = "";
+      vidSearchClear.classList.remove("show");
+      renderVideos();
+      vidSearchInput.focus();
+    });
+
+    vmClose.addEventListener("click", closeVideoViewer);
+    vmPrev.addEventListener("click", () => stepVideo(-1));
+    vmNext.addEventListener("click", () => stepVideo(1));
+    vmSave.addEventListener("click", saveCurrentVideo);
+    vmStage.addEventListener("click", (e) => {
+      if (e.target === vmStage) closeVideoViewer();
+    });
+    vmVideo.addEventListener("ended", () => {
+      if (videoModal.classList.contains("open")) stepVideo(1);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!videoModal.classList.contains("open")) return;
+      if (e.key === "Escape") closeVideoViewer();
+    });
+
     window.addEventListener("hashchange", route);
     window.addEventListener("popstate", route);
 
     renderEraHub();
     populatePvSelects();
+    updateVidPillCounts();
     route();
   </script>
 </body>
