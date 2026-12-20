@@ -1849,7 +1849,7 @@
     function route() {
       const r = parseRoute();
       if (r.key !== lastRouteKey) {
-        window.scrollTo(0, 0);
+        if (!(r.view === "previews" && r.mode === "date")) window.scrollTo(0, 0);
         lastRouteKey = r.key;
       }
       if (r.view === "home") {
@@ -1872,6 +1872,12 @@
         currentEra = null;
         currentDate = "all";
         showPreviews(r.mode, r.date || "");
+        if (r.mode === "date") {
+          setTimeout(() => {
+            const top = pvGallery.getBoundingClientRect().top + window.pageYOffset - 12;
+            window.scrollTo({ top: top, behavior: "smooth" });
+          }, 40);
+        }
         return;
       }
       if (r.view === "videos" || r.view === "projects") {
@@ -2049,7 +2055,7 @@
     function renderPreviews() {
       pvGallery.textContent = "";
       pvHint.hidden = pvMode !== "none";
-      pvResultHead.hidden = pvMode === "none";
+      pvResultHead.hidden = pvMode !== "all";
       pvClearBtn.classList.toggle("show", pvMode !== "none");
       pvAllBtn.classList.toggle("active", pvMode === "all");
       if (pvMode === "none") {
