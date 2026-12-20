@@ -1033,6 +1033,17 @@
       padding: 2px 0 12px;
     }
 
+    .pv-search-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pv-search-row .search-box {
+      flex: 1 1 auto;
+      width: 100%;
+    }
+
     .pv-cal-card {
       background: var(--bg-elev);
       border: 1px solid var(--line);
@@ -1246,6 +1257,13 @@
       <div class="pv-top">
         <button class="back-btn" id="pvBackBtn" type="button">← 연도 목록</button>
         <span class="gallery-title" id="pvTitle">프리뷰 모아보기</span>
+      </div>
+      <div class="pv-search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="search-input" id="pvSearchInput" type="search" placeholder="날짜(261213, 12.13) · 키워드 검색" aria-label="프리뷰 날짜나 키워드 검색" />
+          <button class="search-clear" id="pvSearchClear" type="button" aria-label="프리뷰 검색어 지우기">×</button>
+        </div>
       </div>
       <div class="pv-cal-card">
         <div class="cal-head">
@@ -1655,6 +1673,8 @@
     const pvResultCount = document.getElementById("pvResultCount");
     const pvGallery = document.getElementById("pvGallery");
     const pvHint = document.getElementById("pvHint");
+    const pvSearchInput = document.getElementById("pvSearchInput");
+    const pvSearchClear = document.getElementById("pvSearchClear");
 
     const ERAS = [
       { slug: "2426", label: "2024–2026", cover: "covers/cover-2426.jpg" },
@@ -1689,6 +1709,7 @@
     let pvCalMonth = Number(pvLatestDate.slice(5, 7)) - 1;
     let pvMode = "none";
     let pvSelectedDate = "";
+    let pvQuery = "";
 
     let currentCat = "all";
     let currentDate = "all";
@@ -2020,6 +2041,9 @@
       if (location.hash === "#previews=" + iso) {
         pvMode = "date";
         pvSelectedDate = iso;
+        pvQuery = "";
+        pvSearchInput.value = "";
+        pvSearchClear.classList.remove("show");
         renderPvCalendar();
         renderPreviews();
         return;
@@ -2032,6 +2056,9 @@
       viewingGallery = false;
       pvMode = mode || "none";
       pvSelectedDate = date || "";
+      pvQuery = "";
+      pvSearchInput.value = "";
+      pvSearchClear.classList.remove("show");
       if (pvMode === "date" && pvSelectedDate) {
         pvCalYear = Number(pvSelectedDate.slice(0, 4));
         pvCalMonth = Number(pvSelectedDate.slice(5, 7)) - 1;
@@ -2052,19 +2079,45 @@
       renderPreviews();
     }
 
+    function matchesPreviewQuery(t, q) {
+      if (!q) return true;
+      const normQ = q.toLowerCase().replace(/\s+/g, "");
+      const iso = t.date || "";
+      const compact = iso.replace(/-/g, "");
+      const dotDate = formatDotDate(iso);
+      const shortDot = iso ? iso.slice(2).replace(/-/g, ".") : "";
+      const yymmdd = compact.slice(2);
+      const hay = [
+        iso,
+        dotDate,
+        shortDot,
+        compact,
+        yymmdd,
+        t.note || ""
+      ].join(" ").toLowerCase().replace(/\s+/g, "");
+      return hay.includes(normQ);
+    }
+
     function renderPreviews() {
       pvGallery.textContent = "";
-      pvHint.hidden = pvMode !== "none";
-      pvResultHead.hidden = pvMode !== "all";
-      pvClearBtn.classList.toggle("show", pvMode !== "none");
-      pvAllBtn.classList.toggle("active", pvMode === "all");
-      if (pvMode === "none") {
+      const query = pvQuery.trim();
+      const searching = query.length > 0;
+      pvHint.hidden = searching || pvMode !== "none";
+      pvResultHead.hidden = !searching && pvMode !== "all";
+      pvClearBtn.classList.toggle("show", !searching && pvMode !== "none");
+      pvAllBtn.classList.toggle("active", !searching && pvMode === "all");
+      if (!searching && pvMode === "none") {
         filtered = [];
+        countBadge.textContent = PREVIEW_TOTAL + " PREVIEWS";
         return;
       }
       const groupsMap = new Map();
       PREVIEW_DATA.forEach(t => {
-        if (pvMode === "date" && t.date !== pvSelectedDate) return;
+        if (searching) {
+          if (!matchesPreviewQuery(t, query)) return;
+        } else if (pvMode === "date" && t.date !== pvSelectedDate) {
+          return;
+        }
         if (!groupsMap.has(t.date)) groupsMap.set(t.date, { date: t.date, items: [] });
         const g = groupsMap.get(t.date);
         t.photos.forEach((ph, i) => {
@@ -2093,7 +2146,10 @@
           filtered.push(item);
         }
       }));
-      if (pvMode === "date") {
+      if (searching) {
+        pvResultTitle.textContent = "\u201C" + query + "\u201D 검색 결과";
+        pvResultCount.textContent = filtered.length + "장";
+      } else if (pvMode === "date") {
         pvResultTitle.textContent = formatDotDate(pvSelectedDate) + " 프리뷰";
         pvResultCount.textContent = filtered.length + "장";
       } else {
@@ -2104,7 +2160,9 @@
       if (!filtered.length) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.textContent = "이 날에는 등록된 프리뷰가 없어요.";
+        empty.textContent = searching
+          ? "\u201C" + query + "\u201D에 맞는 프리뷰가 없어요. 다른 날짜나 키워드로 찾아보세요."
+          : "이 날에는 등록된 프리뷰가 없어요.";
         pvGallery.appendChild(empty);
         return;
       }
@@ -2721,6 +2779,20 @@
       pvCalMonth += 1;
       if (pvCalMonth > 11) { pvCalMonth = 0; pvCalYear += 1; }
       renderPvCalendar();
+    });
+
+    pvSearchInput.addEventListener("input", () => {
+      pvQuery = pvSearchInput.value.trim();
+      pvSearchClear.classList.toggle("show", pvQuery.length > 0);
+      renderPreviews();
+    });
+
+    pvSearchClear.addEventListener("click", () => {
+      pvSearchInput.value = "";
+      pvQuery = "";
+      pvSearchClear.classList.remove("show");
+      renderPreviews();
+      pvSearchInput.focus();
     });
 
     window.addEventListener("hashchange", route);
