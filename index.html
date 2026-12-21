@@ -118,8 +118,8 @@
         "tabs tabs";
       align-items: baseline;
       column-gap: 12px;
-      row-gap: 6px;
-      padding: 8px 2px 12px;
+      row-gap: 8px;
+      padding: 8px 2px 0;
       border-bottom: 1px solid var(--line);
     }
 
@@ -133,8 +133,9 @@
       font-size: clamp(28px, 5vw, 40px);
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1.22;
       margin: 0;
+      padding-bottom: 2px;
       color: var(--ink);
     }
 
@@ -154,8 +155,9 @@
 
     .subtitle {
       grid-area: sub;
-      margin: 0;
+      margin: 2px 0 0;
       font-size: 14px;
+      line-height: 1.4;
       color: var(--ink-muted);
     }
 
@@ -1149,22 +1151,24 @@
       fill: currentColor;
     }
 
-    /* Top segmented tabs */
+    /* Mobile underline tabs (one clean row over a thin full-width rule) */
     .site-tabs {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
-      max-width: 900px;
-      margin: 14px auto 18px;
-      padding: 5px;
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      box-shadow: var(--shadow);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 14px 0 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .site-tab {
       appearance: none;
+      position: relative;
       border: 0;
       background: transparent;
       color: var(--ink-muted);
@@ -1173,12 +1177,13 @@
       font-weight: 600;
       letter-spacing: -0.01em;
       min-height: 44px;
-      border-radius: 999px;
+      padding: 0 4px;
+      border-radius: 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      transition: color 0.15s ease, transform 0.12s ease;
     }
 
     .site-tab:active {
@@ -1186,14 +1191,28 @@
     }
 
     .site-tab.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      box-shadow: 0 3px 10px var(--accent-glow);
+      background: transparent;
+      color: #E87A3D;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .site-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 56px;
+      max-width: 64%;
+      height: 3px;
+      transform: translateX(-50%);
+      background: #E87A3D;
+      border-radius: 3px 3px 0 0;
     }
 
     @media (hover: hover) {
       .site-tab:not(.active):hover {
-        background: var(--accent-soft);
+        background: transparent;
         color: var(--accent);
       }
     }
@@ -1221,8 +1240,8 @@
     .pv-controls {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .pv-search-row {
@@ -1241,6 +1260,93 @@
       justify-content: flex-start;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .pv-controls .date-btn {
+      font-size: 12.5px;
+      min-height: 34px;
+      padding: 0 13px;
+    }
+
+    .pv-controls .date-reset {
+      font-size: 12.5px;
+      min-height: 34px;
+      padding: 0 13px;
+    }
+
+    /* Compact single-row filter chips (프리뷰 · 영상) */
+    .filter-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    #pvCatFilters,
+    #vidFilters {
+      margin-bottom: 14px;
+    }
+
+    .fchip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      min-height: 31px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fchip:active {
+      transform: scale(0.97);
+    }
+
+    .fchip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    @media (hover: hover) {
+      .fchip:not(.active):hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+    }
+
+    @media (min-width: 720px) {
+      .fchip {
+        font-size: 13px;
+        min-height: 33px;
+        padding: 6px 13px;
+      }
+
+      .filter-chips {
+        margin-bottom: 10px;
+      }
     }
 
     .mode-tabs {
@@ -1790,6 +1896,14 @@
       padding: 2px 0 24px;
     }
 
+    .projects-view .pv-search-row {
+      margin-top: 2px;
+    }
+
+    .projects-view .vid-filters {
+      margin-top: 16px;
+    }
+
     .pj-list {
       display: flex;
       flex-direction: column;
@@ -2272,7 +2386,7 @@
       .masthead {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 8px;
         grid-area: brand;
         padding: 0;
         border: 0;
@@ -2285,6 +2399,7 @@
 
       .subtitle {
         grid-area: auto;
+        margin-top: 0;
         font-size: 13px;
         white-space: nowrap;
       }
@@ -2328,6 +2443,10 @@
         box-shadow: none;
       }
 
+      .site-head .site-tab.active::after {
+        display: none;
+      }
+
       .site-head .site-tab:not(.active):hover {
         background: transparent;
         color: var(--accent);
@@ -2340,7 +2459,7 @@
     <div class="site-head" id="siteHead">
       <header class="masthead">
         <h1 class="brand">mellow <span>apricot</span></h1>
-        <p class="subtitle">CRAVITY JUNGMO · 고화질 사진 아카이브</p>
+        <p class="subtitle">CRAVITY JUNGMO · 아카이브</p>
       </header>
       <nav class="site-tabs" id="siteTabs" role="tablist" aria-label="사이트 메뉴">
         <button class="site-tab active" type="button" role="tab" aria-selected="true" data-tab="high">고화질</button>
@@ -2423,20 +2542,15 @@
           <button class="date-reset" id="pvDateResetBtn" type="button">전체 보기</button>
         </div>
       </div>
-      <div class="mode-tabs" id="pvModeTabs" role="tablist" aria-label="프리뷰 보기 방식">
-        <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="year">연도별</button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="cat">행사별</button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="all">전체 모아보기</button>
-      </div>
-      <div class="year-chips" id="pvYearChips" role="tablist" aria-label="연도 선택"></div>
-      <div class="filters pv-filters" id="pvCatFilters" role="tablist" aria-label="프리뷰 분류" hidden>
-        <button class="pv-pill active" data-cat="all" data-label="전체" role="tab" aria-selected="true">전체</button>
-        <button class="pv-pill" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
-        <button class="pv-pill" data-cat="fansign" data-label="팬싸인회" role="tab" aria-selected="false">팬싸인회</button>
-        <button class="pv-pill" data-cat="event" data-label="행사" role="tab" aria-selected="false">행사</button>
-        <button class="pv-pill" data-cat="airport" data-label="공항" role="tab" aria-selected="false">공항</button>
-        <button class="pv-pill" data-cat="commute" data-label="출퇴" role="tab" aria-selected="false">출퇴</button>
-        <button class="pv-pill" data-cat="etc" data-label="기타" role="tab" aria-selected="false">기타</button>
+      <div class="filter-chips" id="pvYearChips" role="tablist" aria-label="연도 선택"></div>
+      <div class="filter-chips" id="pvCatFilters" role="tablist" aria-label="프리뷰 분류">
+        <button class="fchip active" data-cat="all" data-label="일정 전체" role="tab" aria-selected="true">일정 전체</button>
+        <button class="fchip" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
+        <button class="fchip" data-cat="fansign" data-label="팬싸인회" role="tab" aria-selected="false">팬싸인회</button>
+        <button class="fchip" data-cat="event" data-label="행사" role="tab" aria-selected="false">행사</button>
+        <button class="fchip" data-cat="airport" data-label="공항" role="tab" aria-selected="false">공항</button>
+        <button class="fchip" data-cat="commute" data-label="출퇴" role="tab" aria-selected="false">출퇴</button>
+        <button class="fchip" data-cat="etc" data-label="기타" role="tab" aria-selected="false">기타</button>
       </div>
       <div class="pv-result-head" id="pvResultHead">
         <h2 class="date-group-title" id="pvResultTitle"></h2>
@@ -2467,25 +2581,20 @@
           <button class="date-reset" id="vidDateResetBtn" type="button">전체 보기</button>
         </div>
       </div>
-      <div class="mode-tabs" id="vidModeTabs" role="tablist" aria-label="영상 보기 방식">
-        <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="year">연도별</button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="cat">행사별</button>
-        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="all">전체 모아보기</button>
+      <div class="filter-chips" id="vidYearChips" role="tablist" aria-label="연도 선택"></div>
+      <div class="filter-chips" id="vidCatFilters" role="tablist" aria-label="영상 분류">
+        <button class="fchip active" data-cat="all" data-label="일정 전체" role="tab" aria-selected="true">일정 전체</button>
+        <button class="fchip" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
+        <button class="fchip" data-cat="fansign" data-label="팬싸인회" role="tab" aria-selected="false">팬싸인회</button>
+        <button class="fchip" data-cat="event" data-label="행사" role="tab" aria-selected="false">행사</button>
+        <button class="fchip" data-cat="airport" data-label="공항" role="tab" aria-selected="false">공항</button>
+        <button class="fchip" data-cat="commute" data-label="출퇴" role="tab" aria-selected="false">출퇴</button>
+        <button class="fchip" data-cat="etc" data-label="기타" role="tab" aria-selected="false">기타</button>
       </div>
-      <div class="year-chips" id="vidYearChips" role="tablist" aria-label="연도 선택"></div>
-      <div class="filters pv-filters" id="vidCatFilters" role="tablist" aria-label="영상 분류" hidden>
-        <button class="pv-pill active" data-cat="all" data-label="전체" role="tab" aria-selected="true">전체</button>
-        <button class="pv-pill" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
-        <button class="pv-pill" data-cat="fansign" data-label="팬싸인회" role="tab" aria-selected="false">팬싸인회</button>
-        <button class="pv-pill" data-cat="event" data-label="행사" role="tab" aria-selected="false">행사</button>
-        <button class="pv-pill" data-cat="airport" data-label="공항" role="tab" aria-selected="false">공항</button>
-        <button class="pv-pill" data-cat="commute" data-label="출퇴" role="tab" aria-selected="false">출퇴</button>
-        <button class="pv-pill" data-cat="etc" data-label="기타" role="tab" aria-selected="false">기타</button>
-      </div>
-      <div class="filters vid-filters" id="vidFilters" role="tablist" aria-label="영상 출처">
-        <button class="vid-pill active" type="button" role="tab" aria-selected="true" data-src="all">전체 <span class="vid-pill-count" id="vidCountAll"></span></button>
-        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-src="x">X <span class="vid-pill-count" id="vidCountX"></span></button>
-        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-src="yt">YouTube <span class="vid-pill-count" id="vidCountYt"></span></button>
+      <div class="filter-chips" id="vidFilters" role="tablist" aria-label="영상 출처">
+        <button class="fchip active" type="button" role="tab" aria-selected="true" data-src="all">전체</button>
+        <button class="fchip" type="button" role="tab" aria-selected="false" data-src="x">X</button>
+        <button class="fchip" type="button" role="tab" aria-selected="false" data-src="yt">YouTube</button>
       </div>
       <div class="pv-result-head" id="vidResultHead">
         <h2 class="date-group-title" id="vidResultTitle">전체 영상</h2>
@@ -2499,7 +2608,6 @@
         <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
         <span class="gallery-title" id="pjTitle">프로젝트</span>
       </div>
-      <p class="vid-lead">X <b>@Mellowapricot_9</b>가 함께한 정모 팬 프로젝트 공지(생일카페 · 슬로건·우치와 · 캘린더·시즌그리팅 등)를 모아 두었어요. 공지 이미지는 크게 보고 <b>저장</b>할 수 있고, 관련 공지와 해외 G.O 안내도 카드 안에서 이어져요.</p>
       <div class="pv-search-row">
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">🔍</span>
@@ -2909,7 +3017,7 @@
     const viewToggle = document.getElementById("viewToggle");
     const catFilters = document.getElementById("catFilters");
     const pillAll = document.getElementById("pillAll");
-    const pvPills = document.querySelectorAll("#pvCatFilters .pv-pill[data-cat]");
+    const pvPills = document.querySelectorAll("#pvCatFilters .fchip[data-cat]");
     const CAT_LABELS = { all: "전체", stage: "무대", fansign: "팬싸인회", event: "행사", airport: "공항", commute: "출퇴", etc: "기타" };
     const CAT_ORDER = ["stage", "fansign", "event", "airport", "commute", "etc"];
     const toolbar = document.getElementById("toolbar");
@@ -2920,7 +3028,6 @@
     const pvDatePickerBtn = document.getElementById("pvDatePickerBtn");
     const pvDatePickerLabel = document.getElementById("pvDatePickerLabel");
     const pvDateResetBtn = document.getElementById("pvDateResetBtn");
-    const pvModeTabs = document.querySelectorAll("#pvModeTabs .mode-tab");
     const pvYearChips = document.getElementById("pvYearChips");
     const pvCatFilters = document.getElementById("pvCatFilters");
     const pvResultHead = document.getElementById("pvResultHead");
@@ -2935,14 +3042,10 @@
     const vidDatePickerBtn = document.getElementById("vidDatePickerBtn");
     const vidDatePickerLabel = document.getElementById("vidDatePickerLabel");
     const vidDateResetBtn = document.getElementById("vidDateResetBtn");
-    const vidModeTabs = document.querySelectorAll("#vidModeTabs .mode-tab");
     const vidYearChips = document.getElementById("vidYearChips");
     const vidCatFilters = document.getElementById("vidCatFilters");
-    const vidCatPills = document.querySelectorAll("#vidCatFilters .pv-pill[data-cat]");
-    const vidFilterBtns = document.querySelectorAll("#vidFilters .vid-pill[data-src]");
-    const vidCountAll = document.getElementById("vidCountAll");
-    const vidCountX = document.getElementById("vidCountX");
-    const vidCountYt = document.getElementById("vidCountYt");
+    const vidCatPills = document.querySelectorAll("#vidCatFilters .fchip[data-cat]");
+    const vidFilterBtns = document.querySelectorAll("#vidFilters .fchip[data-src]");
     const vidResultTitle = document.getElementById("vidResultTitle");
     const vidResultCount = document.getElementById("vidResultCount");
     const vidGallery = document.getElementById("vidGallery");
@@ -3091,7 +3194,6 @@
     let pjViewerIndex = 0;
     let vidQuery = "";
     let vidSource = "all";
-    let vidMode = "year";
     let vidYear = "2026";
     let vidCat = "all";
     let vidFilteredX = [];
@@ -3130,7 +3232,6 @@
     const pvHasDate = d => pvDateCounts.has(d);
     const pvLatestDate = PREVIEW_DATA.length ? PREVIEW_DATA.map(t => t.date).sort().pop() : "2026-12-18";
     const pvYears = Array.from(new Set(PREVIEW_DATA.map(t => t.date.slice(0, 4)))).sort().reverse();
-    let pvMode = "year";
     let pvYear = pvYears[0] || "2026";
     let pvSelectedDate = "";
     let pvQuery = "";
@@ -3482,44 +3583,97 @@
 
     function parseRoute() {
       const raw = location.hash.replace(/^#/, "");
-      if (raw === "previews" || raw.startsWith("previews=")) {
+      if (raw === "previews" || raw.startsWith("previews=") || raw.startsWith("previews?")) {
         const defaultYear = pvYears[0] || "2026";
-        if (raw === "previews=all") return { view: "previews", mode: "all", key: "previews:all" };
-        if (raw.startsWith("previews=year-")) {
-          const y = decodeURIComponent(raw.slice("previews=year-".length));
-          if (pvYears.includes(y)) return { view: "previews", mode: "year", year: y, key: "previews:year:" + y };
-          return { view: "previews", mode: "year", year: defaultYear, key: "previews:year:" + defaultYear };
+        if (raw.startsWith("previews?")) {
+          const sp = new URLSearchParams(raw.slice("previews?".length));
+          let year = sp.get("year") || defaultYear;
+          if (year !== "all" && !pvYears.includes(year)) year = defaultYear;
+          let cat = sp.get("cat") || "all";
+          if (cat !== "all" && !CAT_ORDER.includes(cat)) cat = "all";
+          let date = sp.get("date") || "";
+          if (date && !pvHasDate(date)) date = "";
+          if (date) {
+            const dy = date.slice(0, 4);
+            if (pvYears.includes(dy)) year = dy;
+          }
+          return {
+            view: "previews",
+            year,
+            cat,
+            date,
+            mode: date ? "date" : "query",
+            key: "previews:" + year + ":" + cat + (date ? ":" + date : "")
+          };
         }
-        if (raw.startsWith("previews=cat-")) {
-          const c = decodeURIComponent(raw.slice("previews=cat-".length));
+        if (raw === "previews") return { view: "previews", year: defaultYear, cat: "all", date: "", key: "previews" };
+        const eq = raw.slice("previews=".length);
+        if (eq === "all") return { view: "previews", year: "all", cat: "all", date: "", key: "previews:all" };
+        if (eq.startsWith("year-")) {
+          const y = decodeURIComponent(eq.slice(5));
+          const year = pvYears.includes(y) ? y : defaultYear;
+          return { view: "previews", year, cat: "all", date: "", key: "previews:year:" + year };
+        }
+        if (eq.startsWith("cat-")) {
+          const c = decodeURIComponent(eq.slice(4));
           const cat = CAT_ORDER.includes(c) ? c : "all";
-          return { view: "previews", mode: "cat", cat: cat, key: "previews:cat:" + cat };
+          return { view: "previews", year: "all", cat, date: "", key: "previews:cat:" + cat };
         }
-        if (raw.startsWith("previews=")) {
-          const d = decodeURIComponent(raw.slice(9));
-          if (pvHasDate(d)) return { view: "previews", mode: "date", date: d, key: "previews:" + d };
+        if (eq && pvHasDate(eq)) {
+          const date = eq;
+          const dy = date.slice(0, 4);
+          const year = pvYears.includes(dy) ? dy : defaultYear;
+          return { view: "previews", year, cat: "all", date, mode: "date", key: "previews:" + year + ":all:" + date };
         }
-        return { view: "previews", mode: "year", year: defaultYear, key: "previews" };
+        return { view: "previews", year: defaultYear, cat: "all", date: "", mode: "query", key: "previews" };
       }
-      if (raw === "videos" || raw.startsWith("videos=")) {
+      if (raw === "videos" || raw.startsWith("videos=") || raw.startsWith("videos?")) {
         const defaultYear = vidYears[0] || "2026";
-        if (raw === "videos=all") return { view: "videos", mode: "all", key: "videos:all" };
-        if (raw.startsWith("videos=year-")) {
-          const y = decodeURIComponent(raw.slice("videos=year-".length));
-          if (vidYears.includes(y)) return { view: "videos", mode: "year", year: y, key: "videos:year:" + y };
-          return { view: "videos", mode: "year", year: defaultYear, key: "videos:year:" + defaultYear };
+        const validSrc = ["all", "x", "yt"];
+        if (raw.startsWith("videos?")) {
+          const sp = new URLSearchParams(raw.slice("videos?".length));
+          let year = sp.get("year") || defaultYear;
+          if (year !== "all" && !vidYears.includes(year)) year = defaultYear;
+          let cat = sp.get("cat") || "all";
+          if (cat !== "all" && !CAT_ORDER.includes(cat)) cat = "all";
+          let src = sp.get("src") || "all";
+          if (!validSrc.includes(src)) src = "all";
+          let date = sp.get("date") || "";
+          if (date && !DATE_INDEX.videos.has(date)) date = "";
+          if (date) {
+            const dy = date.slice(0, 4);
+            if (vidYears.includes(dy)) year = dy;
+          }
+          return {
+            view: "videos",
+            year,
+            cat,
+            src,
+            date,
+            mode: date ? "date" : "query",
+            key: "videos:" + year + ":" + cat + ":" + src + (date ? ":" + date : "")
+          };
         }
-        if (raw.startsWith("videos=cat-")) {
-          const c = decodeURIComponent(raw.slice("videos=cat-".length));
+        if (raw === "videos") return { view: "videos", year: defaultYear, cat: "all", src: "all", date: "", key: "videos" };
+        const eq = raw.slice("videos=".length);
+        if (eq === "all") return { view: "videos", year: "all", cat: "all", src: "all", date: "", key: "videos:all" };
+        if (eq.startsWith("year-")) {
+          const y = decodeURIComponent(eq.slice(5));
+          const year = vidYears.includes(y) ? y : defaultYear;
+          return { view: "videos", year, cat: "all", src: "all", date: "", key: "videos:year:" + year };
+        }
+        if (eq.startsWith("cat-")) {
+          const c = decodeURIComponent(eq.slice(4));
           const cat = CAT_ORDER.includes(c) ? c : "all";
-          return { view: "videos", mode: "cat", cat: cat, key: "videos:cat:" + cat };
+          return { view: "videos", year: "all", cat, src: "all", date: "", key: "videos:cat:" + cat };
         }
-        if (raw.startsWith("videos=")) {
-          const d = decodeURIComponent(raw.slice("videos=".length));
-          if (DATE_INDEX.videos.has(d)) return { view: "videos", mode: "date", date: d, key: "videos:" + d };
-          return { view: "videos", mode: "year", year: defaultYear, key: "videos" };
+        if (eq && DATE_INDEX.videos.has(eq)) {
+          const date = eq;
+          const dy = date.slice(0, 4);
+          const year = vidYears.includes(dy) ? dy : defaultYear;
+          return { view: "videos", year, cat: "all", src: "all", date, mode: "date", key: "videos:" + year + ":all:all:" + date };
         }
-        return { view: "videos", mode: "year", year: defaultYear, key: "videos" };
+        return { view: "videos", year: defaultYear, cat: "all", src: "all", date: "", mode: "query", key: "videos" };
       }
       if (raw === "projects") return { view: "projects", key: "projects" };
       if (raw === "all") return { view: "all", key: "all" };
@@ -3627,27 +3781,20 @@
       gallery.hidden = true;
       gallery.textContent = "";
       videosView.hidden = false;
-      vidMode = (r && r.mode) || "year";
-      if (r && r.mode === "date" && r.date) {
-        vidDate = r.date;
-        const dy = r.date.slice(0, 4);
+      const defaultYear = vidYears[0] || "2026";
+      vidYear = r && (r.year === "all" || vidYears.includes(r.year)) ? r.year : defaultYear;
+      vidCat = r && r.cat && (r.cat === "all" || CAT_ORDER.includes(r.cat)) ? r.cat : "all";
+      vidDate = r && r.date ? r.date : "";
+      if (vidDate) {
+        const dy = vidDate.slice(0, 4);
         if (vidYears.includes(dy)) vidYear = dy;
-      } else {
-        vidDate = "";
-        if (r && r.year && vidYears.includes(r.year)) vidYear = r.year;
       }
-      if (!vidYears.includes(vidYear)) vidYear = vidYears[0] || "2026";
-      if (r && r.mode === "cat") vidCat = r.cat || "all";
+      if (r && r.src && ["all", "x", "yt"].includes(r.src)) vidSource = r.src;
+      else if (entering) vidSource = "all";
       vidQuery = "";
       vidSearchInput.value = "";
       vidSearchClear.classList.remove("show");
-      if (entering) vidSource = "all";
-      vidFilterBtns.forEach(b => {
-        const on = b.dataset.src === vidSource;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      syncVidModeTabs();
+      syncVidSourceState();
       syncVidCatPillState();
       renderVidYearChips();
       updateVidDateButton();
@@ -3779,9 +3926,17 @@
     }
 
     /* ---------- Previews (X @Mellowapricot_9) ---------- */
-    function syncPvModeTabs() {
-      pvModeTabs.forEach(b => {
-        const on = b.dataset.mode === pvMode;
+    function pvHash(year, cat, date) {
+      const sp = new URLSearchParams();
+      sp.set("year", year || "all");
+      if (cat && cat !== "all") sp.set("cat", cat);
+      if (date) sp.set("date", date);
+      return "#previews?" + sp.toString();
+    }
+
+    function syncPvYearChips() {
+      pvYearChips.querySelectorAll(".fchip").forEach(b => {
+        const on = b.dataset.year === pvYear;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
@@ -3789,40 +3944,29 @@
 
     function renderPvYearChips() {
       pvYearChips.textContent = "";
-      const yearCounts = new Map();
-      PREVIEW_DATA.forEach(t => {
-        const y = t.date.slice(0, 4);
-        yearCounts.set(y, (yearCounts.get(y) || 0) + t.photos.length);
-      });
-      pvYears.forEach(y => {
+      const years = ["all"].concat(pvYears);
+      years.forEach(y => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "year-chip" + (pvYear === y ? " active" : "");
+        btn.className = "fchip" + (pvYear === y ? " active" : "");
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", pvYear === y ? "true" : "false");
         btn.dataset.year = y;
-        btn.textContent = y;
-        const sp = document.createElement("span");
-        sp.className = "year-chip-count";
-        sp.textContent = (yearCounts.get(y) || 0) + "장";
-        btn.appendChild(sp);
+        btn.textContent = y === "all" ? "전체" : y;
         btn.addEventListener("click", () => goToPreviewYear(y));
         pvYearChips.appendChild(btn);
       });
     }
 
     function goToPreviewYear(y) {
-      const target = "#previews=year-" + y;
-      if (location.hash === target) {
-        route();
-        return;
-      }
-      history.pushState(null, "", target);
-      route();
+      pvYear = (y === "all" || pvYears.includes(y)) ? y : (pvYears[0] || "2026");
+      pvSelectedDate = "";
+      try { history.replaceState(null, "", pvHash(pvYear, pvCat, "")); } catch (e) {}
+      renderPreviews();
     }
 
     function updatePvDateButton() {
-      const on = pvMode === "date" && !!pvSelectedDate;
+      const on = !!pvSelectedDate;
       if (on) {
         pvDatePickerLabel.textContent = formatDotDate(pvSelectedDate);
         pvDatePickerBtn.classList.add("has-filter");
@@ -3836,7 +3980,9 @@
 
     function goToPreviewDate(iso) {
       closeCalendar();
-      const target = "#previews=" + iso;
+      const dy = iso.slice(0, 4);
+      const year = pvYears.includes(dy) ? dy : pvYear;
+      const target = pvHash(year, pvCat, iso);
       if (location.hash === target) {
         route();
         return;
@@ -3846,27 +3992,25 @@
     }
 
     function clearPreviewDate() {
-      if (location.hash === "#previews") {
+      const target = pvHash(pvYear, pvCat, "");
+      if (location.hash === target) {
         route();
       } else {
-        history.pushState(null, "", "#previews");
+        history.pushState(null, "", target);
         route();
       }
     }
 
     function showPreviews(r) {
       viewingGallery = false;
-      pvMode = (r && r.mode) || "year";
-      if (r && r.mode === "date" && r.date) {
-        pvSelectedDate = r.date;
-        const dy = r.date.slice(0, 4);
+      const defaultYear = pvYears[0] || "2026";
+      pvYear = r && (r.year === "all" || pvYears.includes(r.year)) ? r.year : defaultYear;
+      pvCat = r && r.cat && (r.cat === "all" || CAT_ORDER.includes(r.cat)) ? r.cat : "all";
+      pvSelectedDate = r && r.date ? r.date : "";
+      if (pvSelectedDate) {
+        const dy = pvSelectedDate.slice(0, 4);
         if (pvYears.includes(dy)) pvYear = dy;
-      } else {
-        pvSelectedDate = "";
       }
-      if (r && r.year && pvYears.includes(r.year)) pvYear = r.year;
-      if (!pvYears.includes(pvYear)) pvYear = pvYears[0] || "2026";
-      if (r && r.mode === "cat") pvCat = r.cat || "all";
       pvQuery = "";
       pvSearchInput.value = "";
       pvSearchClear.classList.remove("show");
@@ -3882,7 +4026,6 @@
       gallery.textContent = "";
       previewsView.hidden = false;
       countBadge.textContent = PREVIEW_TOTAL + " PREVIEWS";
-      syncPvModeTabs();
       syncPvPillState();
       renderPvYearChips();
       updatePvDateButton();
@@ -3912,37 +4055,24 @@
       pvGallery.textContent = "";
       const query = pvQuery.trim();
       const searching = query.length > 0;
-      const catActive = pvMode === "cat" && pvCat !== "all";
+      const dateActive = !!pvSelectedDate;
+      const catActive = pvCat !== "all";
 
-      pvYearChips.hidden = pvMode !== "year" || searching;
-      pvCatFilters.hidden = pvMode !== "cat";
-      if (pvMode === "year" && !searching) {
-        pvYearChips.querySelectorAll(".year-chip").forEach(b => {
-          const on = b.dataset.year === pvYear;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-      }
+      syncPvYearChips();
+      syncPvPillState();
       updatePvDateButton();
 
-      const base = PREVIEW_DATA.filter(t => {
-        if (searching) return matchesPreviewQuery(t, query);
-        if (pvMode === "date") return t.date === pvSelectedDate;
-        if (pvMode === "year") return t.date.slice(0, 4) === pvYear;
+      const scoped = PREVIEW_DATA.filter(t => {
+        const c = CAT_LABELS[t.cat] ? t.cat : "etc";
+        if (catActive && c !== pvCat) return false;
+        if (dateActive) {
+          if (t.date !== pvSelectedDate) return false;
+        } else if (pvYear !== "all") {
+          if (t.date.slice(0, 4) !== pvYear) return false;
+        }
+        if (searching && !matchesPreviewQuery(t, query)) return false;
         return true;
       });
-      const pvCounts = { all: 0 };
-      CAT_ORDER.forEach(c => { pvCounts[c] = 0; });
-      base.forEach(t => {
-        pvCounts.all += t.photos.length;
-        const c = CAT_LABELS[t.cat] ? t.cat : "etc";
-        pvCounts[c] += t.photos.length;
-      });
-      pvPills.forEach(b => {
-        const c = b.dataset.cat;
-        b.textContent = (b.dataset.label || CAT_LABELS[c] || c) + " " + (pvCounts[c] || 0);
-      });
-      const scoped = catActive ? base.filter(t => (CAT_LABELS[t.cat] ? t.cat : "etc") === pvCat) : base;
 
       const groupsMap = new Map();
       scoped.forEach(t => {
@@ -3977,15 +4107,19 @@
         }
       }));
 
+      const catLabel = catActive ? (CAT_LABELS[pvCat] || "") : "";
       let pvTitleText = "전체 프리뷰";
       if (searching) {
-        pvTitleText = (catActive ? CAT_LABELS[pvCat] + " · " : "") + "\u201C" + query + "\u201D 검색 결과";
-      } else if (pvMode === "date") {
-        pvTitleText = formatDotDate(pvSelectedDate) + " 프리뷰";
-      } else if (pvMode === "year") {
-        pvTitleText = pvYear + "년 프리뷰";
-      } else if (pvMode === "cat") {
-        pvTitleText = pvCat === "all" ? "전체 프리뷰" : CAT_LABELS[pvCat] + " 프리뷰";
+        const pre = [];
+        if (dateActive) pre.push(formatDotDate(pvSelectedDate));
+        else if (pvYear !== "all") pre.push(pvYear + "년");
+        if (catLabel) pre.push(catLabel);
+        pvTitleText = (pre.length ? pre.join(" · ") + " · " : "") + "\u201C" + query + "\u201D 검색 결과";
+      } else if (dateActive) {
+        pvTitleText = formatDotDate(pvSelectedDate) + (catLabel ? " · " + catLabel : "") + " 프리뷰";
+      } else {
+        const yLabel = pvYear === "all" ? "전체" : pvYear + "년";
+        pvTitleText = catLabel ? yLabel + " · " + catLabel + " 프리뷰" : yLabel + " 프리뷰";
       }
       pvResultTitle.textContent = pvTitleText;
       pvResultCount.textContent = filtered.length + "장";
@@ -3995,8 +4129,8 @@
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent = searching
-          ? "\u201C" + query + "\u201D에 맞는 프리뷰가 없어요. 다른 날짜나 키워드로 찾아보세요."
-          : (pvMode === "date" ? "이 날에는 등록된 프리뷰가 없어요." : "이 조건에는 등록된 프리뷰가 없어요.");
+          ? "\u201C" + query + "\u201D에 맞는 프리뷰가 없어요. 다른 날짜·키워드로 찾아보거나 연도·분류를 '전체'로 바꿔 보세요."
+          : (dateActive ? "이 날에는 등록된 프리뷰가 없어요." : "이 조건에는 등록된 프리뷰가 없어요.");
         pvGallery.appendChild(empty);
         return;
       }
@@ -4076,14 +4210,6 @@
       return m + ":" + String(r).padStart(2, "0");
     }
 
-    function updateVidPillCounts() {
-      const xc = VIDEO_DATA.filter(v => v.kind === "x").length;
-      const yc = VIDEO_DATA.filter(v => v.kind === "yt").length;
-      vidCountAll.textContent = String(xc + yc);
-      vidCountX.textContent = String(xc);
-      vidCountYt.textContent = String(yc);
-    }
-
     function matchesVideoQuery(v, q) {
       if (!q) return true;
       const normQ = q.toLowerCase().replace(/\s+/g, "");
@@ -4110,9 +4236,26 @@
       return hay.includes(normQ);
     }
 
-    function syncVidModeTabs() {
-      vidModeTabs.forEach(b => {
-        const on = b.dataset.mode === vidMode;
+    function vidHash(year, cat, date, src) {
+      const sp = new URLSearchParams();
+      sp.set("year", year || "all");
+      if (cat && cat !== "all") sp.set("cat", cat);
+      if (src && src !== "all") sp.set("src", src);
+      if (date) sp.set("date", date);
+      return "#videos?" + sp.toString();
+    }
+
+    function syncVidYearChips() {
+      vidYearChips.querySelectorAll(".fchip").forEach(b => {
+        const on = b.dataset.year === vidYear;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+
+    function syncVidSourceState() {
+      vidFilterBtns.forEach(b => {
+        const on = b.dataset.src === vidSource;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
@@ -4128,40 +4271,29 @@
 
     function renderVidYearChips() {
       vidYearChips.textContent = "";
-      const yearCounts = new Map();
-      VIDEO_DATA.forEach(v => {
-        const y = v.groupDate.slice(0, 4);
-        yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
-      });
-      vidYears.forEach(y => {
+      const years = ["all"].concat(vidYears);
+      years.forEach(y => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "year-chip" + (vidYear === y ? " active" : "");
+        btn.className = "fchip" + (vidYear === y ? " active" : "");
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", vidYear === y ? "true" : "false");
         btn.dataset.year = y;
-        btn.textContent = y;
-        const sp = document.createElement("span");
-        sp.className = "year-chip-count";
-        sp.textContent = (yearCounts.get(y) || 0) + "개";
-        btn.appendChild(sp);
+        btn.textContent = y === "all" ? "전체" : y;
         btn.addEventListener("click", () => goToVideoYear(y));
         vidYearChips.appendChild(btn);
       });
     }
 
     function goToVideoYear(y) {
-      const target = "#videos=year-" + y;
-      if (location.hash === target) {
-        route();
-        return;
-      }
-      history.pushState(null, "", target);
-      route();
+      vidYear = (y === "all" || vidYears.includes(y)) ? y : (vidYears[0] || "2026");
+      vidDate = "";
+      try { history.replaceState(null, "", vidHash(vidYear, vidCat, "", vidSource)); } catch (e) {}
+      renderVideos();
     }
 
     function updateVidDateButton() {
-      const on = vidMode === "date" && !!vidDate;
+      const on = !!vidDate;
       if (on) {
         vidDatePickerLabel.textContent = formatDotDate(vidDate);
         vidDatePickerBtn.classList.add("has-filter");
@@ -4175,7 +4307,9 @@
 
     function goToVideoDate(iso) {
       closeCalendar();
-      const target = "#videos=" + iso;
+      const dy = iso.slice(0, 4);
+      const year = vidYears.includes(dy) ? dy : vidYear;
+      const target = vidHash(year, vidCat, iso, vidSource);
       if (location.hash === target) {
         route();
         return;
@@ -4185,10 +4319,11 @@
     }
 
     function clearVideoDate() {
-      if (location.hash === "#videos") {
+      const target = vidHash(vidYear, vidCat, "", vidSource);
+      if (location.hash === target) {
         route();
       } else {
-        history.pushState(null, "", "#videos");
+        history.pushState(null, "", target);
         route();
       }
     }
@@ -4197,37 +4332,26 @@
       vidGallery.textContent = "";
       const query = vidQuery.trim();
       const searching = query.length > 0;
-      const catActive = vidMode === "cat" && vidCat !== "all";
+      const dateActive = !!vidDate;
+      const catActive = vidCat !== "all";
 
-      vidYearChips.hidden = vidMode !== "year" || searching;
-      vidCatFilters.hidden = vidMode !== "cat";
-      if (vidMode === "year" && !searching) {
-        vidYearChips.querySelectorAll(".year-chip").forEach(b => {
-          const on = b.dataset.year === vidYear;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-      }
+      syncVidYearChips();
+      syncVidCatPillState();
+      syncVidSourceState();
       updateVidDateButton();
 
-      const base = VIDEO_DATA.filter(v => {
+      const list = VIDEO_DATA.filter(v => {
         if (vidSource !== "all" && v.kind !== vidSource) return false;
-        if (searching) return matchesVideoQuery(v, query);
-        if (vidMode === "date") return v.groupDate === vidDate;
-        if (vidMode === "year") return v.groupDate.slice(0, 4) === vidYear;
+        const c = CAT_LABELS[v.cat] ? v.cat : "etc";
+        if (catActive && c !== vidCat) return false;
+        if (dateActive) {
+          if (v.groupDate !== vidDate) return false;
+        } else if (vidYear !== "all") {
+          if (v.groupDate.slice(0, 4) !== vidYear) return false;
+        }
+        if (searching && !matchesVideoQuery(v, query)) return false;
         return true;
       });
-      const catCounts = { all: base.length };
-      CAT_ORDER.forEach(c => { catCounts[c] = 0; });
-      base.forEach(v => {
-        const c = CAT_LABELS[v.cat] ? v.cat : "etc";
-        catCounts[c] += 1;
-      });
-      vidCatPills.forEach(b => {
-        const c = b.dataset.cat;
-        b.textContent = (b.dataset.label || CAT_LABELS[c] || c) + " " + (catCounts[c] || 0);
-      });
-      const list = catActive ? base.filter(v => (CAT_LABELS[v.cat] ? v.cat : "etc") === vidCat) : base;
 
       const groupsMap = new Map();
       list.forEach(v => {
@@ -4251,20 +4375,25 @@
         }
       }));
 
-      const srcSuffix = vidSource === "x" ? " · X" : vidSource === "yt" ? " · YouTube" : "";
+      const catLabel = catActive ? (CAT_LABELS[vidCat] || "") : "";
+      const srcLabel = vidSource === "x" ? "X" : vidSource === "yt" ? "YouTube" : "";
       let titleText = "전체 영상";
       if (searching) {
-        titleText = "\u201C" + query + "\u201D 검색 결과" + (vidMode === "date" && vidDate ? " · " + formatDotDate(vidDate) : "") + srcSuffix;
-      } else if (vidMode === "date") {
-        titleText = formatDotDate(vidDate) + " 영상" + srcSuffix;
-      } else if (vidMode === "year") {
-        titleText = vidYear + "년 영상" + srcSuffix;
-      } else if (vidMode === "cat") {
-        titleText = (vidCat === "all" ? "전체 영상" : CAT_LABELS[vidCat] + " 영상") + srcSuffix;
-      } else if (vidSource === "x") {
+        const pre = [];
+        if (dateActive) pre.push(formatDotDate(vidDate));
+        else if (vidYear !== "all") pre.push(vidYear + "년");
+        if (catLabel) pre.push(catLabel);
+        if (srcLabel) pre.push(srcLabel);
+        titleText = (pre.length ? pre.join(" · ") + " · " : "") + "\u201C" + query + "\u201D 검색 결과";
+      } else if (dateActive) {
+        titleText = formatDotDate(vidDate) + (catLabel ? " · " + catLabel : "") + " 영상" + (srcLabel ? " · " + srcLabel : "");
+      } else if (vidYear === "all" && vidCat === "all" && vidSource === "x") {
         titleText = "X @Mellowapricot_9 영상";
-      } else if (vidSource === "yt") {
+      } else if (vidYear === "all" && vidCat === "all" && vidSource === "yt") {
         titleText = "YouTube @mellowapricot 영상";
+      } else {
+        const yLabel = vidYear === "all" ? "전체" : vidYear + "년";
+        titleText = yLabel + (catLabel ? " · " + catLabel : "") + " 영상" + (srcLabel ? " · " + srcLabel : "");
       }
       vidResultTitle.textContent = titleText;
       vidResultCount.textContent = list.length + "개";
@@ -4273,8 +4402,8 @@
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent = searching
-          ? "\u201C" + query + "\u201D에 맞는 영상이 없어요. 다른 날짜나 키워드로 찾아보세요."
-          : (vidMode === "date" ? "이 날에는 등록된 영상이 없어요." : (catActive ? "이 분류에는 등록된 영상이 없어요." : "이 조건에는 등록된 영상이 없어요."));
+          ? "\u201C" + query + "\u201D에 맞는 영상이 없어요. 다른 날짜·키워드로 찾아보거나 연도·분류·출처를 '전체'로 바꿔 보세요."
+          : (dateActive ? "이 날에는 등록된 영상이 없어요." : (catActive ? "이 분류에는 등록된 영상이 없어요." : "이 조건에는 등록된 영상이 없어요."));
         vidGallery.appendChild(empty);
         return;
       }
@@ -4780,8 +4909,8 @@
     }
 
     function calendarSelectedDate() {
-      if (calContext === "previews") return pvMode === "date" ? pvSelectedDate : "";
-      if (calContext === "videos") return vidMode === "date" ? vidDate : "";
+      if (calContext === "previews") return pvSelectedDate || "";
+      if (calContext === "videos") return vidDate || "";
       return currentDate !== "all" ? currentDate : "";
     }
 
@@ -4864,8 +4993,8 @@
       calContext = context || "high";
       if (calSheetTitle) calSheetTitle.textContent = CAL_TITLE[calContext] || "날짜 선택";
       let base = latestDated;
-      if (calContext === "previews") base = (pvMode === "date" && pvSelectedDate) ? pvSelectedDate : pvLatestDate;
-      else if (calContext === "videos") base = (vidMode === "date" && vidDate) ? vidDate : vidLatestDate;
+      if (calContext === "previews") base = pvSelectedDate || pvLatestDate;
+      else if (calContext === "videos") base = vidDate || vidLatestDate;
       else base = (currentDate !== "all" && currentDate) ? currentDate : latestDated;
       if (base) {
         calYear = Number(base.slice(0, 4));
@@ -5160,61 +5289,17 @@
     pvPills.forEach(btn => {
       btn.addEventListener("click", () => {
         pvCat = btn.dataset.cat || "all";
-        pvPills.forEach(b => {
-          const on = b === btn;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        if (pvMode === "cat") {
-          try { history.replaceState(null, "", "#previews=cat-" + pvCat); } catch (e) {}
-        }
+        syncPvPillState();
+        try { history.replaceState(null, "", pvHash(pvYear, pvCat, pvSelectedDate)); } catch (e) {}
         renderPreviews();
-      });
-    });
-
-    pvModeTabs.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.mode;
-        let target = "#previews";
-        if (mode === "year") target = "#previews=year-" + (pvYears.includes(pvYear) ? pvYear : (pvYears[0] || "2026"));
-        else if (mode === "cat") target = "#previews=cat-" + (pvCat || "all");
-        else if (mode === "all") target = "#previews=all";
-        if (location.hash === target) {
-          route();
-        } else {
-          history.pushState(null, "", target);
-          route();
-        }
-      });
-    });
-
-    vidModeTabs.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.mode;
-        let target = "#videos";
-        if (mode === "year") target = "#videos=year-" + (vidYears.includes(vidYear) ? vidYear : (vidYears[0] || "2026"));
-        else if (mode === "cat") target = "#videos=cat-" + (vidCat || "all");
-        else if (mode === "all") target = "#videos=all";
-        if (location.hash === target) {
-          route();
-        } else {
-          history.pushState(null, "", target);
-          route();
-        }
       });
     });
 
     vidCatPills.forEach(btn => {
       btn.addEventListener("click", () => {
         vidCat = btn.dataset.cat || "all";
-        vidCatPills.forEach(b => {
-          const on = (b.dataset.cat || "all") === vidCat;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        if (vidMode === "cat") {
-          try { history.replaceState(null, "", "#videos=cat-" + vidCat); } catch (e) {}
-        }
+        syncVidCatPillState();
+        try { history.replaceState(null, "", vidHash(vidYear, vidCat, vidDate, vidSource)); } catch (e) {}
         renderVideos();
       });
     });
@@ -5322,12 +5407,9 @@
 
     vidFilterBtns.forEach(btn => {
       btn.addEventListener("click", () => {
-        vidSource = btn.dataset.src;
-        vidFilterBtns.forEach(b => {
-          const on = b === btn;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
+        vidSource = btn.dataset.src || "all";
+        syncVidSourceState();
+        try { history.replaceState(null, "", vidHash(vidYear, vidCat, vidDate, vidSource)); } catch (e) {}
         renderVideos();
       });
     });
@@ -5415,7 +5497,6 @@
     window.addEventListener("popstate", route);
 
     renderEraHub();
-    updateVidPillCounts();
     updatePjCounts();
     route();
   </script>
