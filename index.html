@@ -2400,6 +2400,7 @@
       opacity: 0.86;
     }
 
+    /* Desk Calendar 3D Flip Viewer */
     .cal-modal .cal-bar {
       flex-wrap: wrap;
       row-gap: 8px;
@@ -2426,14 +2427,21 @@
       word-break: keep-all;
     }
 
-    .cal-angle {
-      font-family: 'JetBrains Mono', monospace;
+    .cal-side {
       font-size: 11px;
-      font-weight: 600;
-      color: rgba(248, 242, 236, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-weight: 700;
+      color: #FFF3E6;
+      border: 1px solid rgba(240, 148, 88, 0.55);
+      background: rgba(240, 148, 88, 0.18);
       border-radius: 999px;
-      padding: 2px 7px;
+      padding: 2px 8px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .cal-side.back {
+      background: rgba(240, 148, 88, 0.44);
+      border-color: rgba(240, 148, 88, 0.92);
     }
 
     .cal-actions {
@@ -2442,19 +2450,20 @@
       gap: 6px;
     }
 
-    .lb-btn.cal-rotate-btn {
+    .lb-btn.cal-flip-btn {
       background: rgba(240, 148, 88, 0.24);
       border-color: rgba(240, 148, 88, 0.7);
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .lb-btn.cal-rotate-btn:active {
+    .lb-btn.cal-flip-btn:active {
       background: rgba(240, 148, 88, 0.45);
     }
 
-    .lb-btn.cal-toggle-btn[aria-pressed="true"] {
-      background: rgba(240, 148, 88, 0.34);
-      border-color: rgba(240, 148, 88, 0.8);
+    .lb-btn.cal-flip-btn[aria-pressed="true"] {
+      background: rgba(240, 148, 88, 0.44);
+      border-color: rgba(240, 148, 88, 0.95);
     }
 
     .lb-btn:disabled {
@@ -2468,8 +2477,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 0 4px;
+      gap: 2px;
+      padding: 0 2px;
     }
 
     .cal-stage {
@@ -2481,65 +2490,219 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      perspective: 1500px;
-      touch-action: pan-y;
+      padding: 22px 8px 14px;
+      perspective: 1400px;
+      perspective-origin: 50% 44%;
+      touch-action: none;
+    }
+
+    .cal-desk {
+      position: relative;
+      flex: 0 0 auto;
+      transform-style: preserve-3d;
+    }
+
+    .cal-easel {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: -14px;
+      height: 30px;
+      background: linear-gradient(180deg, #5B4537 0%, #3A2A20 56%, #231812 100%);
+      clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+      border-radius: 2px;
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55));
+      z-index: 0;
+    }
+
+    .cal-easel::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: rgba(255, 226, 196, 0.28);
     }
 
     .cal-book {
-      position: relative;
-      flex: 0 0 auto;
-      transform-origin: center center;
-      transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.28, 1);
-      will-change: transform;
-      border-radius: 8px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
-      background: #FFFFFF;
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      z-index: 1;
     }
 
-    .cal-page {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      border-radius: 8px;
+    .cal-sheet,
+    .cal-leaf {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+
+    .cal-sheet {
+      transform: rotateY(0deg);
+      transition: transform 0.74s cubic-bezier(0.36, 0.08, 0.22, 1);
+      z-index: 1;
+    }
+
+    .cal-sheet.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .cal-face {
+      position: absolute;
+      inset: 0;
       overflow: hidden;
-      transform-origin: center center;
+      border-radius: 8px;
+      background: #FBF7F1;
       backface-visibility: hidden;
-      background: #FFFFFF;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.6), 0 3px 9px rgba(0, 0, 0, 0.36);
     }
 
-    .cal-page img {
+    .cal-face img {
       display: block;
-      flex: 1 1 0;
-      min-width: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       user-select: none;
       -webkit-user-drag: none;
+      pointer-events: none;
     }
 
-    .cal-page.flip-next {
-      animation: calFlipNext 0.34s cubic-bezier(0.2, 0.75, 0.25, 1);
+    .cal-face-back {
+      transform: rotateY(180deg);
     }
 
-    .cal-page.flip-prev {
-      animation: calFlipPrev 0.34s cubic-bezier(0.2, 0.75, 0.25, 1);
+    .cal-sheet .cal-face-back {
+      display: none;
     }
 
-    @keyframes calFlipNext {
-      0% { opacity: 0.2; transform: translateX(38px) rotateY(-16deg) scale(0.975); }
-      100% { opacity: 1; transform: none; }
+    .cal-sheet.show-back .cal-face-front {
+      display: none;
     }
 
-    @keyframes calFlipPrev {
-      0% { opacity: 0.2; transform: translateX(-38px) rotateY(16deg) scale(0.975); }
-      100% { opacity: 1; transform: none; }
+    .cal-sheet.show-back .cal-face-back {
+      display: block;
+    }
+
+    .cal-sheet .cal-face {
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+    }
+
+    .cal-back-empty {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 30px 22px;
+      text-align: center;
+      color: #6B5A4C;
+      background:
+        radial-gradient(circle at 24% 16%, rgba(255, 255, 255, 0.92), transparent 56%),
+        repeating-linear-gradient(135deg, rgba(196, 168, 140, 0.07) 0 2px, transparent 2px 7px),
+        linear-gradient(160deg, #FDF8F1 0%, #F1E7D9 100%);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .cal-back-empty b {
+      display: block;
+      font-size: 15px;
+      color: #4C3B2F;
+      margin-top: 4px;
+    }
+
+    .cal-back-empty .cal-back-emoji {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .cal-back-empty small {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #8D7A69;
+    }
+
+    .cal-leaf {
+      transform-origin: top center;
+      transform: translateZ(0.6px) rotateX(0deg);
+      display: none;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .cal-leaf.is-on {
+      display: block;
+    }
+
+    .cal-leaf .cal-face {
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .cal-leaf-back {
+      transform: rotateX(180deg);
+      background:
+        radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.95), transparent 58%),
+        repeating-linear-gradient(135deg, rgba(196, 168, 140, 0.08) 0 2px, transparent 2px 7px),
+        linear-gradient(160deg, #FCF7F0 0%, #EDE1D1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-leaf-back::after {
+      content: "mellow apricot";
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: rgba(150, 120, 95, 0.45);
+      transform: translateY(-8%);
+    }
+
+    .cal-leaf-shade,
+    .cal-under-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .cal-leaf-shade {
+      background: linear-gradient(180deg, rgba(20, 12, 8, 0.04) 0%, rgba(20, 12, 8, 0.26) 58%, rgba(20, 12, 8, 0.48) 100%);
+    }
+
+    .cal-under-shade {
+      background: linear-gradient(180deg, rgba(16, 9, 5, 0.66) 0%, rgba(16, 9, 5, 0.42) 46%, rgba(16, 9, 5, 0.12) 100%);
+    }
+
+    .cal-rings {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .cal-rings svg {
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.38));
     }
 
     .cal-arrow {
       appearance: none;
       flex: 0 0 auto;
-      width: 38px;
+      width: 36px;
       height: 72px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
@@ -2641,11 +2804,15 @@
 
     .lb-foot.cal-foot .lb-nav {
       width: 100%;
-      gap: 8px;
+      gap: 6px;
     }
 
     .lb-foot.cal-foot .lb-nav .lb-btn {
       flex: 1;
+      min-width: 0;
+      padding: 0 8px;
+      font-size: 13px;
+      white-space: nowrap;
     }
 
     @media (min-width: 760px) {
@@ -2688,13 +2855,52 @@
       .lb-foot.cal-foot .lb-nav .lb-btn {
         flex: 0 0 auto;
         min-width: 96px;
+        padding: 0 14px;
+        font-size: 13.5px;
       }
     }
 
-    @media (max-width: 759px) {
-      .cal-spread-btn {
-        display: none;
-      }
+    /* Back to top */
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      z-index: 90;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow), 0 3px 10px rgba(56, 33, 16, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.94);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .to-top:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .to-top:active {
+      transform: translateY(0) scale(0.93);
     }
 
     @media (min-width: 760px) {
@@ -3391,7 +3597,7 @@
         <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="videos">영상</button>
         <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="projects">프로젝트</button>
       </nav>
-      <button class="mail-btn" id="guestbookBtn" type="button" aria-label="방명록 열기 (To. Jungmo)" aria-haspopup="dialog" aria-expanded="false" title="To. Jungmo · 방명록">
+      <button class="mail-btn" id="guestbookBtn" type="button" aria-label="방명록 열기" aria-haspopup="dialog" aria-expanded="false" title="mellow apricot · 방명록">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3.2"/><path d="M4 7.6 12 13l8-5.4"/></svg>
       </button>
     </div>
@@ -3638,16 +3844,15 @@
     </div>
   </div>
 
-  <div class="lightbox cal-modal" id="calModal" role="dialog" aria-modal="true" aria-label="2023 달력 넘겨보기">
+  <div class="lightbox cal-modal" id="calModal" role="dialog" aria-modal="true" aria-label="탁상 달력 3D 넘겨보기">
     <div class="lb-bar cal-bar">
       <div class="cal-status">
         <span class="lb-counter" id="calCounter">1 / 34</span>
         <span class="cal-label" id="calLabel">표지</span>
-        <span class="cal-angle" id="calAngle">0°</span>
+        <span class="cal-side" id="calSide">앞면</span>
       </div>
       <div class="lb-actions cal-actions">
-        <button class="lb-btn cal-rotate-btn" id="calRotate" type="button" aria-label="시계 방향으로 90도 회전">↻ 90° 회전</button>
-        <button class="lb-btn cal-toggle-btn cal-spread-btn" id="calSpread" type="button" aria-pressed="false">양면 보기</button>
+        <button class="lb-btn cal-flip-btn" id="calFlip" type="button" aria-pressed="false">🔄 뒷면 보기</button>
         <a class="lb-btn" id="calSave" download href="#" style="text-decoration:none;">저장</a>
         <button class="lb-btn" id="calClose" type="button" aria-label="닫기">닫기</button>
       </div>
@@ -3655,20 +3860,43 @@
     <div class="cal-stage-wrap">
       <button class="cal-arrow" id="calPrev" type="button" aria-label="이전 페이지">‹</button>
       <div class="cal-stage" id="calStage">
-        <div class="cal-book" id="calBook">
-          <div class="cal-page" id="calPage">
-            <img id="calImg" src="" alt="" draggable="false" />
-            <img id="calImgB" src="" alt="" draggable="false" hidden />
+        <div class="cal-desk" id="calDesk">
+          <div class="cal-easel" aria-hidden="true"></div>
+          <div class="cal-book" id="calBook">
+            <div class="cal-sheet" id="calSheet">
+              <div class="cal-face cal-face-front">
+                <img id="calImg" src="" alt="" draggable="false" />
+                <div class="cal-under-shade" id="calUnderShade"></div>
+              </div>
+              <div class="cal-face cal-face-back">
+                <img id="calImgBack" src="" alt="" draggable="false" />
+                <div class="cal-back-empty" id="calBackEmpty" hidden>
+                  <span class="cal-back-emoji">📄</span>
+                  <b>뒷면이 없는 페이지예요</b>
+                  <span>이 페이지는 짝이 되는 뒷면이 없어요.<br>‹ 다음 › 버튼이나 썸네일로 이어서 넘겨볼 수 있어요.</span>
+                  <small>◀ ▶ 로도 넘길 수 있어요</small>
+                </div>
+              </div>
+            </div>
+            <div class="cal-leaf" id="calLeaf" aria-hidden="true">
+              <div class="cal-face cal-face-leaf-front">
+                <img id="calLeafImg" src="" alt="" draggable="false" />
+                <div class="cal-leaf-shade" id="calLeafShade"></div>
+              </div>
+              <div class="cal-face cal-leaf-back"></div>
+            </div>
           </div>
+          <div class="cal-rings" id="calRings" aria-hidden="true"></div>
         </div>
       </div>
       <button class="cal-arrow" id="calNext" type="button" aria-label="다음 페이지">›</button>
     </div>
     <div class="cal-strip" id="calStrip" aria-label="페이지 썸네일로 바로가기"></div>
     <div class="lb-foot cal-foot">
-      <span class="cal-hint">좌우로 밀거나 화살표로 넘기기 · ↻ 90° 회전으로 뒷면까지</span>
+      <span class="cal-hint" id="calHint">실제 탁상 달력처럼 위로 넘기기 · 🔄 뒷면 보기로 짝 페이지 3D 뒤집기</span>
       <div class="lb-nav">
         <button class="lb-btn" id="calPrev2" type="button">‹ 이전</button>
+        <button class="lb-btn cal-flip-btn" id="calFlip2" type="button" aria-pressed="false">🔄 뒷면 보기</button>
         <button class="lb-btn" id="calNext2" type="button">다음 ›</button>
       </div>
     </div>
@@ -3678,9 +3906,9 @@
     <div class="gb-sheet">
       <div class="gb-head">
         <div>
-          <p class="gb-kicker">To. Jungmo</p>
+          <p class="gb-kicker">mellow apricot</p>
           <h2 class="gb-title" id="gbTitle">방명록</h2>
-          <p class="gb-lead">정모와 아카이브에 따뜻한 한마디를 남겨 주세요 🧡</p>
+          <p class="gb-lead">시간 되시면 모랑하다 가세요... 😳</p>
         </div>
         <button class="gb-close" id="gbClose" type="button" aria-label="방명록 닫기">✕</button>
       </div>
@@ -3690,7 +3918,7 @@
             <input class="gb-input" id="gbNickname" type="text" maxlength="20" placeholder="닉네임 (선택 · 기본 익명 구프)" aria-label="닉네임" autocomplete="off" />
             <input class="gb-input gb-pin" id="gbPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="비밀번호 4자리" aria-label="삭제용 4자리 비밀번호" autocomplete="off" />
           </div>
-          <textarea class="gb-textarea" id="gbMessage" maxlength="300" placeholder="정모에게, 아카이브에 전하고 싶은 한마디를 적어 주세요 (최대 300자)" aria-label="방명록 메시지"></textarea>
+          <textarea class="gb-textarea" id="gbMessage" maxlength="300" placeholder="모랑 한마디 남겨 주세요 (최대 300자)" aria-label="방명록 메시지"></textarea>
           <div class="gb-form-foot">
             <span class="gb-counter" id="gbCounter">0 / 300</span>
             <button class="gb-submit" id="gbSubmit" type="submit">남기기</button>
@@ -3705,6 +3933,8 @@
       </div>
     </div>
   </div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="맨 위로 올라가기">↑</button>
 
   <script>
     const PHOTOS = [
@@ -4054,9 +4284,9 @@
     const calModal = document.getElementById("calModal");
     const calCounter = document.getElementById("calCounter");
     const calLabelEl = document.getElementById("calLabel");
-    const calAngle = document.getElementById("calAngle");
-    const calRotate = document.getElementById("calRotate");
-    const calSpread = document.getElementById("calSpread");
+    const calSide = document.getElementById("calSide");
+    const calFlip = document.getElementById("calFlip");
+    const calFlip2 = document.getElementById("calFlip2");
     const calSave = document.getElementById("calSave");
     const calClose = document.getElementById("calClose");
     const calPrev = document.getElementById("calPrev");
@@ -4064,10 +4294,17 @@
     const calPrev2 = document.getElementById("calPrev2");
     const calNext2 = document.getElementById("calNext2");
     const calStage = document.getElementById("calStage");
+    const calDesk = document.getElementById("calDesk");
     const calBook = document.getElementById("calBook");
-    const calPage = document.getElementById("calPage");
+    const calSheet = document.getElementById("calSheet");
     const calImg = document.getElementById("calImg");
-    const calImgB = document.getElementById("calImgB");
+    const calImgBack = document.getElementById("calImgBack");
+    const calBackEmpty = document.getElementById("calBackEmpty");
+    const calLeaf = document.getElementById("calLeaf");
+    const calLeafImg = document.getElementById("calLeafImg");
+    const calLeafShade = document.getElementById("calLeafShade");
+    const calUnderShade = document.getElementById("calUnderShade");
+    const calRings = document.getElementById("calRings");
     const calStrip = document.getElementById("calStrip");
 
     const videoModal = document.getElementById("videoModal");
@@ -4174,7 +4411,7 @@
         views: v.v
       }))
     ].map(v => ({ ...v, cat: inferVideoCategory(v) }));
-    const PROJECT_DATA = [{"id":"2026-10-kit","cat":"cheering","date":"2026-10-27","title":"2026 CRAVITY JUNGMO CHEERING KIT — tooth fairy / hoodie","sub":"우치와 / 슬로건 / 미니우치와","sum":["기간 · 10/27 ~ 11/1 11:59pm","구성 · tooth fairy ver. / hoodie ver. / 재고판매","수령 · 택배 / 현장수령 · RT 추첨 1명 택 1"],"main":"https://x.com/Mellowapricot_9/status/2115045795011682380","imgs":[{"s":"projects/2026-10-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"},{"s":"projects/2026-10-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"}],"posts":[{"l":"메인 공지 (10/27)","u":"https://x.com/Mellowapricot_9/status/2115045795011682380"},{"l":"11/1 입금 마감 안내","u":"https://x.com/Mellowapricot_9/status/2116789823428321521"},{"l":"11/25 슬로건 카드결제 거래종료 안내","u":"https://x.com/Mellowapricot_9/status/2125450078731256284"}]},{"id":"2026-calendar","cat":"calendar","date":"2026-02-05","title":"2026 정모 캘린더 나눔 — Where the Strings Bloom","sub":"Where the Strings Bloom · 정모의 생일 기념 캘린더 나눔","sum":["생일 · 2/5 하루동안 RT 이벤트","추첨 · RT해주신 분들 중 5분 추첨","경품 · 정모 2026년 캘린더 나눔","당첨자 발표 · 2/10 (5명)"],"main":"https://x.com/Mellowapricot_9/status/2019064933174906913","imgs":[{"s":"projects/2026-calendar/01.jpg","w":1320,"h":1600,"l":"메인 공지 (2/5)"}],"posts":[{"l":"메인 공지 (2/5)","u":"https://x.com/Mellowapricot_9/status/2019064933174906913"},{"l":"RT 이벤트 당첨 (2/10)","u":"https://x.com/Mellowapricot_9/status/2021089534910529960"}]},{"id":"2026-01-kit","cat":"cheering","date":"2026-01-20","title":"2026 CRAVITY JUNGMO CHEERING KIT — 만두우치와 / 만두건 / 구셀럽건","sub":"만두우치와 / 만두건 / 구셀럽건","sum":["기간 · 01/20 ~ 01/25 11:59pm","구성 · 만두우치와 / 만두건 / 구셀럽건","수령 · 2월 초 예정 / 현장수령 · RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/2013591183935840387","imgs":[{"s":"projects/2026-01-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"},{"s":"projects/2026-01-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"}],"posts":[{"l":"메인 공지 (1/20)","u":"https://x.com/Mellowapricot_9/status/2013591183935840387"}]},{"id":"2026-day-cafe","cat":"birthday","date":"2026-01-09","title":"2026 JUNGMO DAY CAFE EVENT — BAD TOFU RECIPE","sub":"말랑두부정모 만드는법 · 니나니노카페 @peepeep_mogu","sum":["기간 · 2/5 ~ 2/7 (8일 오전 디피 나눔)","장소 · 니나니노카페","2/5 2시 오픈 · 선착특전은 2시 이용객부터","굿즈 & 액자 통판 · 2/18 ~ 2/25"],"main":"https://x.com/Mellowapricot_9/status/2009491691204644965","imgs":[{"s":"projects/2026-day-cafe/01.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/02.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/03.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/04.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/05.jpg","w":768,"h":1024,"l":"2/4 진행 안내"},{"s":"projects/2026-day-cafe/06.jpg","w":1136,"h":1600,"l":"2/4 진행 안내"}],"posts":[{"l":"메인 공지 (1/9)","u":"https://x.com/Mellowapricot_9/status/2009491691204644965"},{"l":"특전 & 럭키드로우 (1/29)","u":"https://x.com/Mellowapricot_9/status/2016831207393395045"},{"l":"2/4 진행 안내","u":"https://x.com/Mellowapricot_9/status/2019044743179874622"},{"l":"굿즈 & 액자 통판 (2/18)","u":"https://x.com/Mellowapricot_9/status/2024041082380603511"}]},{"id":"2025-09-icebreaking","cat":"support","date":"2025-09-17","title":"250917 정모의 아이스브레이킹 서포트 — 츄러스 & 커피차","sub":"츄러스 / 커피차 / 롯데웰푸드 촬영 현장","sum":["일시 · 2025.09.17","내용 · 츄러스 + 커피차 서포트","대상 · 정모 & 롯데웰푸드 임직원","해시태그 · #정모의아이스브레이킹"],"main":"https://x.com/Mellowapricot_9/status/1968286172188389391","imgs":[{"s":"projects/2025-09-icebreaking/01.jpg","w":1326,"h":995,"l":"커피차 전경"},{"s":"projects/2025-09-icebreaking/02.jpg","w":1400,"h":1050,"l":"차량 앞 츄러스"},{"s":"projects/2025-09-icebreaking/03.jpg","w":1400,"h":1050,"l":"츄러스와 컵홀더"},{"s":"projects/2025-09-icebreaking/04.jpg","w":1400,"h":1050,"l":"츄러스 인증샷"}],"posts":[{"l":"서포트 공지/후기 (2025.09.17)","u":"https://x.com/Mellowapricot_9/status/1968286172188389391"}]},{"id":"2025-07-musicbank","cat":"support","date":"2025-07-18","title":"250718 MusicBank support — 간식도시락 & 포춘쿠키","sub":"간식도시락 / 한정선 / 포춘쿠키 / 뮤직뱅크","sum":["일시 · 2025.07.18","내용 · 간식도시락 + 한정선 + 행운의 포춘쿠키","대상 · 뮤직뱅크 활동 크래비티","해시태그 · #구프가쏜다"],"main":"https://x.com/Mellowapricot_9/status/1946027453920739474","imgs":[{"s":"projects/2025-07-musicbank/01.jpg","w":1200,"h":1600,"l":"간식도시락"},{"s":"projects/2025-07-musicbank/02.jpg","w":1200,"h":1600,"l":"도시락 세팅"},{"s":"projects/2025-07-musicbank/03.jpg","w":1600,"h":1600,"l":"음료·선물 포장"},{"s":"projects/2025-07-musicbank/04.jpg","w":1600,"h":1600,"l":"포춘쿠키·굿즈 포장"}],"posts":[{"l":"서포트 공지/후기 (2025.07.18)","u":"https://x.com/Mellowapricot_9/status/1946027453920739474"}]},{"id":"2025-kit-jun","cat":"cheering","date":"2025-06-30","title":"2025 CRAVITY JUNGMO CHEERING KIT — 체리 모치와 / 체리건 / 구인턴건","sub":"체리 모치와 / 체리건 / 구인턴건","sum":["기간 · 6/30 ~ 7/2","구성 · 체리 모치와 / 체리건 / 구인턴건","수령 · 7월 9~10일 예정 / 현장수령","RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/1939690510240932109","imgs":[{"s":"projects/2025-kit-jun/01.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"},{"s":"projects/2025-kit-jun/02.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"}],"posts":[{"l":"메인 공지 (6/30)","u":"https://x.com/Mellowapricot_9/status/1939690510240932109"}]},{"id":"2025-motakuday","cat":"birthday","date":"2025-01-25","title":"2025 JUNGMO Birthday Cartoon Cafe — 모타쿠 발동 (もたく はつどう)","sub":"만화카페 딩굴딩굴 알타미라 · @motakuday","sum":["기간 · 2/5 ~ 2/7","장소 · 만화카페 딩굴딩굴 알타미라","이벤트 · 럭키드로우 / 해시태그 이벤트 / 모랑단 버킷 리스트","굿즈 & 액자 통판 · 02.18 ~ 02.25"],"main":"https://x.com/motakuday/status/1882805576503283987","imgs":[{"s":"projects/2025-motakuday/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/03.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/04.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/05.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/06.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/07.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/08.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/09.jpg","w":1599,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/10.jpg","w":1200,"h":1600,"l":"시크릿 럭키 선물 안내 (2/5)"},{"s":"projects/2025-motakuday/11.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"},{"s":"projects/2025-motakuday/12.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"}],"posts":[{"l":"메인 공지 (1/25) — @motakuday","u":"https://x.com/motakuday/status/1882805576503283987"},{"l":"이벤트 및 럭키드로우 안내 (2/3)","u":"https://x.com/motakuday/status/1886414350824726794"},{"l":"카페 오픈 공지 (2/5)","u":"https://x.com/motakuday/status/1886963547282022608"},{"l":"모랑단 버킷 리스트 (2/5)","u":"https://x.com/motakuday/status/1886964682386440397"},{"l":"시크릿 럭키 선물 안내 (2/5)","u":"https://x.com/motakuday/status/1886966317003235404"},{"l":"럭키드로우 시간 연장 (2/6)","u":"https://x.com/motakuday/status/1887429725062373774"},{"l":"잔여 액자·포스터 나눔 (2/7)","u":"https://x.com/motakuday/status/1887798389527777447"},{"l":"만화책 럭키 선물 발송 (2/14)","u":"https://x.com/motakuday/status/1890322668395852042"},{"l":"해시태그 이벤트 당첨 (2/17)","u":"https://x.com/motakuday/status/1891475927093166320"},{"l":"굿즈 & 액자 통판 안내 (2/18)","u":"https://x.com/motakuday/status/1891815413719445693"},{"l":"주문 마감 하루 전 (2/24)","u":"https://x.com/motakuday/status/1893986134750888212"}]},{"id":"2024-09-rotuking-coffee","cat":"support","date":"2024-09-04","title":"240904 로투킹 커피차 — 현장 커피차 & 츄러스","sub":"커피차 / 츄러스 / 로투킹 촬영 현장","sum":["일시 · 2024.09.04","내용 · 커피차 서포트 (츄러스 함께)","현장 · 로투킹 촬영장","게시물 · 사진 4장 + 영상 1개"],"main":"https://x.com/Mellowapricot_9/status/1831263130577461293","imgs":[{"s":"projects/2024-09-rotuking-coffee/01.jpg","w":1066,"h":1600,"l":"로투킹 현장 1"},{"s":"projects/2024-09-rotuking-coffee/02.jpg","w":1067,"h":1600,"l":"로투킹 현장 2"},{"s":"projects/2024-09-rotuking-coffee/03.jpg","w":1067,"h":1600,"l":"로투킹 현장 3"},{"s":"projects/2024-09-rotuking-coffee/04.jpg","w":1066,"h":1600,"l":"로투킹 현장 4"},{"s":"projects/2024-09-rotuking-coffee/05.jpg","w":720,"h":720,"l":"영상 썸네일 (10초)"}],"posts":[{"l":"커피차 현장 사진 (2024.09.04)","u":"https://x.com/Mellowapricot_9/status/1831263130577461293"},{"l":"츄러스 영상 (2024.09.04)","u":"https://x.com/Mellowapricot_9/status/1831212218874241299"}]},{"id":"2024-kit-aug","cat":"cheering","date":"2024-08-22","title":"2024 CRAVITY JUNGMO CHEERING KIT — 하트 모치와 / 벚꽃건·메가건·모린이건","sub":"하트 모치와 / 벚꽃건 / 메가건 / 모린이건","sum":["기간 · 08/22 ~ 09/01 11:59pm","구성 · 하트 모치와 / 벚꽃건 / 메가건 / 모린이건","수령 · 9월 넷째주 예정 / 현장수령","일본·홍콩·타이베이 현장구매 사전예약 (10/3)"],"main":"https://x.com/Mellowapricot_9/status/1826545041286037625","imgs":[{"s":"projects/2024-kit-aug/01.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/02.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/03.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/04.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/05.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/06.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/07.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/08.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"}],"posts":[{"l":"메인 공지 (8/22)","u":"https://x.com/Mellowapricot_9/status/1826545041286037625"},{"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)","u":"https://x.com/Mellowapricot_9/status/1841714608769532250"}]},{"id":"2024-kit-mar","cat":"cheering","date":"2024-03-14","title":"2024 CRAVITY JUNGMO CHEERING KIT — 볼따구 / 시나모 ver.","sub":"볼따구 / 시나모 ver.","sum":["기간 · 03/14 ~ 03/22 11:59pm","구성 · 볼따구 / 시나모 ver.","수령 · 4월 초 예정 / 현장수령","해외 G.O — 인도네시아 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1768207867541402105","imgs":[{"s":"projects/2024-kit-mar/01.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"},{"s":"projects/2024-kit-mar/02.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"}],"posts":[{"l":"메인 공지 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768207867541402105"},{"l":"생일카페 가챠 슬로건 구매권 안내 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768209294649180609"},{"l":"G.O LIST (3/18)","u":"https://x.com/Mellowapricot_9/status/1769658545602183626"},{"l":"입금 마감 안내 (3/22)","u":"https://x.com/Mellowapricot_9/status/1771084879012204717"},{"l":"RT 이벤트 당첨 (3/25)","u":"https://x.com/Mellowapricot_9/status/1772120124390306054"}]},{"id":"2024-day-cafe","cat":"birthday","date":"2024-01-25","title":"2024 JUNGMO DAY CAFE — 사랑해 생일축하해 뿅","sub":"카페 헤르츠 · @9hada0205","sum":["기간 · 240203 ~ 240205 (2/5 마감 17:00)","장소 · 카페 헤르츠","특전 & 가챠 · 포토 프레임 · 띠부띠부씰 · 아크릴 액자","생일 카페 특전 & 액자 통판 · 02.16 ~ 02.19"],"main":"https://x.com/Mellowapricot_9/status/1750473014188409007","imgs":[{"s":"projects/2024-day-cafe/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/03.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/04.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/05.jpg","w":1132,"h":1600,"l":"포토 프레임 PREVIEW (2/1)"},{"s":"projects/2024-day-cafe/06.jpg","w":1282,"h":1600,"l":"온라인 키링 가챠 — @9hada0205 (2/5)"},{"s":"projects/2024-day-cafe/07.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/10.jpg","w":1500,"h":1334,"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)"}],"posts":[{"l":"메인 공지 (1/25)","u":"https://x.com/Mellowapricot_9/status/1750473014188409007"},{"l":"특전 & 가챠 PREVIEW (1/29)","u":"https://x.com/Mellowapricot_9/status/1752000123977228506"},{"l":"포토 프레임 PREVIEW (2/1)","u":"https://x.com/Mellowapricot_9/status/1753014266364559683"},{"l":"운영 시간 안내 (2/2)","u":"https://x.com/Mellowapricot_9/status/1753425504135471430"},{"l":"온라인 키링 가챠 — @9hada0205 (2/5)","u":"https://x.com/9hada0205/status/1754368746368741476"},{"l":"생일 카페 특전 & 액자 통판 (2/16)","u":"https://x.com/Mellowapricot_9/status/1758483036528951470"},{"l":"입금 마감 안내 (2/19)","u":"https://x.com/Mellowapricot_9/status/1759561412047994983"},{"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)","u":"https://x.com/Mellowapricot_9/status/1760232636923146711"},{"l":"띠부띠부씰 구매 안내 (2/23)","u":"https://x.com/Mellowapricot_9/status/1760921844599898553"},{"l":"입금 마감 안내 (2/24)","u":"https://x.com/Mellowapricot_9/status/1761387448935018821"}]},{"id":"2024-season-greeting","cat":"calendar","date":"2023-11-20","title":"2024 Season's Greeting for Cravity Jungmo — 모짱이의 버킷리스트","sub":"모짱이의 버킷리스트 💭","sum":["기간 · 11/20 21:00 ~ 11/29 23:59 (추가입금 12/2까지)","배송 · 12월 말 예정","럭키넘버 특전 · 재고판매 1/3 ~ 소진 시"],"main":"https://x.com/Mellowapricot_9/status/1726536240953262178","imgs":[{"s":"projects/2024-season-greeting/01.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/02.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/03.jpg","w":1000,"h":949,"l":"럭키넘버 당첨자 (11/30)"},{"s":"projects/2024-season-greeting/04.jpg","w":1131,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"},{"s":"projects/2024-season-greeting/05.jpg","w":1600,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"}],"posts":[{"l":"메인 공지 (11/20)","u":"https://x.com/Mellowapricot_9/status/1726536240953262178"},{"l":"럭키넘버 당첨자 (11/30)","u":"https://x.com/Mellowapricot_9/status/1730207158716055759"},{"l":"추가입금 · 폼 마감 연장 (12/1)","u":"https://x.com/Mellowapricot_9/status/1730558842369691853"},{"l":"RT 이벤트 당첨 (12/20)","u":"https://x.com/Mellowapricot_9/status/1737326753134395529"},{"l":"출고 완료 (1/2)","u":"https://x.com/Mellowapricot_9/status/1742063538787782693"},{"l":"송장 등록 안내 (1/3)","u":"https://x.com/Mellowapricot_9/status/1742383790805389807"},{"l":"재고판매 (1/3 ~ 소진 시)","u":"https://x.com/Mellowapricot_9/status/1742522791285698689"},{"l":"재고판매 1차 출고 · 마감 예고 (1/8)","u":"https://x.com/Mellowapricot_9/status/1744317473024029121"},{"l":"2차 출고 완료 · 재고판매 마감 (1/15)","u":"https://x.com/Mellowapricot_9/status/1746744369225388370"}]},{"id":"2023-09-mcountdown","cat":"support","date":"2023-09-21","title":"230921 M COUNT DOWN SUPPORT — 간식박스 & 애니 마카롱","sub":"간식박스 / 애니 마카롱 / 엠카운트다운","sum":["일시 · 2023.09.21","내용 · 간식박스 + 정모 최애캐 애니 마카롱","대상 · M COUNT DOWN 2주차 활동 크래비티","해시태그 · #모먹구있정"],"main":"https://x.com/Mellowapricot_9/status/1704761050099499183","imgs":[{"s":"projects/2023-09-mcountdown/01.jpg","w":1600,"h":1200,"l":"간식박스·음료"},{"s":"projects/2023-09-mcountdown/02.jpg","w":901,"h":1600,"l":"간식박스"},{"s":"projects/2023-09-mcountdown/03.jpg","w":1259,"h":944,"l":"간식 테이블"},{"s":"projects/2023-09-mcountdown/04.jpg","w":768,"h":1024,"l":"애니 마카롱"}],"posts":[{"l":"서포트 공지/후기 (2023.09.21)","u":"https://x.com/Mellowapricot_9/status/1704761050099499183"}]},{"id":"2023-kit-apr","cat":"cheering","date":"2023-04-19","title":"2023 CRAVITY JUNGMO CHEERING KIT — 키키건 / 팬콘건 / 냥모건 (콘서트)","sub":"키키건 / 팬콘건 / 냥모건 + 재고 (강모건 / 가요대전건)","sum":["기간 · 04/19 21:00 ~ 04/29 23:59 (04/30까지 연장)","배송 · 5월 둘째주 예정 / 콘서트 현장수령","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 대만 · 인도네시아 · 일본"],"main":"https://x.com/Mellowapricot_9/status/1648587232675233793","imgs":[{"s":"projects/2023-kit-apr/01.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/02.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/03.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/04.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/05.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/06.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/07.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/08.jpg","w":1600,"h":1526,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/09.jpg","w":1600,"h":1568,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/10.jpg","w":1600,"h":1600,"l":"현장수령·현장판매 위치 (5/13)"},{"s":"projects/2023-kit-apr/11.jpg","w":1600,"h":1267,"l":"현장수령·현장판매 위치 (5/13)"}],"posts":[{"l":"메인 공지 (4/19)","u":"https://x.com/Mellowapricot_9/status/1648587232675233793"},{"l":"구매 오픈 안내","u":"https://x.com/Mellowapricot_9/status/1648587845458878466"},{"l":"재고(강모건/가요대전건) 함께 구매 가능","u":"https://x.com/Mellowapricot_9/status/1648587678915624960"},{"l":"입금 마감 안내 (4/29)","u":"https://x.com/Mellowapricot_9/status/1652173481788973057"},{"l":"입금 기간 하루 연장 (4/30)","u":"https://x.com/Mellowapricot_9/status/1652509256300756994"},{"l":"현장수령·현장판매 위치 (5/13)","u":"https://x.com/Mellowapricot_9/status/1657258172187574274"},{"l":"현장 수령 시간 변경 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657600384125501440"},{"l":"현장판매 종료 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657623101721673728"},{"l":"태국 G.O — @Blancrose_","u":"https://x.com/Blancrose_/status/1648621194223165441"},{"l":"대만 G.O — @chahohostore","u":"https://x.com/chahohostore/status/1648602843295936512"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1648885577025228800"},{"l":"일본 G.O — @jy_ty_hs_ca","u":"https://x.com/jy_ty_hs_ca/status/1649313453117706240"}]},{"id":"2023-03-masterpiece-lunch","cat":"support","date":"2023-03-24","title":"230324 마스터 피스 도시락 서포트 — 정모가 쏜 도시락","sub":"도시락 / 마스터 피스 / 모하구있정","sum":["일시 · 2023.03.24","내용 · 도시락 서포트 + 디저트","대상 · MASTER PIECE 활동 크래비티","해시태그 · #모하구있정 #모먹구있정"],"main":"https://x.com/Mellowapricot_9/status/1639112664784986112","imgs":[{"s":"projects/2023-03-masterpiece-lunch/01.jpg","w":1200,"h":1600,"l":"도시락"},{"s":"projects/2023-03-masterpiece-lunch/02.jpg","w":1200,"h":1600,"l":"도시락·음료 세팅"},{"s":"projects/2023-03-masterpiece-lunch/03.jpg","w":1600,"h":1600,"l":"아기 정모 사진 디저트"},{"s":"projects/2023-03-masterpiece-lunch/04.jpg","w":1600,"h":1200,"l":"간식 세팅"}],"posts":[{"l":"서포트 공지/후기 (2023.03.24)","u":"https://x.com/Mellowapricot_9/status/1639112664784986112"}]},{"id":"2023-calendar","cat":"calendar","date":"2023-02-05","title":"2023 정모 캘린더 나눔 — Love me more","sub":"Love me more · 정모의 24번째 생일 기념","calViewer":{"base":"projects/cal-2023/","count":34,"w":1266,"h":1800},"sum":["생일 · 정모의 24번째 생일 기념","추첨 · RT추첨 두 분께 (팬콘 전후 배송)","재고판매 · 02/24 PM22:00 ~ 02/26 PM23:59","배송 · 2월 28일"],"main":"https://x.com/Mellowapricot_9/status/1621888170634928128","imgs":[{"s":"projects/2023-calendar/01.jpg","w":1600,"h":1468,"l":"메인 공지 (2/5)"},{"s":"projects/2023-calendar/02.jpg","w":1280,"h":1115,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-calendar/03.jpg","w":1000,"h":1200,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-calendar/04.jpg","w":1000,"h":1200,"l":"캘린더·슬로건 재고판매 (2/24)"}],"posts":[{"l":"메인 공지 (2/5)","u":"https://x.com/Mellowapricot_9/status/1621888170634928128"},{"l":"캘린더·슬로건 재고판매 (2/24)","u":"https://x.com/Mellowapricot_9/status/1629084792473157632"}]},{"id":"2023-kit-jan","cat":"cheering","date":"2023-01-10","title":"2023 CRAVITY JUNGMO CHEERING KIT — 슬로건 (팬콘)","sub":"슬로건 · 팬콘 현장수령","sum":["기간 · 01/10 ~ 01/25","배송 · 2월 초 예정 / 팬콘 현장수령 가능","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 인도네시아 · 미국/캐나다 · 일본 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1612803851685593089","imgs":[{"s":"projects/2023-kit-jan/01.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/02.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/03.jpg","w":1200,"h":1600,"l":"현장수령 장소 안내 — 일요일 (2/19)"},{"s":"projects/2023-kit-jan/04.jpg","w":1200,"h":1600,"l":"현장수령 장소 변경 (2/19)"}],"posts":[{"l":"메인 공지 (1/10)","u":"https://x.com/Mellowapricot_9/status/1612803851685593089"},{"l":"RT 이벤트 당첨 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623583137149370368"},{"l":"슬로건 포장 완료 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623628395325304832"},{"l":"택배 출고 완료 (2/10)","u":"https://x.com/Mellowapricot_9/status/1623969818335649792"},{"l":"현장수령 장소 안내 — 토요일 (2/18)","u":"https://x.com/Mellowapricot_9/status/1626822385012977665"},{"l":"현장수령 장소 안내 — 일요일 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627169211377385472"},{"l":"현장수령 장소 변경 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627178489479831553"},{"l":"모두 발송 완료 (2/28)","u":"https://x.com/Mellowapricot_9/status/1630482864369442816"},{"l":"태국 G.O — @tinkyaroundu_","u":"https://x.com/tinkyaroundu_/status/1613124864277348352"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1612997103571304449"},{"l":"미국/캐나다 G.O — @hallyuhamkke","u":"https://x.com/hallyuhamkke/status/1613425387253407745"},{"l":"일본 G.O — @HAM9jpgo","u":"https://x.com/HAM9jpgo/status/1613474407615455232"},{"l":"대만 G.O — @dolayuling","u":"https://x.com/dolayuling/status/1613837397640503296"}]},{"id":"2023-day-cafe","cat":"birthday","date":"2023-01-03","title":"HAPPY JUNGMO DAY — 정모의 24번째 돌잔치","sub":"홍대 해피 리틀 클럽 · 홍대네컷 합정점 · @9hada0205","sum":["기간 · 230204 ~ 230205 (홍대네컷 합정점 2/5)","장소 · 홍대 해피 리틀 클럽 / 홍대네컷 합정점","돌잔치 포토존 · 해시태그 이벤트 (액자 추첨)","생일 카페 특전 & 액자 통판 · 02.13 ~ 02.18","2023 정모 캘린더 RT추첨 · 재고판매 02/24 ~ 02/26"],"main":"https://x.com/Mellowapricot_9/status/1615323133837455365","imgs":[{"s":"projects/2023-day-cafe/01.jpg","w":1436,"h":1600,"l":"COMING SOON (1/3)"},{"s":"projects/2023-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/03.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/04.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/05.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/06.jpg","w":1600,"h":1468,"l":"2023 정모 캘린더 RT추첨 (2/5)"},{"s":"projects/2023-day-cafe/07.jpg","w":1131,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/10.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/11.jpg","w":1600,"h":1468,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-day-cafe/12.jpg","w":1066,"h":1600,"l":"생일 축하 (2/5)"}],"posts":[{"l":"COMING SOON (1/3)","u":"https://x.com/Mellowapricot_9/status/1610220210929426432"},{"l":"메인 공지 (1/17)","u":"https://x.com/Mellowapricot_9/status/1615323133837455365"},{"l":"홍대네컷 이벤트 시간 안내 (2/3)","u":"https://x.com/Mellowapricot_9/status/1621465718935146498"},{"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621827057809502209"},{"l":"겸상 테이블·랑모 고깔 안내 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621826066284425217"},{"l":"2023 정모 캘린더 RT추첨 (2/5)","u":"https://x.com/Mellowapricot_9/status/1621888170634928128"},{"l":"생일 축하 (2/5)","u":"https://x.com/Mellowapricot_9/status/1622098944749895683"},{"l":"해시태그 이벤트 당첨 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625084263069798400"},{"l":"생일 카페 특전 & 액자 통판 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625087487210328065"},{"l":"캘린더·슬로건 재고판매 (2/24)","u":"https://x.com/Mellowapricot_9/status/1629084792473157632"}]},{"id":"2022-calendar","cat":"calendar","date":"2022-01-11","title":"2022 MELLOWAPRICOT CALENDAR — FLORESCENCE for Jungmo","sub":"FLORESCENCE 🌷 for Jungmo","sum":["정모와 함께하는 2022 달력 나눔","RT추첨 3명 (국내 거주자 한정) · 1/12 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1480799222807285761","imgs":[{"s":"projects/2022-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/11)"},{"s":"projects/2022-calendar/02.jpg","w":1600,"h":1453,"l":"메인 공지 (1/11)"}],"posts":[{"l":"메인 공지 (1/11)","u":"https://x.com/Mellowapricot_9/status/1480799222807285761"},{"l":"RT 이벤트 당첨 (1/12)","u":"https://x.com/Mellowapricot_9/status/1481266739476242435"}]},{"id":"2021-calendar","cat":"calendar","date":"2021-01-08","title":"2021 달력 나눔 — Mellow apricot calendar","sub":"직접 제작한 달력 RT추첨 나눔","sum":["지인 선물용으로 제작한 달력 나눔","RT추첨 3명 (+여분 2명) · 1/10 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1347409028863852552","imgs":[{"s":"projects/2021-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/8)"},{"s":"projects/2021-calendar/02.jpg","w":1574,"h":1600,"l":"메인 공지 (1/8)"}],"posts":[{"l":"메인 공지 (1/8)","u":"https://x.com/Mellowapricot_9/status/1347409028863852552"},{"l":"RT 이벤트 당첨 (1/10)","u":"https://x.com/Mellowapricot_9/status/1348246640667234305"}]},{"id":"2020-photocard-holder","cat":"goods","date":"2020-12-03","title":"JUNGMO PHOTOCARD HOLDER — 강모 / 냥모 2ver.","sub":"크래비티 정모 포토카드 홀더","sum":["기간 · 12.03 22:00 ~ 12.11 23:59 (폼 작성 12/12까지)","구성 · 강모 / 냥모 2ver.","12/28 업체 출고 → 12/30 입고 → 12/31 발송 완료"],"main":"https://x.com/Mellowapricot_9/status/1334482642452942848","imgs":[{"s":"projects/2020-photocard-holder/01.jpg","w":1600,"h":1511,"l":"메인 공지 (12/3)"},{"s":"projects/2020-photocard-holder/02.jpg","w":1600,"h":1600,"l":"입고 완료 (12/30)"}],"posts":[{"l":"메인 공지 (12/3)","u":"https://x.com/Mellowapricot_9/status/1334482642452942848"},{"l":"RT 이벤트 안내","u":"https://x.com/Mellowapricot_9/status/1334484806839595009"},{"l":"폼 작성 기한 정정 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337432880771829760"},{"l":"RT 이벤트 당첨 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337740758657376256"},{"l":"업체 출고 예정 (12/24)","u":"https://x.com/Mellowapricot_9/status/1342063867149443079"},{"l":"입고 완료 (12/30)","u":"https://x.com/Mellowapricot_9/status/1344163470766436354"},{"l":"발송 완료 (12/31)","u":"https://x.com/Mellowapricot_9/status/1344546272653398017"},{"l":"후기 이벤트 안내 (1/4)","u":"https://x.com/Mellowapricot_9/status/1345901530839351296"}]}];
+    const PROJECT_DATA = [{"id":"2026-10-kit","cat":"cheering","date":"2026-10-27","title":"2026 CRAVITY JUNGMO CHEERING KIT — tooth fairy / hoodie","sub":"우치와 / 슬로건 / 미니우치와","sum":["기간 · 10/27 ~ 11/1 11:59pm","구성 · tooth fairy ver. / hoodie ver. / 재고판매","수령 · 택배 / 현장수령 · RT 추첨 1명 택 1"],"main":"https://x.com/Mellowapricot_9/status/2115045795011682380","imgs":[{"s":"projects/2026-10-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"},{"s":"projects/2026-10-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"}],"posts":[{"l":"메인 공지 (10/27)","u":"https://x.com/Mellowapricot_9/status/2115045795011682380"},{"l":"11/1 입금 마감 안내","u":"https://x.com/Mellowapricot_9/status/2116789823428321521"},{"l":"11/25 슬로건 카드결제 거래종료 안내","u":"https://x.com/Mellowapricot_9/status/2125450078731256284"}]},{"id":"2026-calendar","cat":"calendar","date":"2026-02-05","title":"2026 정모 캘린더 나눔 — Where the Strings Bloom","sub":"Where the Strings Bloom · 정모의 생일 기념 캘린더 나눔","sum":["생일 · 2/5 하루동안 RT 이벤트","추첨 · RT해주신 분들 중 5분 추첨","경품 · 정모 2026년 캘린더 나눔","당첨자 발표 · 2/10 (5명)"],"main":"https://x.com/Mellowapricot_9/status/2019064933174906913","imgs":[{"s":"projects/2026-calendar/01.jpg","w":1320,"h":1600,"l":"메인 공지 (2/5)"}],"posts":[{"l":"메인 공지 (2/5)","u":"https://x.com/Mellowapricot_9/status/2019064933174906913"},{"l":"RT 이벤트 당첨 (2/10)","u":"https://x.com/Mellowapricot_9/status/2021089534910529960"}],"calViewer":{"base":"projects/cal-2026/","count":30,"w":1266,"h":1800}},{"id":"2026-01-kit","cat":"cheering","date":"2026-01-20","title":"2026 CRAVITY JUNGMO CHEERING KIT — 만두우치와 / 만두건 / 구셀럽건","sub":"만두우치와 / 만두건 / 구셀럽건","sum":["기간 · 01/20 ~ 01/25 11:59pm","구성 · 만두우치와 / 만두건 / 구셀럽건","수령 · 2월 초 예정 / 현장수령 · RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/2013591183935840387","imgs":[{"s":"projects/2026-01-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"},{"s":"projects/2026-01-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"}],"posts":[{"l":"메인 공지 (1/20)","u":"https://x.com/Mellowapricot_9/status/2013591183935840387"}]},{"id":"2026-day-cafe","cat":"birthday","date":"2026-01-09","title":"2026 JUNGMO DAY CAFE EVENT — BAD TOFU RECIPE","sub":"말랑두부정모 만드는법 · 니나니노카페 @peepeep_mogu","sum":["기간 · 2/5 ~ 2/7 (8일 오전 디피 나눔)","장소 · 니나니노카페","2/5 2시 오픈 · 선착특전은 2시 이용객부터","굿즈 & 액자 통판 · 2/18 ~ 2/25"],"main":"https://x.com/Mellowapricot_9/status/2009491691204644965","imgs":[{"s":"projects/2026-day-cafe/01.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/02.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/03.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/04.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/05.jpg","w":768,"h":1024,"l":"2/4 진행 안내"},{"s":"projects/2026-day-cafe/06.jpg","w":1136,"h":1600,"l":"2/4 진행 안내"}],"posts":[{"l":"메인 공지 (1/9)","u":"https://x.com/Mellowapricot_9/status/2009491691204644965"},{"l":"특전 & 럭키드로우 (1/29)","u":"https://x.com/Mellowapricot_9/status/2016831207393395045"},{"l":"2/4 진행 안내","u":"https://x.com/Mellowapricot_9/status/2019044743179874622"},{"l":"굿즈 & 액자 통판 (2/18)","u":"https://x.com/Mellowapricot_9/status/2024041082380603511"}]},{"id":"2025-09-icebreaking","cat":"support","date":"2025-09-17","title":"250917 정모의 아이스브레이킹 서포트 — 츄러스 & 커피차","sub":"츄러스 / 커피차 / 롯데웰푸드 촬영 현장","sum":["일시 · 2025.09.17","내용 · 츄러스 + 커피차 서포트","대상 · 정모 & 롯데웰푸드 임직원","해시태그 · #정모의아이스브레이킹"],"main":"https://x.com/Mellowapricot_9/status/1968286172188389391","imgs":[{"s":"projects/2025-09-icebreaking/01.jpg","w":1326,"h":995,"l":"커피차 전경"},{"s":"projects/2025-09-icebreaking/02.jpg","w":1400,"h":1050,"l":"차량 앞 츄러스"},{"s":"projects/2025-09-icebreaking/03.jpg","w":1400,"h":1050,"l":"츄러스와 컵홀더"},{"s":"projects/2025-09-icebreaking/04.jpg","w":1400,"h":1050,"l":"츄러스 인증샷"}],"posts":[{"l":"서포트 공지/후기 (2025.09.17)","u":"https://x.com/Mellowapricot_9/status/1968286172188389391"}]},{"id":"2025-07-musicbank","cat":"support","date":"2025-07-18","title":"250718 MusicBank support — 간식도시락 & 포춘쿠키","sub":"간식도시락 / 한정선 / 포춘쿠키 / 뮤직뱅크","sum":["일시 · 2025.07.18","내용 · 간식도시락 + 한정선 + 행운의 포춘쿠키","대상 · 뮤직뱅크 활동 크래비티","해시태그 · #구프가쏜다"],"main":"https://x.com/Mellowapricot_9/status/1946027453920739474","imgs":[{"s":"projects/2025-07-musicbank/01.jpg","w":1200,"h":1600,"l":"간식도시락"},{"s":"projects/2025-07-musicbank/02.jpg","w":1200,"h":1600,"l":"도시락 세팅"},{"s":"projects/2025-07-musicbank/03.jpg","w":1600,"h":1600,"l":"음료·선물 포장"},{"s":"projects/2025-07-musicbank/04.jpg","w":1600,"h":1600,"l":"포춘쿠키·굿즈 포장"}],"posts":[{"l":"서포트 공지/후기 (2025.07.18)","u":"https://x.com/Mellowapricot_9/status/1946027453920739474"}]},{"id":"2025-kit-jun","cat":"cheering","date":"2025-06-30","title":"2025 CRAVITY JUNGMO CHEERING KIT — 체리 모치와 / 체리건 / 구인턴건","sub":"체리 모치와 / 체리건 / 구인턴건","sum":["기간 · 6/30 ~ 7/2","구성 · 체리 모치와 / 체리건 / 구인턴건","수령 · 7월 9~10일 예정 / 현장수령","RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/1939690510240932109","imgs":[{"s":"projects/2025-kit-jun/01.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"},{"s":"projects/2025-kit-jun/02.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"}],"posts":[{"l":"메인 공지 (6/30)","u":"https://x.com/Mellowapricot_9/status/1939690510240932109"}]},{"id":"2025-motakuday","cat":"birthday","date":"2025-01-25","title":"2025 JUNGMO Birthday Cartoon Cafe — 모타쿠 발동 (もたく はつどう)","sub":"만화카페 딩굴딩굴 알타미라 · @motakuday","sum":["기간 · 2/5 ~ 2/7","장소 · 만화카페 딩굴딩굴 알타미라","이벤트 · 럭키드로우 / 해시태그 이벤트 / 모랑단 버킷 리스트","굿즈 & 액자 통판 · 02.18 ~ 02.25"],"main":"https://x.com/motakuday/status/1882805576503283987","imgs":[{"s":"projects/2025-motakuday/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/03.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/04.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/05.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/06.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/07.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/08.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/09.jpg","w":1599,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/10.jpg","w":1200,"h":1600,"l":"시크릿 럭키 선물 안내 (2/5)"},{"s":"projects/2025-motakuday/11.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"},{"s":"projects/2025-motakuday/12.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"}],"posts":[{"l":"메인 공지 (1/25) — @motakuday","u":"https://x.com/motakuday/status/1882805576503283987"},{"l":"이벤트 및 럭키드로우 안내 (2/3)","u":"https://x.com/motakuday/status/1886414350824726794"},{"l":"카페 오픈 공지 (2/5)","u":"https://x.com/motakuday/status/1886963547282022608"},{"l":"모랑단 버킷 리스트 (2/5)","u":"https://x.com/motakuday/status/1886964682386440397"},{"l":"시크릿 럭키 선물 안내 (2/5)","u":"https://x.com/motakuday/status/1886966317003235404"},{"l":"럭키드로우 시간 연장 (2/6)","u":"https://x.com/motakuday/status/1887429725062373774"},{"l":"잔여 액자·포스터 나눔 (2/7)","u":"https://x.com/motakuday/status/1887798389527777447"},{"l":"만화책 럭키 선물 발송 (2/14)","u":"https://x.com/motakuday/status/1890322668395852042"},{"l":"해시태그 이벤트 당첨 (2/17)","u":"https://x.com/motakuday/status/1891475927093166320"},{"l":"굿즈 & 액자 통판 안내 (2/18)","u":"https://x.com/motakuday/status/1891815413719445693"},{"l":"주문 마감 하루 전 (2/24)","u":"https://x.com/motakuday/status/1893986134750888212"}]},{"id":"2024-09-rotuking-coffee","cat":"support","date":"2024-09-04","title":"240904 로투킹 커피차 — 현장 커피차 & 츄러스","sub":"커피차 / 츄러스 / 로투킹 촬영 현장","sum":["일시 · 2024.09.04","내용 · 커피차 서포트 (츄러스 함께)","현장 · 로투킹 촬영장","게시물 · 사진 4장 + 영상 1개"],"main":"https://x.com/Mellowapricot_9/status/1831263130577461293","imgs":[{"s":"projects/2024-09-rotuking-coffee/01.jpg","w":1066,"h":1600,"l":"로투킹 현장 1"},{"s":"projects/2024-09-rotuking-coffee/02.jpg","w":1067,"h":1600,"l":"로투킹 현장 2"},{"s":"projects/2024-09-rotuking-coffee/03.jpg","w":1067,"h":1600,"l":"로투킹 현장 3"},{"s":"projects/2024-09-rotuking-coffee/04.jpg","w":1066,"h":1600,"l":"로투킹 현장 4"},{"s":"projects/2024-09-rotuking-coffee/05.jpg","w":720,"h":720,"l":"영상 썸네일 (10초)"}],"posts":[{"l":"커피차 현장 사진 (2024.09.04)","u":"https://x.com/Mellowapricot_9/status/1831263130577461293"},{"l":"츄러스 영상 (2024.09.04)","u":"https://x.com/Mellowapricot_9/status/1831212218874241299"}]},{"id":"2024-kit-aug","cat":"cheering","date":"2024-08-22","title":"2024 CRAVITY JUNGMO CHEERING KIT — 하트 모치와 / 벚꽃건·메가건·모린이건","sub":"하트 모치와 / 벚꽃건 / 메가건 / 모린이건","sum":["기간 · 08/22 ~ 09/01 11:59pm","구성 · 하트 모치와 / 벚꽃건 / 메가건 / 모린이건","수령 · 9월 넷째주 예정 / 현장수령","일본·홍콩·타이베이 현장구매 사전예약 (10/3)"],"main":"https://x.com/Mellowapricot_9/status/1826545041286037625","imgs":[{"s":"projects/2024-kit-aug/01.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/02.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/03.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/04.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/05.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/06.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/07.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/08.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"}],"posts":[{"l":"메인 공지 (8/22)","u":"https://x.com/Mellowapricot_9/status/1826545041286037625"},{"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)","u":"https://x.com/Mellowapricot_9/status/1841714608769532250"}]},{"id":"2024-kit-mar","cat":"cheering","date":"2024-03-14","title":"2024 CRAVITY JUNGMO CHEERING KIT — 볼따구 / 시나모 ver.","sub":"볼따구 / 시나모 ver.","sum":["기간 · 03/14 ~ 03/22 11:59pm","구성 · 볼따구 / 시나모 ver.","수령 · 4월 초 예정 / 현장수령","해외 G.O — 인도네시아 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1768207867541402105","imgs":[{"s":"projects/2024-kit-mar/01.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"},{"s":"projects/2024-kit-mar/02.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"}],"posts":[{"l":"메인 공지 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768207867541402105"},{"l":"생일카페 가챠 슬로건 구매권 안내 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768209294649180609"},{"l":"G.O LIST (3/18)","u":"https://x.com/Mellowapricot_9/status/1769658545602183626"},{"l":"입금 마감 안내 (3/22)","u":"https://x.com/Mellowapricot_9/status/1771084879012204717"},{"l":"RT 이벤트 당첨 (3/25)","u":"https://x.com/Mellowapricot_9/status/1772120124390306054"}]},{"id":"2024-day-cafe","cat":"birthday","date":"2024-01-25","title":"2024 JUNGMO DAY CAFE — 사랑해 생일축하해 뿅","sub":"카페 헤르츠 · @9hada0205","sum":["기간 · 240203 ~ 240205 (2/5 마감 17:00)","장소 · 카페 헤르츠","특전 & 가챠 · 포토 프레임 · 띠부띠부씰 · 아크릴 액자","생일 카페 특전 & 액자 통판 · 02.16 ~ 02.19"],"main":"https://x.com/Mellowapricot_9/status/1750473014188409007","imgs":[{"s":"projects/2024-day-cafe/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/03.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/04.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/05.jpg","w":1132,"h":1600,"l":"포토 프레임 PREVIEW (2/1)"},{"s":"projects/2024-day-cafe/06.jpg","w":1282,"h":1600,"l":"온라인 키링 가챠 — @9hada0205 (2/5)"},{"s":"projects/2024-day-cafe/07.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/10.jpg","w":1500,"h":1334,"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)"}],"posts":[{"l":"메인 공지 (1/25)","u":"https://x.com/Mellowapricot_9/status/1750473014188409007"},{"l":"특전 & 가챠 PREVIEW (1/29)","u":"https://x.com/Mellowapricot_9/status/1752000123977228506"},{"l":"포토 프레임 PREVIEW (2/1)","u":"https://x.com/Mellowapricot_9/status/1753014266364559683"},{"l":"운영 시간 안내 (2/2)","u":"https://x.com/Mellowapricot_9/status/1753425504135471430"},{"l":"온라인 키링 가챠 — @9hada0205 (2/5)","u":"https://x.com/9hada0205/status/1754368746368741476"},{"l":"생일 카페 특전 & 액자 통판 (2/16)","u":"https://x.com/Mellowapricot_9/status/1758483036528951470"},{"l":"입금 마감 안내 (2/19)","u":"https://x.com/Mellowapricot_9/status/1759561412047994983"},{"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)","u":"https://x.com/Mellowapricot_9/status/1760232636923146711"},{"l":"띠부띠부씰 구매 안내 (2/23)","u":"https://x.com/Mellowapricot_9/status/1760921844599898553"},{"l":"입금 마감 안내 (2/24)","u":"https://x.com/Mellowapricot_9/status/1761387448935018821"}]},{"id":"2024-season-greeting","cat":"calendar","date":"2023-11-20","title":"2024 Season's Greeting for Cravity Jungmo — 모짱이의 버킷리스트","sub":"모짱이의 버킷리스트 💭","sum":["기간 · 11/20 21:00 ~ 11/29 23:59 (추가입금 12/2까지)","배송 · 12월 말 예정","럭키넘버 특전 · 재고판매 1/3 ~ 소진 시"],"main":"https://x.com/Mellowapricot_9/status/1726536240953262178","imgs":[{"s":"projects/2024-season-greeting/01.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/02.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/03.jpg","w":1000,"h":949,"l":"럭키넘버 당첨자 (11/30)"},{"s":"projects/2024-season-greeting/04.jpg","w":1131,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"},{"s":"projects/2024-season-greeting/05.jpg","w":1600,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"}],"posts":[{"l":"메인 공지 (11/20)","u":"https://x.com/Mellowapricot_9/status/1726536240953262178"},{"l":"럭키넘버 당첨자 (11/30)","u":"https://x.com/Mellowapricot_9/status/1730207158716055759"},{"l":"추가입금 · 폼 마감 연장 (12/1)","u":"https://x.com/Mellowapricot_9/status/1730558842369691853"},{"l":"RT 이벤트 당첨 (12/20)","u":"https://x.com/Mellowapricot_9/status/1737326753134395529"},{"l":"출고 완료 (1/2)","u":"https://x.com/Mellowapricot_9/status/1742063538787782693"},{"l":"송장 등록 안내 (1/3)","u":"https://x.com/Mellowapricot_9/status/1742383790805389807"},{"l":"재고판매 (1/3 ~ 소진 시)","u":"https://x.com/Mellowapricot_9/status/1742522791285698689"},{"l":"재고판매 1차 출고 · 마감 예고 (1/8)","u":"https://x.com/Mellowapricot_9/status/1744317473024029121"},{"l":"2차 출고 완료 · 재고판매 마감 (1/15)","u":"https://x.com/Mellowapricot_9/status/1746744369225388370"}],"calViewer":{"base":"projects/cal-2024/","count":30,"w":1287,"h":1800}},{"id":"2023-09-mcountdown","cat":"support","date":"2023-09-21","title":"230921 M COUNT DOWN SUPPORT — 간식박스 & 애니 마카롱","sub":"간식박스 / 애니 마카롱 / 엠카운트다운","sum":["일시 · 2023.09.21","내용 · 간식박스 + 정모 최애캐 애니 마카롱","대상 · M COUNT DOWN 2주차 활동 크래비티","해시태그 · #모먹구있정"],"main":"https://x.com/Mellowapricot_9/status/1704761050099499183","imgs":[{"s":"projects/2023-09-mcountdown/01.jpg","w":1600,"h":1200,"l":"간식박스·음료"},{"s":"projects/2023-09-mcountdown/02.jpg","w":901,"h":1600,"l":"간식박스"},{"s":"projects/2023-09-mcountdown/03.jpg","w":1259,"h":944,"l":"간식 테이블"},{"s":"projects/2023-09-mcountdown/04.jpg","w":768,"h":1024,"l":"애니 마카롱"}],"posts":[{"l":"서포트 공지/후기 (2023.09.21)","u":"https://x.com/Mellowapricot_9/status/1704761050099499183"}]},{"id":"2023-kit-apr","cat":"cheering","date":"2023-04-19","title":"2023 CRAVITY JUNGMO CHEERING KIT — 키키건 / 팬콘건 / 냥모건 (콘서트)","sub":"키키건 / 팬콘건 / 냥모건 + 재고 (강모건 / 가요대전건)","sum":["기간 · 04/19 21:00 ~ 04/29 23:59 (04/30까지 연장)","배송 · 5월 둘째주 예정 / 콘서트 현장수령","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 대만 · 인도네시아 · 일본"],"main":"https://x.com/Mellowapricot_9/status/1648587232675233793","imgs":[{"s":"projects/2023-kit-apr/01.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/02.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/03.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/04.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/05.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/06.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/07.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/08.jpg","w":1600,"h":1526,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/09.jpg","w":1600,"h":1568,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/10.jpg","w":1600,"h":1600,"l":"현장수령·현장판매 위치 (5/13)"},{"s":"projects/2023-kit-apr/11.jpg","w":1600,"h":1267,"l":"현장수령·현장판매 위치 (5/13)"}],"posts":[{"l":"메인 공지 (4/19)","u":"https://x.com/Mellowapricot_9/status/1648587232675233793"},{"l":"구매 오픈 안내","u":"https://x.com/Mellowapricot_9/status/1648587845458878466"},{"l":"재고(강모건/가요대전건) 함께 구매 가능","u":"https://x.com/Mellowapricot_9/status/1648587678915624960"},{"l":"입금 마감 안내 (4/29)","u":"https://x.com/Mellowapricot_9/status/1652173481788973057"},{"l":"입금 기간 하루 연장 (4/30)","u":"https://x.com/Mellowapricot_9/status/1652509256300756994"},{"l":"현장수령·현장판매 위치 (5/13)","u":"https://x.com/Mellowapricot_9/status/1657258172187574274"},{"l":"현장 수령 시간 변경 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657600384125501440"},{"l":"현장판매 종료 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657623101721673728"},{"l":"태국 G.O — @Blancrose_","u":"https://x.com/Blancrose_/status/1648621194223165441"},{"l":"대만 G.O — @chahohostore","u":"https://x.com/chahohostore/status/1648602843295936512"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1648885577025228800"},{"l":"일본 G.O — @jy_ty_hs_ca","u":"https://x.com/jy_ty_hs_ca/status/1649313453117706240"}]},{"id":"2023-03-masterpiece-lunch","cat":"support","date":"2023-03-24","title":"230324 마스터 피스 도시락 서포트 — 정모가 쏜 도시락","sub":"도시락 / 마스터 피스 / 모하구있정","sum":["일시 · 2023.03.24","내용 · 도시락 서포트 + 디저트","대상 · MASTER PIECE 활동 크래비티","해시태그 · #모하구있정 #모먹구있정"],"main":"https://x.com/Mellowapricot_9/status/1639112664784986112","imgs":[{"s":"projects/2023-03-masterpiece-lunch/01.jpg","w":1200,"h":1600,"l":"도시락"},{"s":"projects/2023-03-masterpiece-lunch/02.jpg","w":1200,"h":1600,"l":"도시락·음료 세팅"},{"s":"projects/2023-03-masterpiece-lunch/03.jpg","w":1600,"h":1600,"l":"아기 정모 사진 디저트"},{"s":"projects/2023-03-masterpiece-lunch/04.jpg","w":1600,"h":1200,"l":"간식 세팅"}],"posts":[{"l":"서포트 공지/후기 (2023.03.24)","u":"https://x.com/Mellowapricot_9/status/1639112664784986112"}]},{"id":"2023-calendar","cat":"calendar","date":"2023-02-05","title":"2023 정모 캘린더 나눔 — Love me more","sub":"Love me more · 정모의 24번째 생일 기념","calViewer":{"base":"projects/cal-2023/","count":34,"w":1266,"h":1800},"sum":["생일 · 정모의 24번째 생일 기념","추첨 · RT추첨 두 분께 (팬콘 전후 배송)","재고판매 · 02/24 PM22:00 ~ 02/26 PM23:59","배송 · 2월 28일"],"main":"https://x.com/Mellowapricot_9/status/1621888170634928128","imgs":[{"s":"projects/2023-calendar/01.jpg","w":1600,"h":1468,"l":"메인 공지 (2/5)"},{"s":"projects/2023-calendar/02.jpg","w":1280,"h":1115,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-calendar/03.jpg","w":1000,"h":1200,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-calendar/04.jpg","w":1000,"h":1200,"l":"캘린더·슬로건 재고판매 (2/24)"}],"posts":[{"l":"메인 공지 (2/5)","u":"https://x.com/Mellowapricot_9/status/1621888170634928128"},{"l":"캘린더·슬로건 재고판매 (2/24)","u":"https://x.com/Mellowapricot_9/status/1629084792473157632"}]},{"id":"2023-kit-jan","cat":"cheering","date":"2023-01-10","title":"2023 CRAVITY JUNGMO CHEERING KIT — 슬로건 (팬콘)","sub":"슬로건 · 팬콘 현장수령","sum":["기간 · 01/10 ~ 01/25","배송 · 2월 초 예정 / 팬콘 현장수령 가능","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 인도네시아 · 미국/캐나다 · 일본 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1612803851685593089","imgs":[{"s":"projects/2023-kit-jan/01.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/02.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/03.jpg","w":1200,"h":1600,"l":"현장수령 장소 안내 — 일요일 (2/19)"},{"s":"projects/2023-kit-jan/04.jpg","w":1200,"h":1600,"l":"현장수령 장소 변경 (2/19)"}],"posts":[{"l":"메인 공지 (1/10)","u":"https://x.com/Mellowapricot_9/status/1612803851685593089"},{"l":"RT 이벤트 당첨 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623583137149370368"},{"l":"슬로건 포장 완료 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623628395325304832"},{"l":"택배 출고 완료 (2/10)","u":"https://x.com/Mellowapricot_9/status/1623969818335649792"},{"l":"현장수령 장소 안내 — 토요일 (2/18)","u":"https://x.com/Mellowapricot_9/status/1626822385012977665"},{"l":"현장수령 장소 안내 — 일요일 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627169211377385472"},{"l":"현장수령 장소 변경 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627178489479831553"},{"l":"모두 발송 완료 (2/28)","u":"https://x.com/Mellowapricot_9/status/1630482864369442816"},{"l":"태국 G.O — @tinkyaroundu_","u":"https://x.com/tinkyaroundu_/status/1613124864277348352"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1612997103571304449"},{"l":"미국/캐나다 G.O — @hallyuhamkke","u":"https://x.com/hallyuhamkke/status/1613425387253407745"},{"l":"일본 G.O — @HAM9jpgo","u":"https://x.com/HAM9jpgo/status/1613474407615455232"},{"l":"대만 G.O — @dolayuling","u":"https://x.com/dolayuling/status/1613837397640503296"}]},{"id":"2023-day-cafe","cat":"birthday","date":"2023-01-03","title":"HAPPY JUNGMO DAY — 정모의 24번째 돌잔치","sub":"홍대 해피 리틀 클럽 · 홍대네컷 합정점 · @9hada0205","sum":["기간 · 230204 ~ 230205 (홍대네컷 합정점 2/5)","장소 · 홍대 해피 리틀 클럽 / 홍대네컷 합정점","돌잔치 포토존 · 해시태그 이벤트 (액자 추첨)","생일 카페 특전 & 액자 통판 · 02.13 ~ 02.18","2023 정모 캘린더 RT추첨 · 재고판매 02/24 ~ 02/26"],"main":"https://x.com/Mellowapricot_9/status/1615323133837455365","imgs":[{"s":"projects/2023-day-cafe/01.jpg","w":1436,"h":1600,"l":"COMING SOON (1/3)"},{"s":"projects/2023-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/03.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/04.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/05.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/06.jpg","w":1600,"h":1468,"l":"2023 정모 캘린더 RT추첨 (2/5)"},{"s":"projects/2023-day-cafe/07.jpg","w":1131,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/10.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/11.jpg","w":1600,"h":1468,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-day-cafe/12.jpg","w":1066,"h":1600,"l":"생일 축하 (2/5)"}],"posts":[{"l":"COMING SOON (1/3)","u":"https://x.com/Mellowapricot_9/status/1610220210929426432"},{"l":"메인 공지 (1/17)","u":"https://x.com/Mellowapricot_9/status/1615323133837455365"},{"l":"홍대네컷 이벤트 시간 안내 (2/3)","u":"https://x.com/Mellowapricot_9/status/1621465718935146498"},{"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621827057809502209"},{"l":"겸상 테이블·랑모 고깔 안내 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621826066284425217"},{"l":"2023 정모 캘린더 RT추첨 (2/5)","u":"https://x.com/Mellowapricot_9/status/1621888170634928128"},{"l":"생일 축하 (2/5)","u":"https://x.com/Mellowapricot_9/status/1622098944749895683"},{"l":"해시태그 이벤트 당첨 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625084263069798400"},{"l":"생일 카페 특전 & 액자 통판 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625087487210328065"},{"l":"캘린더·슬로건 재고판매 (2/24)","u":"https://x.com/Mellowapricot_9/status/1629084792473157632"}]},{"id":"2022-calendar","cat":"calendar","date":"2022-01-11","title":"2022 MELLOWAPRICOT CALENDAR — FLORESCENCE for Jungmo","sub":"FLORESCENCE 🌷 for Jungmo","sum":["정모와 함께하는 2022 달력 나눔","RT추첨 3명 (국내 거주자 한정) · 1/12 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1480799222807285761","imgs":[{"s":"projects/2022-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/11)"},{"s":"projects/2022-calendar/02.jpg","w":1600,"h":1453,"l":"메인 공지 (1/11)"}],"posts":[{"l":"메인 공지 (1/11)","u":"https://x.com/Mellowapricot_9/status/1480799222807285761"},{"l":"RT 이벤트 당첨 (1/12)","u":"https://x.com/Mellowapricot_9/status/1481266739476242435"}]},{"id":"2021-calendar","cat":"calendar","date":"2021-01-08","title":"2021 달력 나눔 — Mellow apricot calendar","sub":"직접 제작한 달력 RT추첨 나눔","sum":["지인 선물용으로 제작한 달력 나눔","RT추첨 3명 (+여분 2명) · 1/10 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1347409028863852552","imgs":[{"s":"projects/2021-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/8)"},{"s":"projects/2021-calendar/02.jpg","w":1574,"h":1600,"l":"메인 공지 (1/8)"}],"posts":[{"l":"메인 공지 (1/8)","u":"https://x.com/Mellowapricot_9/status/1347409028863852552"},{"l":"RT 이벤트 당첨 (1/10)","u":"https://x.com/Mellowapricot_9/status/1348246640667234305"}]},{"id":"2020-photocard-holder","cat":"goods","date":"2020-12-03","title":"JUNGMO PHOTOCARD HOLDER — 강모 / 냥모 2ver.","sub":"크래비티 정모 포토카드 홀더","sum":["기간 · 12.03 22:00 ~ 12.11 23:59 (폼 작성 12/12까지)","구성 · 강모 / 냥모 2ver.","12/28 업체 출고 → 12/30 입고 → 12/31 발송 완료"],"main":"https://x.com/Mellowapricot_9/status/1334482642452942848","imgs":[{"s":"projects/2020-photocard-holder/01.jpg","w":1600,"h":1511,"l":"메인 공지 (12/3)"},{"s":"projects/2020-photocard-holder/02.jpg","w":1600,"h":1600,"l":"입고 완료 (12/30)"}],"posts":[{"l":"메인 공지 (12/3)","u":"https://x.com/Mellowapricot_9/status/1334482642452942848"},{"l":"RT 이벤트 안내","u":"https://x.com/Mellowapricot_9/status/1334484806839595009"},{"l":"폼 작성 기한 정정 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337432880771829760"},{"l":"RT 이벤트 당첨 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337740758657376256"},{"l":"업체 출고 예정 (12/24)","u":"https://x.com/Mellowapricot_9/status/1342063867149443079"},{"l":"입고 완료 (12/30)","u":"https://x.com/Mellowapricot_9/status/1344163470766436354"},{"l":"발송 완료 (12/31)","u":"https://x.com/Mellowapricot_9/status/1344546272653398017"},{"l":"후기 이벤트 안내 (1/4)","u":"https://x.com/Mellowapricot_9/status/1345901530839351296"}]}];
 
     const PJ_CAT_TEXT = {
       birthday: "생일카페",
@@ -4192,9 +4429,13 @@
     const CAL_MONTHS = ["2022.12", "2023.01", "2023.02", "2023.03", "2023.04", "2023.05", "2023.06", "2023.07", "2023.08", "2023.09", "2023.10", "2023.11", "2023.12", "2024.01", "2024.02"];
     let calCfg = null;
     let calIndex = 0;
-    let calRot = 0;
-    let calSpreadOn = false;
+    let calFlipped = false;
+    let calAnimating = false;
     let calStripKey = "";
+    let calRingsKey = "";
+    let calMetaCache = {};
+    let calMetaLoading = {};
+    let calFlipTimer = 0;
     let vidQuery = "";
     let vidSource = "all";
     let vidYear = "2026";
@@ -5731,6 +5972,7 @@
         }
 
         if (p.calViewer) {
+          loadCalMeta(p.calViewer);
           const calBtn = document.createElement("button");
           calBtn.type = "button";
           calBtn.className = "pj-cal-btn";
@@ -5816,50 +6058,150 @@
       updateProjectViewer();
     }
 
+    /* ---------- Desk Calendar 3D Viewer (2023 · 2024 · 2026) ---------- */
+    function calMetaFor(cfg) {
+      if (!cfg) return { labels: [], pairs: [], loaded: false };
+      const key = cfg.base;
+      if (!calMetaCache[key]) calMetaCache[key] = { labels: [], pairs: [], loaded: false };
+      if (!calMetaCache[key].loaded && !calMetaLoading[key]) loadCalMeta(cfg);
+      return calMetaCache[key];
+    }
+
+    function loadCalMeta(cfg) {
+      if (!cfg || !cfg.base || calMetaLoading[cfg.base]) return calMetaLoading[cfg.base];
+      const key = cfg.base;
+      if (!calMetaCache[key]) calMetaCache[key] = { labels: [], pairs: [], loaded: false };
+      const p = fetch(key + "pages.json", { cache: "force-cache" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (!data || !Array.isArray(data.pages)) return;
+          const pages = data.pages;
+          const meta = calMetaCache[key];
+          meta.labels = pages.map(pg => (pg && pg.label ? String(pg.label) : ""));
+          meta.pairs = pages.map(pg => (pg && typeof pg.pair === "number" && pg.pair > 0 ? pg.pair : 0));
+          meta.loaded = true;
+          if (calCfg && calCfg.base === key && calModal.classList.contains("open")) syncCalMetaUI();
+        })
+        .catch(() => {});
+      calMetaLoading[key] = p;
+      return p;
+    }
+
+    function calFallbackLabel(n) {
+      if (calCfg && /-2023\/$/.test(calCfg.base)) {
+        if (n === 1) return "표지";
+        if (n === 34) return "뒷표지";
+        if (n === 33) return "메시지";
+        if (n === 32) return "포토";
+        const m = CAL_MONTHS[Math.floor((n - 2) / 2)] || "";
+        return m + (n % 2 === 0 ? " · 포토" : " · 달력");
+      }
+      return n + "페이지";
+    }
+
     function calLabelFor(n) {
-      if (n === 1) return "표지";
-      if (n === 34) return "뒷표지";
-      if (n === 33) return "메시지";
-      if (n === 32) return "포토";
-      const m = CAL_MONTHS[Math.floor((n - 2) / 2)] || "";
-      return m + (n % 2 === 0 ? " · 포토" : " · 달력");
+      const meta = calCfg ? calMetaCache[calCfg.base] : null;
+      if (meta && meta.labels && meta.labels[n - 1]) return meta.labels[n - 1];
+      return calFallbackLabel(n);
+    }
+
+    function calPairFor(n) {
+      if (!calCfg || n < 1 || n > calCfg.count) return 0;
+      const meta = calMetaCache[calCfg.base];
+      if (meta && meta.pairs && typeof meta.pairs[n - 1] === "number" && meta.pairs[n - 1] > 0) {
+        const p = meta.pairs[n - 1];
+        return (p >= 1 && p <= calCfg.count && p !== n) ? p : 0;
+      }
+      if (/-2023\/$/.test(calCfg.base)) {
+        if (n === 1) return 34;
+        if (n === 34) return 1;
+        if (n >= 2 && n <= 31) return n % 2 === 0 ? n + 1 : n - 1;
+      }
+      return 0;
     }
 
     function calPageSrc(i) {
       return calCfg.base + String(i + 1).padStart(2, "0") + ".webp";
     }
 
-    function calVisiblePages() {
-      if (calSpreadOn) {
-        const s = calIndex - (calIndex % 2);
-        return (s + 1 < calCfg.count) ? [s, s + 1] : [s];
+    function calDisplayedIndex() {
+      if (!calCfg) return 0;
+      if (calFlipped) {
+        const pr = calPairFor(calIndex + 1);
+        if (pr) return pr - 1;
       }
-      return [calIndex];
+      return calIndex;
+    }
+
+    function calYearTag() {
+      const m = calCfg && calCfg.base.match(/cal-(\d{4})/);
+      return m ? m[1] : "calendar";
+    }
+
+    function buildCalRings(W, H) {
+      if (!calRings || !W || !H) return;
+      const key = W + "x" + H;
+      if (calRingsKey === key) return;
+      calRingsKey = key;
+      const zone = Math.max(15, Math.min(30, Math.round(W * 0.064)));
+      const holeY = zone * 0.62;
+      const count = Math.max(6, Math.min(15, Math.round(W / 36)));
+      const marginX = W * 0.07;
+      const pitch = (W - marginX * 2) / (count - 1);
+      const wireW = Math.max(3.4, Math.min(6.2, pitch * 0.105));
+      const wireGap = Math.max(2.2, Math.min(4.4, pitch * 0.085));
+      const ringH = zone * 1.48;
+      const topY = holeY - ringH * 0.88;
+      const holeR = Math.max(3.4, Math.min(6.4, pitch * 0.16));
+      const f = x => Number(x).toFixed(2);
+      const parts = [];
+      parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">');
+      parts.push('<defs>');
+      parts.push('<linearGradient id="calBindGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEFBF6"/><stop offset="0.72" stop-color="#F7EFE4"/><stop offset="1" stop-color="#E9DCCB"/></linearGradient>');
+      parts.push('<linearGradient id="calBindShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,20,10,0.26)"/><stop offset="1" stop-color="rgba(34,20,10,0)"/></linearGradient>');
+      parts.push('<radialGradient id="calHoleGrad" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#1F140E"/><stop offset="0.62" stop-color="#3B2A20"/><stop offset="1" stop-color="#6E5746"/></radialGradient>');
+      parts.push('<linearGradient id="calRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF2"/><stop offset="0.28" stop-color="#DBCFC0"/><stop offset="0.55" stop-color="#8E8172"/><stop offset="0.78" stop-color="#EEE5D8"/><stop offset="1" stop-color="#9A8D7E"/></linearGradient>');
+      parts.push('<clipPath id="calBindClip"><rect x="0" y="0" width="' + W + '" height="' + f(zone + 0.5) + '" rx="8"/></clipPath>');
+      parts.push('</defs>');
+      parts.push('<g clip-path="url(#calBindClip)">');
+      parts.push('<rect x="0" y="0" width="' + W + '" height="' + f(zone) + '" fill="url(#calBindGrad)"/>');
+      parts.push('<rect x="0" y="' + f(zone - 0.6) + '" width="' + W + '" height="2.4" fill="url(#calBindShade)"/>');
+      parts.push('</g>');
+      for (let i = 0; i < count; i++) {
+        const cx = marginX + pitch * i;
+        parts.push('<rect x="' + f(cx - holeR * 1.02) + '" y="' + f(holeY - holeR * 0.58) + '" width="' + f(holeR * 2.04) + '" height="' + f(holeR * 1.16) + '" rx="' + f(holeR * 0.58) + '" fill="url(#calHoleGrad)"/>');
+        [-1, 1].forEach(side => {
+          const x = cx + side * wireGap / 2 - wireW / 2;
+          const y = topY + (side > 0 ? wireW * 0.24 : 0);
+          parts.push('<rect x="' + f(x + 0.5) + '" y="' + f(y + 1.2) + '" width="' + f(wireW) + '" height="' + f(ringH) + '" rx="' + f(wireW / 2) + '" fill="none" stroke="rgba(28,18,10,0.46)" stroke-width="' + f(wireW * 0.52) + '"/>');
+          parts.push('<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(wireW) + '" height="' + f(ringH) + '" rx="' + f(wireW / 2) + '" fill="none" stroke="url(#calRingGrad)" stroke-width="' + f(wireW * 0.56) + '"/>');
+          parts.push('<rect x="' + f(x - wireW * 0.08) + '" y="' + f(y + wireW * 0.12) + '" width="' + f(wireW * 0.76) + '" height="' + f(ringH - wireW * 0.3) + '" rx="' + f(wireW * 0.38) + '" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="' + f(Math.max(0.5, wireW * 0.14)) + '"/>');
+        });
+      }
+      parts.push('</svg>');
+      calRings.innerHTML = parts.join("");
     }
 
     function fitCalBook() {
       if (!calCfg || !calModal.classList.contains("open")) return;
-      const rect = calStage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const pad = 8;
-      const availW = Math.max(40, rect.width - pad * 2);
-      const availH = Math.max(40, rect.height - pad * 2);
-      const pages = calVisiblePages();
-      const w = pages.length * calCfg.w;
-      const h = calCfg.h;
-      const rot = ((calRot % 360) + 360) % 360;
-      const swapped = rot === 90 || rot === 270;
-      const scale = swapped
-        ? Math.min(availW / h, availH / w)
-        : Math.min(availW / w, availH / h);
-      const bw = Math.max(1, Math.floor(w * scale));
-      const bh = Math.max(1, Math.floor(h * scale));
-      calBook.style.width = bw + "px";
-      calBook.style.height = bh + "px";
-      calBook.style.transform = "rotate(" + rot + "deg)";
+      const cs = getComputedStyle(calStage);
+      const padL = parseFloat(cs.paddingLeft) || 0;
+      const padR = parseFloat(cs.paddingRight) || 0;
+      const padT = parseFloat(cs.paddingTop) || 0;
+      const padB = parseFloat(cs.paddingBottom) || 0;
+      const availW = Math.max(40, calStage.clientWidth - padL - padR);
+      const availH = Math.max(40, calStage.clientHeight - padT - padB);
+      if (!availW || !availH) return;
+      const scale = Math.min(availW / calCfg.w, availH / calCfg.h);
+      const bw = Math.max(1, Math.floor(calCfg.w * scale));
+      const bh = Math.max(1, Math.floor(calCfg.h * scale));
+      calDesk.style.width = bw + "px";
+      calDesk.style.height = bh + "px";
+      buildCalRings(bw, bh);
     }
 
     function buildCalStrip() {
+      if (!calCfg) return;
       const key = calCfg.base + "|" + calCfg.count;
       if (calStripKey === key) return;
       calStripKey = key;
@@ -5886,69 +6228,109 @@
       }
     }
 
-    function preloadCalNeighbors(pages) {
-      const last = pages[pages.length - 1];
-      const cands = [];
-      if (pages[0] > 0) cands.push(pages[0] - 1);
-      if (pages[0] > 1) cands.push(pages[0] - 2);
-      if (last < calCfg.count - 1) cands.push(last + 1);
-      if (last < calCfg.count - 2) cands.push(last + 2);
-      cands.forEach(i => { const im = new Image(); im.src = calPageSrc(i); });
+    function refreshCalStripLabels() {
+      if (!calCfg) return;
+      const els = calStrip.querySelectorAll(".cal-thumb");
+      for (let i = 0; i < els.length && i < calCfg.count; i++) {
+        els[i].setAttribute("aria-label", (i + 1) + "페이지 · " + calLabelFor(i + 1) + " 바로가기");
+      }
     }
 
-    function renderCalViewer(dir) {
+    function updateCalStrip() {
       if (!calCfg) return;
-      if (calSpreadOn && window.innerWidth < 760) {
-        calSpreadOn = false;
-        calSpread.setAttribute("aria-pressed", "false");
+      const disp = calDisplayedIndex();
+      const thumbEls = calStrip.querySelectorAll(".cal-thumb");
+      let activeThumb = null;
+      thumbEls.forEach((el, i) => {
+        const on = i === disp;
+        el.classList.toggle("active", on);
+        if (on) {
+          el.setAttribute("aria-current", "page");
+          activeThumb = el;
+        } else {
+          el.removeAttribute("aria-current");
+        }
+      });
+      if (activeThumb) {
+        const target = activeThumb.offsetLeft - (calStrip.clientWidth - activeThumb.offsetWidth) / 2;
+        calStrip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
       }
-      const pages = calVisiblePages();
-      calImg.src = calPageSrc(pages[0]);
-      calImg.alt = "2023 정모 캘린더 " + (pages[0] + 1) + "페이지 · " + calLabelFor(pages[0] + 1);
-      if (pages.length > 1) {
-        calImgB.hidden = false;
-        calImgB.src = calPageSrc(pages[1]);
-        calImgB.alt = "2023 정모 캘린더 " + (pages[1] + 1) + "페이지 · " + calLabelFor(pages[1] + 1);
+    }
+
+    function preloadCalNeighbors() {
+      if (!calCfg) return;
+      const disp = calDisplayedIndex();
+      const cands = new Set();
+      [disp - 2, disp - 1, disp + 1, disp + 2].forEach(i => {
+        if (i >= 0 && i < calCfg.count) cands.add(i);
+      });
+      const pr = calPairFor(calIndex + 1);
+      if (pr) cands.add(pr - 1);
+      cands.forEach(i => {
+        if (i !== disp) { const im = new Image(); im.src = calPageSrc(i); }
+      });
+    }
+
+    function paintCalSheet() {
+      if (!calCfg) return;
+      const frontN = calIndex + 1;
+      const pairN = calPairFor(frontN);
+      calImg.src = calPageSrc(calIndex);
+      calImg.alt = "정모 캘린더 " + frontN + "페이지 · " + calLabelFor(frontN);
+      if (pairN) {
+        calImgBack.hidden = false;
+        calBackEmpty.hidden = true;
+        calImgBack.src = calPageSrc(pairN - 1);
+        calImgBack.alt = "정모 캘린더 " + pairN + "페이지 · " + calLabelFor(pairN);
       } else {
-        calImgB.hidden = true;
-        calImgB.removeAttribute("src");
+        calImgBack.hidden = true;
+        calImgBack.removeAttribute("src");
+        calImgBack.alt = "";
+        calBackEmpty.hidden = false;
       }
-      if (pages.length > 1) {
-        calCounter.textContent = (pages[0] + 1) + "–" + (pages[1] + 1) + " / " + calCfg.count;
-        calLabelEl.textContent = calLabelFor(pages[0] + 1) + " · " + calLabelFor(pages[1] + 1);
-      } else {
-        calCounter.textContent = (pages[0] + 1) + " / " + calCfg.count;
-        calLabelEl.textContent = calLabelFor(pages[0] + 1);
-      }
-      calAngle.textContent = calRot + "°";
-      calRotate.setAttribute("aria-label", "시계 방향으로 90도 회전 (현재 " + calRot + "도)");
-      calSave.href = calPageSrc(pages[0]);
-      calSave.download = "mellowapricot-2023-calendar-" + String(pages[0] + 1).padStart(2, "0") + ".webp";
-      const atStart = pages[0] === 0;
-      const atEnd = pages[pages.length - 1] === calCfg.count - 1;
+      calSheet.classList.toggle("is-flipped", calFlipped);
+      calSheet.classList.toggle("show-back", calFlipped);
+      syncCalMetaUI();
+      preloadCalNeighbors();
+    }
+
+    function syncCalMetaUI() {
+      if (!calCfg) return;
+      const disp = calDisplayedIndex();
+      const n = disp + 1;
+      const frontPair = calPairFor(calIndex + 1);
+      calCounter.textContent = n + " / " + calCfg.count;
+      calLabelEl.textContent = calLabelFor(n);
+      calSide.textContent = calFlipped ? (frontPair ? "뒷면" : "뒷면 없음") : "앞면";
+      calSide.classList.toggle("back", calFlipped);
+      const flipTxt = calFlipped ? "🔄 앞면 보기" : "🔄 뒷면 보기";
+      calFlip.textContent = flipTxt;
+      calFlip2.textContent = flipTxt;
+      const pressed = calFlipped ? "true" : "false";
+      calFlip.setAttribute("aria-pressed", pressed);
+      calFlip2.setAttribute("aria-pressed", pressed);
+      calFlip.setAttribute("aria-label", calFlipped ? "앞면으로 3D 뒤집기" : (frontPair ? "짝 페이지 뒷면 보기로 3D 뒤집기" : "뒷면 보기로 3D 돌려보기"));
+      calFlip2.setAttribute("aria-label", calFlip.getAttribute("aria-label"));
+      calSave.href = calPageSrc(disp);
+      calSave.download = "mellowapricot-" + calYearTag() + "-calendar-" + String(n).padStart(2, "0") + ".webp";
+      const atStart = n <= 1;
+      const atEnd = n >= calCfg.count;
       calPrev.disabled = atStart;
       calPrev2.disabled = atStart;
       calNext.disabled = atEnd;
       calNext2.disabled = atEnd;
-      const thumbEls = calStrip.querySelectorAll(".cal-thumb");
-      let activeThumb = null;
-      thumbEls.forEach((el, i) => {
-        const on = pages.includes(i);
-        el.classList.toggle("active", on);
-        if (on && !activeThumb) activeThumb = el;
-      });
-      if (activeThumb) {
-        const target = activeThumb.offsetLeft - (calStrip.clientWidth - activeThumb.offsetWidth) / 2;
-        calStrip.scrollTo({ left: Math.max(0, target), behavior: dir ? "smooth" : "auto" });
-      }
+      refreshCalStripLabels();
+      updateCalStrip();
       fitCalBook();
-      preloadCalNeighbors(pages);
-      calPage.style.transform = "";
-      if (dir) {
-        calPage.classList.remove("flip-next", "flip-prev");
-        void calPage.offsetWidth;
-        calPage.classList.add(dir > 0 ? "flip-next" : "flip-prev");
-      }
+      calModal.setAttribute("aria-label", (calCfg.title || "정모") + " 달력 3D 넘겨보기");
+    }
+
+    function cancelCalAnimations() {
+      [calLeaf, calLeafShade, calUnderShade].forEach(el => {
+        if (el && el.getAnimations) {
+          el.getAnimations().forEach(a => { try { a.cancel(); } catch (_e) {} });
+        }
+      });
     }
 
     function openCalendarViewer(p, idx) {
@@ -5957,60 +6339,150 @@
       closeLightbox();
       closeVideoViewer();
       closeProjectViewer();
-      calCfg = Object.assign({ base: "", count: 0, w: 1266, h: 1800 }, p.calViewer);
+      calCfg = Object.assign({ base: "", count: 0, w: 1266, h: 1800, title: p.title || "정모" }, p.calViewer);
       calIndex = Math.max(0, Math.min(calCfg.count - 1, idx || 0));
-      calRot = 0;
-      calSpreadOn = false;
-      calSpread.setAttribute("aria-pressed", "false");
+      calFlipped = false;
+      calAnimating = false;
+      clearTimeout(calFlipTimer);
+      cancelCalAnimations();
+      calSheet.style.transition = "";
+      calSheet.classList.remove("is-flipped");
+      calSheet.classList.remove("show-back");
+      calLeaf.classList.remove("is-on");
+      calUnderShade.style.opacity = "0";
+      calLeafShade.style.opacity = "0";
+      calDesk.style.transform = "";
+      calMetaFor(calCfg);
       calModal.classList.add("open");
       document.body.style.overflow = "hidden";
       buildCalStrip();
-      renderCalViewer(0);
+      paintCalSheet();
       requestAnimationFrame(fitCalBook);
     }
 
     function closeCalendarViewer() {
       if (!calModal.classList.contains("open")) return;
+      clearTimeout(calFlipTimer);
+      cancelCalAnimations();
+      calAnimating = false;
+      calLeaf.classList.remove("is-on");
+      calUnderShade.style.opacity = "0";
+      calLeafShade.style.opacity = "0";
+      calDesk.style.transform = "";
       calModal.classList.remove("open");
-      calPage.style.transform = "";
-      calPage.classList.remove("flip-next", "flip-prev");
       if (!projectModal.classList.contains("open") && !videoModal.classList.contains("open") && !lightbox.classList.contains("open")) {
         document.body.style.overflow = "";
       }
     }
 
+    function setCalBaseInstant(nextIndex) {
+      clearTimeout(calFlipTimer);
+      calIndex = nextIndex;
+      calFlipped = false;
+      calSheet.style.transition = "none";
+      calSheet.classList.remove("is-flipped");
+      calSheet.classList.remove("show-back");
+    }
+
     function stepCal(delta) {
-      if (!calCfg) return;
-      if (calSpreadOn) {
-        let s = calIndex - (calIndex % 2);
-        s += delta * 2;
-        s = Math.max(0, Math.min(calCfg.count - 1, s));
-        if (s === calIndex) return;
-        calIndex = s;
-      } else {
-        const next = calIndex + delta;
-        if (next < 0 || next >= calCfg.count) return;
-        calIndex = next;
-      }
-      renderCalViewer(delta);
+      if (!calCfg || calAnimating) return;
+      const disp = calDisplayedIndex();
+      const target = disp + delta;
+      if (target < 0 || target >= calCfg.count) return;
+      const fromN = disp + 1;
+      const toN = target + 1;
+      setCalBaseInstant(target);
+      paintCalSheet();
+      void calSheet.offsetWidth;
+      calSheet.style.transition = "";
+      animateCalPage(fromN, toN, delta > 0 ? 1 : -1);
     }
 
     function goCalPage(i) {
-      if (!calCfg) return;
+      if (!calCfg || calAnimating) return;
+      const disp = calDisplayedIndex();
       i = Math.max(0, Math.min(calCfg.count - 1, i));
-      if (calSpreadOn) i = i - (i % 2);
-      if (i === calIndex) return;
-      const dir = i > calIndex ? 1 : -1;
-      calIndex = i;
-      renderCalViewer(dir);
+      if (i === disp) return;
+      const dir = i > disp ? 1 : -1;
+      setCalBaseInstant(i);
+      paintCalSheet();
+      void calSheet.offsetWidth;
+      calSheet.style.transition = "";
+      animateCalPage(disp + 1, i + 1, dir);
     }
 
-    function rotateCal() {
-      if (!calCfg) return;
-      calRot = (calRot + 90) % 360;
-      calAngle.textContent = calRot + "°";
-      calRotate.setAttribute("aria-label", "시계 방향으로 90도 회전 (현재 " + calRot + "도)");
-      fitCalBook();
+    function animateCalPage(fromN, toN, dir) {
+      if (!calLeaf) return;
+      if (typeof calLeaf.animate !== "function") return;
+      calAnimating = true;
+      const fromIdx = fromN - 1;
+      const toIdx = toN - 1;
+      const done = () => {
+        if (!calCfg || !calModal.classList.contains("open")) return;
+        calLeaf.classList.remove("is-on");
+        cancelCalAnimations();
+        calUnderShade.style.opacity = "0";
+        calLeafShade.style.opacity = "0";
+        calAnimating = false;
+      };
+      if (dir > 0) {
+        calLeafImg.src = calPageSrc(fromIdx);
+        calLeaf.classList.add("is-on");
+        calUnderShade.animate(
+          [{ opacity: 0.62 }, { opacity: 0.28, offset: 0.55 }, { opacity: 0 }],
+          { duration: 660, easing: "ease-out", fill: "both" }
+        );
+        calLeafShade.animate(
+          [{ opacity: 0.02 }, { opacity: 0.42, offset: 0.55 }, { opacity: 0.62 }],
+          { duration: 660, easing: "ease-in-out", fill: "both" }
+        );
+        const leafAnim = calLeaf.animate(
+          [
+            { transform: "translateZ(0.6px) rotateX(0deg)" },
+            { transform: "translateZ(0.6px) rotateX(-6deg)", offset: 0.16 },
+            { transform: "translateZ(0.6px) rotateX(96deg)", offset: 0.68 },
+            { transform: "translateZ(0.6px) rotateX(168deg)" }
+          ],
+          { duration: 660, easing: "cubic-bezier(0.4, 0.04, 0.26, 1)", fill: "both" }
+        );
+        Promise.resolve(leafAnim.finished).catch(() => {}).then(done);
+      } else {
+        calLeafImg.src = calPageSrc(toIdx);
+        calLeaf.classList.add("is-on");
+        calLeafShade.animate(
+          [{ opacity: 0.4 }, { opacity: 0.12, offset: 0.6 }, { opacity: 0 }],
+          { duration: 660, easing: "ease-out", fill: "both" }
+        );
+        const leafAnim = calLeaf.animate(
+          [
+            { transform: "translateZ(0.6px) rotateX(-168deg)" },
+            { transform: "translateZ(0.6px) rotateX(-92deg)", offset: 0.34 },
+            { transform: "translateZ(0.6px) rotateX(5deg)", offset: 0.82 },
+            { transform: "translateZ(0.6px) rotateX(0deg)" }
+          ],
+          { duration: 660, easing: "cubic-bezier(0.36, 0.08, 0.3, 1)", fill: "both" }
+        );
+        Promise.resolve(leafAnim.finished).catch(() => {}).then(done);
+      }
+    }
+
+    function flipCal() {
+      if (!calCfg || calAnimating) return;
+      calFlipped = !calFlipped;
+      calSheet.classList.toggle("is-flipped", calFlipped);
+      clearTimeout(calFlipTimer);
+      // Swap the visible face around the edge-on midpoint of the 0.74s rotateY.
+      if (calFlipped) {
+        calFlipTimer = setTimeout(() => {
+          if (calFlipped && calCfg && calModal.classList.contains("open")) calSheet.classList.add("show-back");
+        }, 245);
+      } else {
+        calFlipTimer = setTimeout(() => {
+          if (!calFlipped) calSheet.classList.remove("show-back");
+        }, 245);
+      }
+      syncCalMetaUI();
+      preloadCalNeighbors();
     }
 
     const CAT_TEXT = {
@@ -6687,13 +7159,11 @@
     calNext.addEventListener("click", () => stepCal(1));
     calPrev2.addEventListener("click", () => stepCal(-1));
     calNext2.addEventListener("click", () => stepCal(1));
-    calRotate.addEventListener("click", rotateCal);
-    calSpread.addEventListener("click", () => {
-      if (window.innerWidth < 760) return;
-      calSpreadOn = !calSpreadOn;
-      calSpread.setAttribute("aria-pressed", calSpreadOn ? "true" : "false");
-      if (calSpreadOn && calIndex % 2 === 1) calIndex -= 1;
-      renderCalViewer(0);
+    calFlip.addEventListener("click", flipCal);
+    calFlip2.addEventListener("click", flipCal);
+    calBackEmpty.addEventListener("click", () => {
+      if (!calCfg || calAnimating || !calFlipped || calPairFor(calIndex + 1)) return;
+      stepCal(calIndex < calCfg.count - 1 ? 1 : -1);
     });
     calStage.addEventListener("click", (e) => {
       if (e.target === calStage) closeCalendarViewer();
@@ -6707,31 +7177,35 @@
       calTouchX = e.touches[0].clientX;
       calTouchY = e.touches[0].clientY;
       calTouching = true;
-      calPage.classList.remove("flip-next", "flip-prev");
     }, { passive: true });
     calStage.addEventListener("touchmove", (e) => {
       if (!calTouching || e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - calTouchX;
       const dy = e.touches[0].clientY - calTouchY;
       if (Math.abs(dx) > Math.abs(dy) + 4) {
-        const shift = Math.max(-64, Math.min(64, dx * 0.28));
-        calPage.style.transform = "translateX(" + shift + "px)";
+        const shift = Math.max(-26, Math.min(26, dx * 0.12));
+        calDesk.style.transform = "translateX(" + shift + "px)";
+      } else if (Math.abs(dy) > Math.abs(dx) + 4) {
+        const shift = Math.max(-18, Math.min(18, dy * 0.08));
+        calDesk.style.transform = "translateY(" + shift + "px)";
       }
     }, { passive: true });
     calStage.addEventListener("touchend", (e) => {
       if (!calTouching) return;
       calTouching = false;
-      calPage.style.transform = "";
+      calDesk.style.transform = "";
       const t = e.changedTouches[0];
       const dx = t.clientX - calTouchX;
       const dy = t.clientY - calTouchY;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.05) {
         stepCal(dx < 0 ? 1 : -1);
+      } else if (Math.abs(dy) > 52 && Math.abs(dy) > Math.abs(dx) * 1.05) {
+        stepCal(dy < 0 ? 1 : -1);
       }
     }, { passive: true });
     calStage.addEventListener("touchcancel", () => {
       calTouching = false;
-      calPage.style.transform = "";
+      calDesk.style.transform = "";
     }, { passive: true });
 
     window.addEventListener("resize", () => {
@@ -6741,11 +7215,11 @@
     document.addEventListener("keydown", (e) => {
       if (!calModal.classList.contains("open")) return;
       if (e.key === "Escape") closeCalendarViewer();
-      else if (e.key === "ArrowLeft") stepCal(-1);
-      else if (e.key === "ArrowRight") stepCal(1);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown" || e.key === "PageUp") { e.preventDefault(); stepCal(-1); }
+      else if (e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "PageDown") { e.preventDefault(); stepCal(1); }
       else if (e.key === "Home") goCalPage(0);
       else if (e.key === "End") goCalPage(calCfg ? calCfg.count - 1 : 0);
-      else if (e.key === "r" || e.key === "R") rotateCal();
+      else if (e.key === "f" || e.key === "F" || e.key === "r" || e.key === "R") flipCal();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -7010,6 +7484,8 @@
             setFormMsg("같은 내용의 한마디가 이미 남아 있어요.", "error");
           } else if (data.error === "message_required") {
             setFormMsg("한마디를 적어 주세요.", "error");
+          } else if (data.error === "profanity") {
+            setFormMsg(data.message || "고운 말로 남겨 주세요 🧡", "error");
           } else {
             setFormMsg("남기지 못했어요. 잠시 후 다시 시도해 주세요.", "error");
           }
@@ -7020,6 +7496,24 @@
         submitBtn.disabled = false;
         submitBtn.textContent = "남기기";
       });
+    })();
+
+    /* ---------- Back to top ---------- */
+    (function initToTop() {
+      const btn = document.getElementById("toTop");
+      if (!btn) return;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        btn.classList.toggle("show", window.scrollY >= 360);
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      update();
     })();
 
     window.addEventListener("hashchange", route);

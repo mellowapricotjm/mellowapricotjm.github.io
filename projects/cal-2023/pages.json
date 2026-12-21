@@ -10,238 +10,404 @@
       "src": "01.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 223464
+      "bytes": 223464,
+      "type": "cover",
+      "label": "표지",
+      "side": "front",
+      "pair": 34
     },
     {
       "n": 2,
       "src": "02.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 184330
+      "bytes": 184330,
+      "type": "photo",
+      "label": "2022.12 · 포토",
+      "side": "front",
+      "month": "2022.12",
+      "pair": 3
     },
     {
       "n": 3,
       "src": "03.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 37136
+      "bytes": 37136,
+      "type": "calendar",
+      "label": "2022.12 · 달력",
+      "side": "back",
+      "month": "2022.12",
+      "pair": 2
     },
     {
       "n": 4,
       "src": "04.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 107944
+      "bytes": 107944,
+      "type": "photo",
+      "label": "2023.01 · 포토",
+      "side": "front",
+      "month": "2023.01",
+      "pair": 5
     },
     {
       "n": 5,
       "src": "05.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 44662
+      "bytes": 44662,
+      "type": "calendar",
+      "label": "2023.01 · 달력",
+      "side": "back",
+      "month": "2023.01",
+      "pair": 4
     },
     {
       "n": 6,
       "src": "06.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 156348
+      "bytes": 156348,
+      "type": "photo",
+      "label": "2023.02 · 포토",
+      "side": "front",
+      "month": "2023.02",
+      "pair": 7
     },
     {
       "n": 7,
       "src": "07.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 39392
+      "bytes": 39392,
+      "type": "calendar",
+      "label": "2023.02 · 달력",
+      "side": "back",
+      "month": "2023.02",
+      "pair": 6
     },
     {
       "n": 8,
       "src": "08.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 183356
+      "bytes": 183356,
+      "type": "photo",
+      "label": "2023.03 · 포토",
+      "side": "front",
+      "month": "2023.03",
+      "pair": 9
     },
     {
       "n": 9,
       "src": "09.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 77736
+      "bytes": 77736,
+      "type": "calendar",
+      "label": "2023.03 · 달력",
+      "side": "back",
+      "month": "2023.03",
+      "pair": 8
     },
     {
       "n": 10,
       "src": "10.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 86330
+      "bytes": 86330,
+      "type": "photo",
+      "label": "2023.04 · 포토",
+      "side": "front",
+      "month": "2023.04",
+      "pair": 11
     },
     {
       "n": 11,
       "src": "11.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 49212
+      "bytes": 49212,
+      "type": "calendar",
+      "label": "2023.04 · 달력",
+      "side": "back",
+      "month": "2023.04",
+      "pair": 10
     },
     {
       "n": 12,
       "src": "12.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 119488
+      "bytes": 119488,
+      "type": "photo",
+      "label": "2023.05 · 포토",
+      "side": "front",
+      "month": "2023.05",
+      "pair": 13
     },
     {
       "n": 13,
       "src": "13.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 44898
+      "bytes": 44898,
+      "type": "calendar",
+      "label": "2023.05 · 달력",
+      "side": "back",
+      "month": "2023.05",
+      "pair": 12
     },
     {
       "n": 14,
       "src": "14.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 236276
+      "bytes": 236276,
+      "type": "photo",
+      "label": "2023.06 · 포토",
+      "side": "front",
+      "month": "2023.06",
+      "pair": 15
     },
     {
       "n": 15,
       "src": "15.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 40094
+      "bytes": 40094,
+      "type": "calendar",
+      "label": "2023.06 · 달력",
+      "side": "back",
+      "month": "2023.06",
+      "pair": 14
     },
     {
       "n": 16,
       "src": "16.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 182126
+      "bytes": 182126,
+      "type": "photo",
+      "label": "2023.07 · 포토",
+      "side": "front",
+      "month": "2023.07",
+      "pair": 17
     },
     {
       "n": 17,
       "src": "17.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 47706
+      "bytes": 47706,
+      "type": "calendar",
+      "label": "2023.07 · 달력",
+      "side": "back",
+      "month": "2023.07",
+      "pair": 16
     },
     {
       "n": 18,
       "src": "18.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 96626
+      "bytes": 96626,
+      "type": "photo",
+      "label": "2023.08 · 포토",
+      "side": "front",
+      "month": "2023.08",
+      "pair": 19
     },
     {
       "n": 19,
       "src": "19.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 43790
+      "bytes": 43790,
+      "type": "calendar",
+      "label": "2023.08 · 달력",
+      "side": "back",
+      "month": "2023.08",
+      "pair": 18
     },
     {
       "n": 20,
       "src": "20.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 126168
+      "bytes": 126168,
+      "type": "photo",
+      "label": "2023.09 · 포토",
+      "side": "front",
+      "month": "2023.09",
+      "pair": 21
     },
     {
       "n": 21,
       "src": "21.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 49556
+      "bytes": 49556,
+      "type": "calendar",
+      "label": "2023.09 · 달력",
+      "side": "back",
+      "month": "2023.09",
+      "pair": 20
     },
     {
       "n": 22,
       "src": "22.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 207080
+      "bytes": 207080,
+      "type": "photo",
+      "label": "2023.10 · 포토",
+      "side": "front",
+      "month": "2023.10",
+      "pair": 23
     },
     {
       "n": 23,
       "src": "23.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 36476
+      "bytes": 36476,
+      "type": "calendar",
+      "label": "2023.10 · 달력",
+      "side": "back",
+      "month": "2023.10",
+      "pair": 22
     },
     {
       "n": 24,
       "src": "24.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 177392
+      "bytes": 177392,
+      "type": "photo",
+      "label": "2023.11 · 포토",
+      "side": "front",
+      "month": "2023.11",
+      "pair": 25
     },
     {
       "n": 25,
       "src": "25.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 52574
+      "bytes": 52574,
+      "type": "calendar",
+      "label": "2023.11 · 달력",
+      "side": "back",
+      "month": "2023.11",
+      "pair": 24
     },
     {
       "n": 26,
       "src": "26.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 309406
+      "bytes": 309406,
+      "type": "photo",
+      "label": "2023.12 · 포토",
+      "side": "front",
+      "month": "2023.12",
+      "pair": 27
     },
     {
       "n": 27,
       "src": "27.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 71674
+      "bytes": 71674,
+      "type": "calendar",
+      "label": "2023.12 · 달력",
+      "side": "back",
+      "month": "2023.12",
+      "pair": 26
     },
     {
       "n": 28,
       "src": "28.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 153030
+      "bytes": 153030,
+      "type": "photo",
+      "label": "2024.01 · 포토",
+      "side": "front",
+      "month": "2024.01",
+      "pair": 29
     },
     {
       "n": 29,
       "src": "29.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 36906
+      "bytes": 36906,
+      "type": "calendar",
+      "label": "2024.01 · 달력",
+      "side": "back",
+      "month": "2024.01",
+      "pair": 28
     },
     {
       "n": 30,
       "src": "30.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 174814
+      "bytes": 174814,
+      "type": "photo",
+      "label": "2024.02 · 포토",
+      "side": "front",
+      "month": "2024.02",
+      "pair": 31
     },
     {
       "n": 31,
       "src": "31.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 38680
+      "bytes": 38680,
+      "type": "calendar",
+      "label": "2024.02 · 달력",
+      "side": "back",
+      "month": "2024.02",
+      "pair": 30
     },
     {
       "n": 32,
       "src": "32.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 154220
+      "bytes": 154220,
+      "type": "photo",
+      "label": "포토",
+      "side": "front",
+      "pair": null
     },
     {
       "n": 33,
       "src": "33.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 105660
+      "bytes": 105660,
+      "type": "message",
+      "label": "메시지",
+      "side": "front",
+      "pair": null
     },
     {
       "n": 34,
       "src": "34.webp",
       "w": 1266,
       "h": 1800,
-      "bytes": 102532
+      "bytes": 102532,
+      "type": "backcover",
+      "label": "뒷표지",
+      "side": "back",
+      "pair": 1
     }
   ]
 }
