@@ -1,0 +1,94 @@
+{
+  "note": "3D desk-calendar mockups v2 (reference-photo matched, rendered by work/cal-samples/render_mockup_v2.py)",
+  "size": [
+    1200,
+    1500
+  ],
+  "yaw_deg": -15.0,
+  "coil": {
+    "type": "black twin-wire (wire-o) hairpin loops",
+    "rings": 18
+  },
+  "items": [
+    {
+      "year": "2021",
+      "side": "front",
+      "file": "cal-2021-front.png",
+      "source_cover": "projects/cal-2021/01.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2021",
+      "side": "back",
+      "file": "cal-2021-back.png",
+      "source_cover": "projects/cal-2021/30.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2022",
+      "side": "front",
+      "file": "cal-2022-front.png",
+      "source_cover": "projects/cal-2022/01.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2022",
+      "side": "back",
+      "file": "cal-2022-back.png",
+      "source_cover": "projects/cal-2022/32.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2023",
+      "side": "front",
+      "file": "cal-2023-front.png",
+      "source_cover": "projects/cal-2023/01.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2023",
+      "side": "back",
+      "file": "cal-2023-back.png",
+      "source_cover": "projects/cal-2023/34.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2024",
+      "side": "front",
+      "file": "cal-2024-front.png",
+      "source_cover": "projects/cal-2024/01.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2024",
+      "side": "back",
+      "file": "cal-2024-back.png",
+      "source_cover": "projects/cal-2024/30.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2026",
+      "side": "front",
+      "file": "cal-2026-front.png",
+      "source_cover": "projects/cal-2026/01.webp",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "year": "2026",
+      "side": "back",
+      "file": "cal-2026-back.png",
+      "source_cover": "projects/cal-2026/30.webp",
+      "width": 1200,
+      "height": 1500
+    }
+  ]
+}
