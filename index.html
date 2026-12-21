@@ -942,7 +942,7 @@
       color: var(--ink-muted);
     }
 
-    /* Gallery grid: portrait/square in 2-column grid, landscape full-width below */
+    /* Gallery grid: portrait/square in 2-column grid on every screen size (mobile & PC), landscape full-width below */
     .gallery {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -952,15 +952,38 @@
 
     @media (min-width: 720px) {
       .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      /* Videos keep their denser grid on wider screens */
+      #vidGallery .gallery {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
       }
     }
 
     @media (min-width: 1080px) {
-      .gallery {
+      #vidGallery .gallery {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 18px;
+      }
+    }
+
+    /* Two balanced columns on desktop: keep the photo pairs from stretching across the full 1280px canvas */
+    @media (min-width: 960px) {
+      #gallery,
+      #pvGallery {
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* In the 고화질 gallery view, the toolbar shares the same 900px column as the 2-up grid */
+      .wrap:has(> #gallery:not([hidden])) > .toolbar {
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
       }
     }
 
@@ -1446,7 +1469,7 @@
 
     /* Previews view */
     .previews-view {
-      max-width: 980px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 14px 0 24px;
     }
@@ -2650,6 +2673,17 @@
       -webkit-user-drag: none;
     }
 
+    /* Dark mode: the mockup PNGs are transparent, so the matte-black A-frame stand,
+       twin-wire spring and ground shadow disappear into the dark page. Give the mockup
+       box a soft light studio backdrop instead. */
+    @media (prefers-color-scheme: dark) {
+      .cal-mock {
+        border-radius: 16px;
+        background: radial-gradient(circle at 50% 42%, #FAF5EE 0%, #EFE6DA 100%);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 240, 225, 0.14);
+      }
+    }
+
     .cal-cat-meta {
       display: flex;
       align-items: center;
@@ -2741,8 +2775,8 @@
 
     @media (min-width: 720px) {
       .cal-catalog {
-        gap: 28px 26px;
-        max-width: 600px;
+        gap: 34px 26px;
+        max-width: 900px;
       }
 
       .cal-cat-stage {
@@ -2770,9 +2804,36 @@
 
     /* Desk Calendar 3D Flip Viewer */
     .cal-modal .cal-bar {
-      flex-wrap: wrap;
-      row-gap: 8px;
-      padding-bottom: 10px;
+      flex-wrap: nowrap;
+      align-items: center;
+      row-gap: 0;
+      gap: 8px;
+      padding: 4px 10px 0;
+    }
+
+    .lb-btn.cal-close-btn {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      min-height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .lb-btn.cal-close-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+
+    .lb-btn.cal-close-btn:active {
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .cal-status {
@@ -2780,7 +2841,15 @@
       align-items: baseline;
       gap: 10px;
       min-width: 0;
-      flex-wrap: wrap;
+      flex: 1 1 auto;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .cal-status .cal-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .cal-status .lb-counter {
@@ -2858,7 +2927,7 @@
       justify-content: center;
       position: relative;
       overflow: hidden;
-      padding: 4px 8px 10px;
+      padding: 0 8px 10px;
       perspective: 2000px;
       perspective-origin: 50% 42%;
       touch-action: none;
@@ -3256,9 +3325,10 @@
 
     @media (max-width: 759px) {
       .cal-modal .cal-bar {
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: row;
+        align-items: center;
         gap: 8px;
+        padding: 4px 8px 0;
       }
 
       .cal-actions {
@@ -3271,7 +3341,7 @@
       }
 
       .cal-stage {
-        padding: 4px 4px 8px;
+        padding: 0 4px 8px;
       }
 
       .cal-arrow {
@@ -4322,7 +4392,9 @@
         <span class="cal-label" id="calLabel">표지</span>
       </div>
       <div class="lb-actions cal-actions">
-        <button class="lb-btn" id="calClose" type="button" aria-label="닫기">닫기</button>
+        <button class="lb-btn cal-close-btn" id="calClose" type="button" aria-label="닫기" title="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg>
+        </button>
       </div>
     </div>
     <div class="cal-stage-wrap">
@@ -6802,8 +6874,8 @@
       calDesk.style.width = bw + "px";
       calDesk.style.height = bh + "px";
       calLeaf.style.setProperty("--cal-h", bh + "px");
-      const free = Math.max(0, availH - bh * (1 + CAL_FLIP_ROOM));
-      const topGap = Math.round(bh * CAL_FLIP_ROOM + free * 0.4);
+      // Keep only the minimal headroom the 450ms upward curl needs above the top edge.
+      const topGap = Math.round(bh * CAL_FLIP_ROOM);
       calDesk.style.marginTop = topGap + "px";
       calDeskMetrics = { w: bw, h: bh, topGap: topGap };
       buildCalRings(bw, bh);
@@ -8227,6 +8299,8 @@
 
     renderEraHub();
     updatePjCounts();
+    // The bare domain (no hash) always opens the 고화질 tab hub first.
+    if (!location.hash || location.hash === "#") setActiveTab("high");
     route();
   </script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b220ce0dd2574c1dadb4fdf6cc7bdcd3"}'></script>
