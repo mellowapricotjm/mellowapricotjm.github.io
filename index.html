@@ -596,7 +596,7 @@
     .date-group-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 8px 10px;
       flex-wrap: wrap;
       padding: 0 2px 10px;
@@ -622,6 +622,17 @@
       gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    /* Date header cross-tab chips: left-aligned next to the date or on the line below; the count stays right-aligned */
+    .date-group-head .date-head-side {
+      flex: 1 0 auto;
+      justify-content: flex-start;
+      margin-left: 0;
+    }
+
+    .date-group-head .date-group-count {
       margin-left: auto;
     }
 
@@ -3067,7 +3078,7 @@
       const cand = otdState.candidates[otdState.index];
       if (!cand) return;
       const yearsAgo = Math.max(1, Number(otdState.todayIso.slice(0, 4)) - cand.year);
-      const whenText = otdState.mode === "exact" ? yearsAgo + "년 전 오늘" : yearsAgo + "년 전 이맘때 정모";
+      const whenText = yearsAgo + "년 전 정모";
       const shortDate = cand.date.slice(2).replace(/-/g, ".");
 
       host.textContent = "";
@@ -3085,7 +3096,7 @@
       thumb.className = "otd-thumb";
       const img = document.createElement("img");
       img.src = cand.thumb;
-      img.alt = whenText + " 정모 사진";
+      img.alt = whenText + " 사진";
       img.loading = "lazy";
       img.decoding = "async";
       thumb.appendChild(img);
