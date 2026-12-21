@@ -1173,6 +1173,20 @@
         padding: 0 14px;
         font-size: 13px;
       }
+
+      /* Desktop 고화질 hub: 전체모아보기 sits inline at the front of the category chip row */
+      #catFilters > .era-all-btn {
+        flex: 0 0 auto;
+        min-height: 31px;
+        padding: 4px 11px 4px 13px;
+        font-size: 12.5px;
+        margin-right: 3px;
+      }
+
+      #catFilters > .era-all-btn .era-all-count {
+        font-size: 11px;
+        padding: 2px 6px;
+      }
     }
 
     .era-grid {
@@ -2951,8 +2965,10 @@
       filter: blur(3px);
       pointer-events: none;
       z-index: 0;
+      transform: translateZ(-14px);
     }
 
+    /* matte black / dark charcoal stand — kept safely behind the 3D book plane (no z-fighting) */
     .cal-easel {
       position: absolute;
       left: 4%;
@@ -2961,9 +2977,10 @@
       height: 30px;
       z-index: 0;
       pointer-events: none;
+      transform: translateZ(-8px);
       background:
         linear-gradient(90deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 0.36) 100%),
-        linear-gradient(180deg, #6E5645 0%, #503B2E 36%, #382820 70%, #201510 100%);
+        linear-gradient(180deg, #3A3B3F 0%, #26272A 36%, #18191B 70%, #0B0B0C 100%);
       clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
       filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.45));
     }
@@ -2975,7 +2992,7 @@
       right: 4%;
       top: 0;
       height: 5px;
-      background: linear-gradient(180deg, #9A7B63 0%, #6E5543 58%, rgba(43, 30, 22, 0) 100%);
+      background: linear-gradient(180deg, #5A5C61 0%, #3A3B3F 58%, rgba(20, 20, 22, 0) 100%);
       border-radius: 2px 2px 0 0;
     }
 
@@ -2986,7 +3003,7 @@
       right: 11%;
       bottom: 5px;
       height: 1.5px;
-      background: rgba(255, 224, 194, 0.16);
+      background: rgba(255, 255, 255, 0.10);
       border-radius: 2px;
     }
 
@@ -3182,7 +3199,7 @@
       pointer-events: none;
       opacity: 0;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(16, 9, 5, 0.58) 0%, rgba(16, 9, 5, 0.3) 36%, rgba(16, 9, 5, 0.08) 68%, rgba(16, 9, 5, 0) 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.3) 36%, rgba(0, 0, 0, 0.08) 68%, rgba(0, 0, 0, 0) 100%);
       will-change: opacity;
     }
 
@@ -4758,6 +4775,13 @@
     const eraSocial = document.getElementById("eraSocial");
     const allPhotosCount = document.getElementById("allPhotosCount");
     const allPhotosBtn = document.getElementById("allPhotosBtn");
+    const allPhotosHome = allPhotosBtn ? allPhotosBtn.parentElement : null;
+    const pcToolbarMq = window.matchMedia("(min-width: 720px)");
+    function syncAllPhotosPlacement() {
+      if (!allPhotosBtn || !allPhotosHome) return;
+      const target = pcToolbarMq.matches ? catFilters : allPhotosHome;
+      if (allPhotosBtn.parentElement !== target) target.insertBefore(allPhotosBtn, target.firstChild);
+    }
     const galleryTop = document.getElementById("galleryTop");
     const galleryTitle = document.getElementById("galleryTitle");
     const backBtn = document.getElementById("backBtn");
@@ -7155,15 +7179,11 @@
       clearTimeout(calStripTimer);
       cancelCalAnimations();
       const leafSrc = calPageSrc(dir > 0 ? fromDisp : toDisp);
-      if (dir > 0) {
-        // the incoming page is revealed underneath while the old page lifts away
-        snapCalSheet(toDisp, false);
-      } else {
+      if (dir <= 0) {
         // the base keeps the old page on screen; the incoming page drops down over it
         calIndex = toDisp;
         calFlipped = false;
       }
-      syncCalMetaUI(CAL_TURN_MS + 90);
       preloadCalNeighbors();
       const begin = () => {
         if (seq !== calTurnSeq || !calCfg || !calModal.classList.contains("open")) {
@@ -7173,6 +7193,12 @@
         setCalLeafImage(leafSrc);
         calLeaf.setAttribute("data-src", leafSrc);
         calLeaf.classList.add("is-on");
+        if (dir > 0) {
+          // the old page (leaf) already covers the book, so the base can switch to the
+          // incoming page underneath with no visible frame gap
+          snapCalSheet(toDisp, false);
+        }
+        syncCalMetaUI(CAL_TURN_MS + 90);
         animateCalPage(fromDisp, toDisp, dir, seq);
       };
       let started = false;
@@ -7216,6 +7242,10 @@
         calLeaf.style.opacity = "";
         calLeafShade.style.opacity = "0";
         calUnderShade.style.opacity = "0";
+        // re-prime the hidden leaf with the settled page so the next turn starts already decoded
+        const settledSrc = calPageSrc(calDisplayedIndex());
+        calLeaf.setAttribute("data-src", settledSrc);
+        setCalLeafImage(settledSrc);
         calAnimating = false;
         scrollCalStripTo(calDisplayedIndex(), true);
       };
@@ -7727,6 +7757,10 @@
         render();
       });
     });
+
+    syncAllPhotosPlacement();
+    if (pcToolbarMq.addEventListener) pcToolbarMq.addEventListener("change", syncAllPhotosPlacement);
+    else if (pcToolbarMq.addListener) pcToolbarMq.addListener(syncAllPhotosPlacement);
 
     if (allPhotosBtn) {
       allPhotosBtn.addEventListener("click", () => {
