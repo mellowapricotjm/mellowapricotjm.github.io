@@ -2486,13 +2486,13 @@
       min-width: 0;
       height: 100%;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      padding: 22px 8px 14px;
+      padding: 4px 8px 10px;
       perspective: 1400px;
-      perspective-origin: 50% 44%;
+      perspective-origin: 50% 42%;
       touch-action: none;
     }
 
@@ -2500,29 +2500,57 @@
       position: relative;
       flex: 0 0 auto;
       transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .cal-ground {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: -24px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.34) 44%, rgba(0, 0, 0, 0) 74%);
+      filter: blur(3px);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .cal-easel {
       position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: -14px;
+      left: 4%;
+      right: 4%;
+      bottom: -15px;
       height: 30px;
-      background: linear-gradient(180deg, #5B4537 0%, #3A2A20 56%, #231812 100%);
-      clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
-      border-radius: 2px;
-      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55));
       z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 0.36) 100%),
+        linear-gradient(180deg, #6E5645 0%, #503B2E 36%, #382820 70%, #201510 100%);
+      clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.45));
+    }
+
+    .cal-easel::before {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 0;
+      height: 5px;
+      background: linear-gradient(180deg, #9A7B63 0%, #6E5543 58%, rgba(43, 30, 22, 0) 100%);
+      border-radius: 2px 2px 0 0;
     }
 
     .cal-easel::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 3px;
-      background: rgba(255, 226, 196, 0.28);
+      left: 11%;
+      right: 11%;
+      bottom: 5px;
+      height: 1.5px;
+      background: rgba(255, 224, 194, 0.16);
+      border-radius: 2px;
     }
 
     .cal-book {
@@ -2530,6 +2558,34 @@
       inset: 0;
       transform-style: preserve-3d;
       z-index: 1;
+    }
+
+    /* paper stack edges peeking out under the sheet (thin strips so the centre stays clear) */
+    .cal-book::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      right: -3px;
+      bottom: -4px;
+      width: 3px;
+      border-radius: 0 2px 2px 0;
+      background: repeating-linear-gradient(180deg, #F8F2E9 0 1.4px, #D9CEC0 1.4px 2.6px);
+      transform: translateZ(-1.2px);
+      pointer-events: none;
+    }
+
+    .cal-book::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      right: -3px;
+      bottom: -4px;
+      height: 4px;
+      border-radius: 0 0 2px 2px;
+      background: repeating-linear-gradient(90deg, #F8F2E9 0 1.4px, #D9CEC0 1.4px 2.6px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+      transform: translateZ(-1.2px);
+      pointer-events: none;
     }
 
     .cal-sheet,
@@ -2542,6 +2598,7 @@
     .cal-sheet {
       transform: rotateY(0deg);
       transition: transform 0.74s cubic-bezier(0.36, 0.08, 0.22, 1);
+      will-change: transform;
       z-index: 1;
     }
 
@@ -2553,11 +2610,11 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 2px;
       background: #FBF7F1;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.6), 0 3px 9px rgba(0, 0, 0, 0.36);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.54), 0 2px 7px rgba(0, 0, 0, 0.34);
     }
 
     .cal-face img {
@@ -2632,40 +2689,66 @@
     }
 
     .cal-leaf {
-      transform-origin: top center;
-      transform: translateZ(0.6px) rotateX(0deg);
-      display: none;
-      z-index: 3;
+      visibility: visible;
+      opacity: 0;
       pointer-events: none;
+      transform-origin: top center;
+      transform: translateZ(0.8px) rotateX(0deg);
+      will-change: transform, opacity;
+      z-index: 3;
     }
 
     .cal-leaf.is-on {
-      display: block;
+      opacity: 1;
     }
 
     .cal-leaf .cal-face {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.46), 0 2px 6px rgba(0, 0, 0, 0.28);
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+    }
+
+    .cal-leaf .cal-leaf-back {
+      display: none;
+    }
+
+    .cal-leaf.show-back .cal-face-leaf-front {
+      display: none;
+    }
+
+    .cal-leaf.show-back .cal-leaf-back {
+      display: flex;
     }
 
     .cal-leaf-back {
       transform: rotateX(180deg);
       background:
-        radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.95), transparent 58%),
-        repeating-linear-gradient(135deg, rgba(196, 168, 140, 0.08) 0 2px, transparent 2px 7px),
-        linear-gradient(160deg, #FCF7F0 0%, #EDE1D1 100%);
-      display: flex;
+        radial-gradient(circle at 26% 16%, rgba(255, 255, 255, 0.9), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(180, 158, 132, 0.06) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(90deg, rgba(180, 158, 132, 0.045) 0 1px, transparent 1px 6px),
+        linear-gradient(180deg, #E9DDCD 0%, #F6EFE4 34%, #FBF6EE 68%, #EFE4D5 100%);
+      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
+    .cal-leaf-back::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(60, 38, 22, 0.24) 0%, rgba(60, 38, 22, 0.07) 16%, rgba(60, 38, 22, 0) 42%, rgba(60, 38, 22, 0.08) 100%);
+      pointer-events: none;
+    }
+
     .cal-leaf-back::after {
       content: "mellow apricot";
+      position: relative;
       font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
-      font-size: 15px;
-      letter-spacing: 0.02em;
-      color: rgba(150, 120, 95, 0.45);
-      transform: translateY(-8%);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: rgba(150, 120, 95, 0.5);
+      transform: translateY(-6%);
     }
 
     .cal-leaf-shade,
@@ -2678,11 +2761,11 @@
     }
 
     .cal-leaf-shade {
-      background: linear-gradient(180deg, rgba(20, 12, 8, 0.04) 0%, rgba(20, 12, 8, 0.26) 58%, rgba(20, 12, 8, 0.48) 100%);
+      background: linear-gradient(180deg, rgba(22, 13, 8, 0.05) 0%, rgba(22, 13, 8, 0.2) 46%, rgba(22, 13, 8, 0.42) 100%);
     }
 
     .cal-under-shade {
-      background: linear-gradient(180deg, rgba(16, 9, 5, 0.66) 0%, rgba(16, 9, 5, 0.42) 46%, rgba(16, 9, 5, 0.12) 100%);
+      background: linear-gradient(180deg, rgba(16, 9, 5, 0.58) 0%, rgba(16, 9, 5, 0.3) 36%, rgba(16, 9, 5, 0.08) 68%, rgba(16, 9, 5, 0) 100%);
     }
 
     .cal-rings {
@@ -2696,7 +2779,7 @@
     .cal-rings svg {
       display: block;
       overflow: visible;
-      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.38));
+      filter: drop-shadow(0 2px 1.5px rgba(0, 0, 0, 0.35));
     }
 
     .cal-arrow {
@@ -2715,6 +2798,7 @@
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
+      transform: translateY(var(--cal-arrow-shift, 0px));
       transition: background 0.12s ease, opacity 0.12s ease;
     }
 
@@ -2750,7 +2834,7 @@
       height: 64px;
       padding: 0;
       border: 1.5px solid rgba(255, 255, 255, 0.14);
-      border-radius: 6px;
+      border-radius: 3px;
       overflow: hidden;
       background: rgba(255, 255, 255, 0.08);
       cursor: pointer;
@@ -2776,7 +2860,7 @@
       line-height: 1;
       color: #FFFFFF;
       background: rgba(16, 12, 10, 0.72);
-      border-radius: 4px;
+      border-radius: 3px;
       padding: 2px 3px;
     }
 
@@ -2813,6 +2897,18 @@
       padding: 0 8px;
       font-size: 13px;
       white-space: nowrap;
+    }
+
+    @media (max-width: 759px) {
+      .cal-modal .cal-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .cal-actions {
+        justify-content: flex-end;
+      }
     }
 
     @media (min-width: 760px) {
@@ -3853,7 +3949,6 @@
       </div>
       <div class="lb-actions cal-actions">
         <button class="lb-btn cal-flip-btn" id="calFlip" type="button" aria-pressed="false">🔄 뒷면 보기</button>
-        <a class="lb-btn" id="calSave" download href="#" style="text-decoration:none;">저장</a>
         <button class="lb-btn" id="calClose" type="button" aria-label="닫기">닫기</button>
       </div>
     </div>
@@ -3861,6 +3956,7 @@
       <button class="cal-arrow" id="calPrev" type="button" aria-label="이전 페이지">‹</button>
       <div class="cal-stage" id="calStage">
         <div class="cal-desk" id="calDesk">
+          <div class="cal-ground" aria-hidden="true"></div>
           <div class="cal-easel" aria-hidden="true"></div>
           <div class="cal-book" id="calBook">
             <div class="cal-sheet" id="calSheet">
@@ -4287,7 +4383,6 @@
     const calSide = document.getElementById("calSide");
     const calFlip = document.getElementById("calFlip");
     const calFlip2 = document.getElementById("calFlip2");
-    const calSave = document.getElementById("calSave");
     const calClose = document.getElementById("calClose");
     const calPrev = document.getElementById("calPrev");
     const calNext = document.getElementById("calNext");
@@ -4429,13 +4524,16 @@
     const CAL_MONTHS = ["2022.12", "2023.01", "2023.02", "2023.03", "2023.04", "2023.05", "2023.06", "2023.07", "2023.08", "2023.09", "2023.10", "2023.11", "2023.12", "2024.01", "2024.02"];
     let calCfg = null;
     let calIndex = 0;
+    let calBaseIndex = 0;
     let calFlipped = false;
+    let calBaseFlipped = false;
     let calAnimating = false;
     let calStripKey = "";
     let calRingsKey = "";
     let calMetaCache = {};
     let calMetaLoading = {};
     let calFlipTimer = 0;
+    let calStripTimer = 0;
     let vidQuery = "";
     let vidSource = "all";
     let vidYear = "2026";
@@ -6080,7 +6178,10 @@
           meta.labels = pages.map(pg => (pg && pg.label ? String(pg.label) : ""));
           meta.pairs = pages.map(pg => (pg && typeof pg.pair === "number" && pg.pair > 0 ? pg.pair : 0));
           meta.loaded = true;
-          if (calCfg && calCfg.base === key && calModal.classList.contains("open")) syncCalMetaUI();
+          if (calCfg && calCfg.base === key && calModal.classList.contains("open")) {
+            refreshCalStripLabels();
+            syncCalMetaUI();
+          }
         })
         .catch(() => {});
       calMetaLoading[key] = p;
@@ -6143,44 +6244,78 @@
       const key = W + "x" + H;
       if (calRingsKey === key) return;
       calRingsKey = key;
-      const zone = Math.max(15, Math.min(30, Math.round(W * 0.064)));
-      const holeY = zone * 0.62;
-      const count = Math.max(6, Math.min(15, Math.round(W / 36)));
-      const marginX = W * 0.07;
+      const zone = Math.max(15, Math.min(27, Math.round(W * 0.058)));        // header strip height
+      const count = Math.max(7, Math.min(13, Math.round(W / 36)));            // twin-wire rings
+      const marginX = W * 0.082;
       const pitch = (W - marginX * 2) / (count - 1);
-      const wireW = Math.max(3.4, Math.min(6.2, pitch * 0.105));
-      const wireGap = Math.max(2.2, Math.min(4.4, pitch * 0.085));
-      const ringH = zone * 1.48;
-      const topY = holeY - ringH * 0.88;
-      const holeR = Math.max(3.4, Math.min(6.4, pitch * 0.16));
+      const wireT = Math.max(1.3, Math.min(2.2, pitch * 0.062));              // wire thickness
+      const gap = Math.max(3.2, Math.min(5.4, pitch * 0.172));                // spacing of the twin legs
+      const holeW = Math.max(8, Math.min(15, pitch * 0.42));
+      const holeH = holeW * 0.56;
+      const holeR = holeH / 2;
+      const holeY = zone * 0.58;
+      const rise = Math.max(8, Math.min(16, zone * 0.8));                     // arch height above the page top
+      const r = gap / 2;
+      const archY = -rise + r;
+      const legEnd = holeY + holeH * 0.1;
       const f = x => Number(x).toFixed(2);
       const parts = [];
       parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">');
       parts.push('<defs>');
-      parts.push('<linearGradient id="calBindGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEFBF6"/><stop offset="0.72" stop-color="#F7EFE4"/><stop offset="1" stop-color="#E9DCCB"/></linearGradient>');
-      parts.push('<linearGradient id="calBindShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(34,20,10,0.26)"/><stop offset="1" stop-color="rgba(34,20,10,0)"/></linearGradient>');
-      parts.push('<radialGradient id="calHoleGrad" cx="0.5" cy="0.32" r="0.78"><stop offset="0" stop-color="#1F140E"/><stop offset="0.62" stop-color="#3B2A20"/><stop offset="1" stop-color="#6E5746"/></radialGradient>');
-      parts.push('<linearGradient id="calRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF2"/><stop offset="0.28" stop-color="#DBCFC0"/><stop offset="0.55" stop-color="#8E8172"/><stop offset="0.78" stop-color="#EEE5D8"/><stop offset="1" stop-color="#9A8D7E"/></linearGradient>');
-      parts.push('<clipPath id="calBindClip"><rect x="0" y="0" width="' + W + '" height="' + f(zone + 0.5) + '" rx="8"/></clipPath>');
+      const grad = (id, x1, y1, x2, y2, stops) => {
+        parts.push('<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '">' +
+          stops.map(s => '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s[2] !== undefined ? ' stop-opacity="' + s[2] + '"' : '') + '/>').join("") + '</linearGradient>');
+      };
+      grad("calBindGrad", 0, 0, 0, zone, [[0, "#FDFAF4"], [0.55, "#F6EDE0"], [0.86, "#EDE1D1"], [1, "#E2D3BF"]]);
+      grad("calBindEdge", 0, zone - 2.6, 0, zone, [[0, "#3A2618", 0], [1, "#3A2618", 0.28]]);
+      grad("calWireGrad", 0, -rise, 0, holeY + holeH * 0.2, [[0, "#FFFDF9"], [0.22, "#EFE8DD"], [0.52, "#C4B7A7"], [0.76, "#978979"], [1, "#6C6053"]]);
+      parts.push('<radialGradient id="calHoleGrad" cx="0.5" cy="0.32" r="0.74"><stop offset="0" stop-color="#150E09"/><stop offset="0.66" stop-color="#33241A"/><stop offset="1" stop-color="#5A4637"/></radialGradient>');
+      parts.push('<pattern id="calBindFibre" width="6" height="3" patternUnits="userSpaceOnUse"><rect x="0" y="0.5" width="3.4" height="0.5" fill="rgba(150,120,90,0.09)"/><rect x="2.6" y="2" width="2.4" height="0.5" fill="rgba(150,120,90,0.06)"/></pattern>');
+      parts.push('<clipPath id="calBindClip"><rect x="0" y="0" width="' + W + '" height="' + f(zone) + '" rx="2"/></clipPath>');
       parts.push('</defs>');
+
+      // binding header strip (cream paper header)
       parts.push('<g clip-path="url(#calBindClip)">');
       parts.push('<rect x="0" y="0" width="' + W + '" height="' + f(zone) + '" fill="url(#calBindGrad)"/>');
-      parts.push('<rect x="0" y="' + f(zone - 0.6) + '" width="' + W + '" height="2.4" fill="url(#calBindShade)"/>');
+      parts.push('<rect x="0" y="0" width="' + W + '" height="' + f(zone) + '" fill="url(#calBindFibre)"/>');
+      parts.push('<rect x="0" y="' + f(zone - 2.6) + '" width="' + W + '" height="2.6" fill="url(#calBindEdge)"/>');
+      parts.push('<rect x="0" y="0" width="' + W + '" height="1" fill="rgba(255,255,255,0.72)"/>');
       parts.push('</g>');
+
+      const shadows = [];
+      const holes = [];
+      const wires = [];
+      const glints = [];
+      const lips = [];
       for (let i = 0; i < count; i++) {
         const cx = marginX + pitch * i;
-        parts.push('<rect x="' + f(cx - holeR * 1.02) + '" y="' + f(holeY - holeR * 0.58) + '" width="' + f(holeR * 2.04) + '" height="' + f(holeR * 1.16) + '" rx="' + f(holeR * 0.58) + '" fill="url(#calHoleGrad)"/>');
-        [-1, 1].forEach(side => {
-          const x = cx + side * wireGap / 2 - wireW / 2;
-          const y = topY + (side > 0 ? wireW * 0.24 : 0);
-          parts.push('<rect x="' + f(x + 0.5) + '" y="' + f(y + 1.2) + '" width="' + f(wireW) + '" height="' + f(ringH) + '" rx="' + f(wireW / 2) + '" fill="none" stroke="rgba(28,18,10,0.46)" stroke-width="' + f(wireW * 0.52) + '"/>');
-          parts.push('<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(wireW) + '" height="' + f(ringH) + '" rx="' + f(wireW / 2) + '" fill="none" stroke="url(#calRingGrad)" stroke-width="' + f(wireW * 0.56) + '"/>');
-          parts.push('<rect x="' + f(x - wireW * 0.08) + '" y="' + f(y + wireW * 0.12) + '" width="' + f(wireW * 0.76) + '" height="' + f(ringH - wireW * 0.3) + '" rx="' + f(wireW * 0.38) + '" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="' + f(Math.max(0.5, wireW * 0.14)) + '"/>');
-        });
+        const x1 = cx - r;
+        const x2 = cx + r;
+        const d = "M " + f(x1) + " " + f(legEnd) + " L " + f(x1) + " " + f(archY) + " A " + f(r) + " " + f(r) + " 0 0 1 " + f(x2) + " " + f(archY) + " L " + f(x2) + " " + f(legEnd);
+        holes.push('<rect x="' + f(cx - holeW / 2) + '" y="' + f(holeY - holeR) + '" width="' + f(holeW) + '" height="' + f(holeH) + '" rx="' + f(holeR) + '" fill="url(#calHoleGrad)"/>');
+        shadows.push('<path d="' + d + '" transform="translate(0.6 1.5)" fill="none" stroke="rgba(32,20,12,0.30)" stroke-width="' + f(wireT + 1.1) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+        wires.push('<path d="' + d + '" fill="none" stroke="rgba(44,33,25,0.84)" stroke-width="' + f(wireT + 0.9) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+        wires.push('<path d="' + d + '" fill="none" stroke="url(#calWireGrad)" stroke-width="' + f(wireT) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+        glints.push('<path d="' + d + '" transform="translate(' + f(-wireT * 0.16) + ' ' + f(-wireT * 0.14) + ')" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="' + f(Math.max(0.45, wireT * 0.3)) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+        lips.push('<path d="M ' + f(cx - holeW * 0.3) + ' ' + f(holeY + holeR * 0.3) + ' Q ' + f(cx) + ' ' + f(holeY + holeR * 0.96) + ' ' + f(cx + holeW * 0.3) + ' ' + f(holeY + holeR * 0.3) + '" fill="none" stroke="rgba(255,236,214,0.4)" stroke-width="0.9" stroke-linecap="round"/>');
       }
+      parts.push(shadows.join(""));
+      parts.push(holes.join(""));
+      parts.push(wires.join(""));
+      parts.push(glints.join(""));
+      parts.push(lips.join(""));
       parts.push('</svg>');
       calRings.innerHTML = parts.join("");
     }
+
+    const CAL_FLIP_ROOM = 0.27;   // headroom kept above the top edge for the page to swing over
+    const CAL_TURN_MS = 720;      // next-page flip duration
+    const CAL_BACK_MS = 760;      // previous-page flip duration
+    let calResizeRaf = 0;
+    let calDeskMetrics = null;
+    let calDecodeCache = {};
+    let calTurnSeq = 0;
+    let calLeafFaceTimer = 0;
 
     function fitCalBook() {
       if (!calCfg || !calModal.classList.contains("open")) return;
@@ -6189,15 +6324,28 @@
       const padR = parseFloat(cs.paddingRight) || 0;
       const padT = parseFloat(cs.paddingTop) || 0;
       const padB = parseFloat(cs.paddingBottom) || 0;
-      const availW = Math.max(40, calStage.clientWidth - padL - padR);
-      const availH = Math.max(40, calStage.clientHeight - padT - padB);
+      const stageW = calStage.clientWidth;
+      const stageH = calStage.clientHeight;
+      const availW = Math.max(40, stageW - padL - padR);
+      const availH = Math.max(40, stageH - padT - padB);
       if (!availW || !availH) return;
-      const scale = Math.min(availW / calCfg.w, availH / calCfg.h);
+      const easelRoom = 22;
+      const maxH = Math.max(60, (availH - easelRoom) / (1 + CAL_FLIP_ROOM));
+      const scale = Math.min(availW / calCfg.w, maxH / calCfg.h);
       const bw = Math.max(1, Math.floor(calCfg.w * scale));
       const bh = Math.max(1, Math.floor(calCfg.h * scale));
       calDesk.style.width = bw + "px";
       calDesk.style.height = bh + "px";
+      const free = Math.max(0, availH - bh * (1 + CAL_FLIP_ROOM));
+      const topGap = Math.round(bh * CAL_FLIP_ROOM + free * 0.4);
+      calDesk.style.marginTop = topGap + "px";
+      calDeskMetrics = { w: bw, h: bh, topGap: topGap };
       buildCalRings(bw, bh);
+      const originY = ((padT + topGap + bh * 0.2) / stageH) * 100;
+      calStage.style.perspectiveOrigin = "50% " + Math.max(14, Math.min(70, Math.round(originY))) + "%";
+      // keep the ‹ › arrows level with the calendar's vertical centre
+      const shift = Math.round((padT + topGap + bh / 2) - stageH / 2);
+      if (calStage.parentElement) calStage.parentElement.style.setProperty("--cal-arrow-shift", shift + "px");
     }
 
     function buildCalStrip() {
@@ -6206,6 +6354,7 @@
       if (calStripKey === key) return;
       calStripKey = key;
       calStrip.textContent = "";
+      const frag = document.createDocumentFragment();
       for (let i = 0; i < calCfg.count; i++) {
         const b = document.createElement("button");
         b.type = "button";
@@ -6224,37 +6373,69 @@
         b.appendChild(im);
         b.appendChild(num);
         b.addEventListener("click", () => goCalPage(i));
-        calStrip.appendChild(b);
+        frag.appendChild(b);
       }
+      calStrip.appendChild(frag);
     }
 
     function refreshCalStripLabels() {
       if (!calCfg) return;
-      const els = calStrip.querySelectorAll(".cal-thumb");
+      const els = calStrip.children;
       for (let i = 0; i < els.length && i < calCfg.count; i++) {
         els[i].setAttribute("aria-label", (i + 1) + "페이지 · " + calLabelFor(i + 1) + " 바로가기");
       }
     }
 
-    function updateCalStrip() {
+    function scrollCalStripTo(disp, smooth) {
+      const el = calStrip.children[disp];
+      if (!el) return;
+      const maxScroll = Math.max(0, calStrip.scrollWidth - calStrip.clientWidth);
+      const target = Math.min(maxScroll, Math.max(0, el.offsetLeft - (calStrip.clientWidth - el.offsetWidth) / 2));
+      if (Math.abs(calStrip.scrollLeft - target) < 3) return;
+      if (smooth && typeof calStrip.scrollTo === "function") {
+        calStrip.scrollTo({ left: target, behavior: "smooth" });
+      } else {
+        calStrip.scrollLeft = target;
+      }
+    }
+
+    function updateCalStrip(deferScroll) {
       if (!calCfg) return;
       const disp = calDisplayedIndex();
-      const thumbEls = calStrip.querySelectorAll(".cal-thumb");
-      let activeThumb = null;
-      thumbEls.forEach((el, i) => {
+      const els = calStrip.children;
+      for (let i = 0; i < els.length; i++) {
+        const el = els[i];
         const on = i === disp;
-        el.classList.toggle("active", on);
         if (on) {
-          el.setAttribute("aria-current", "page");
-          activeThumb = el;
-        } else {
+          if (!el.classList.contains("active")) {
+            el.classList.add("active");
+            el.setAttribute("aria-current", "page");
+          }
+        } else if (el.classList.contains("active")) {
+          el.classList.remove("active");
           el.removeAttribute("aria-current");
         }
-      });
-      if (activeThumb) {
-        const target = activeThumb.offsetLeft - (calStrip.clientWidth - activeThumb.offsetWidth) / 2;
-        calStrip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
       }
+      clearTimeout(calStripTimer);
+      if (deferScroll) {
+        calStripTimer = setTimeout(() => {
+          calStripTimer = 0;
+          if (calCfg && calModal.classList.contains("open")) scrollCalStripTo(disp, true);
+        }, typeof deferScroll === "number" ? deferScroll : 40);
+      } else {
+        scrollCalStripTo(disp, false);
+      }
+    }
+
+    function decodeCalSrc(src) {
+      if (!src) return Promise.resolve();
+      if (calDecodeCache[src]) return calDecodeCache[src];
+      const im = new Image();
+      im.decoding = "async";
+      im.src = src;
+      const p = (im.decode ? im.decode() : Promise.resolve()).catch(() => {});
+      calDecodeCache[src] = p;
+      return p;
     }
 
     function preloadCalNeighbors() {
@@ -6266,21 +6447,21 @@
       });
       const pr = calPairFor(calIndex + 1);
       if (pr) cands.add(pr - 1);
-      cands.forEach(i => {
-        if (i !== disp) { const im = new Image(); im.src = calPageSrc(i); }
-      });
+      cands.forEach(i => decodeCalSrc(calPageSrc(i)));
     }
 
-    function paintCalSheet() {
+    function paintCalBase() {
       if (!calCfg) return;
-      const frontN = calIndex + 1;
+      const frontN = calBaseIndex + 1;
       const pairN = calPairFor(frontN);
-      calImg.src = calPageSrc(calIndex);
+      const frontSrc = calPageSrc(calBaseIndex);
+      if (calImg.getAttribute("src") !== frontSrc) calImg.src = frontSrc;
       calImg.alt = "정모 캘린더 " + frontN + "페이지 · " + calLabelFor(frontN);
       if (pairN) {
         calImgBack.hidden = false;
         calBackEmpty.hidden = true;
-        calImgBack.src = calPageSrc(pairN - 1);
+        const backSrc = calPageSrc(pairN - 1);
+        if (calImgBack.getAttribute("src") !== backSrc) calImgBack.src = backSrc;
         calImgBack.alt = "정모 캘린더 " + pairN + "페이지 · " + calLabelFor(pairN);
       } else {
         calImgBack.hidden = true;
@@ -6288,13 +6469,25 @@
         calImgBack.alt = "";
         calBackEmpty.hidden = false;
       }
-      calSheet.classList.toggle("is-flipped", calFlipped);
-      calSheet.classList.toggle("show-back", calFlipped);
+      calSheet.classList.toggle("is-flipped", calBaseFlipped);
+      calSheet.classList.toggle("show-back", calBaseFlipped);
+    }
+
+    function paintCalSheet() {
+      if (!calCfg) return;
+      calBaseIndex = calIndex;
+      calBaseFlipped = calFlipped;
+      paintCalBase();
+      if (!calAnimating) {
+        // keep the leaf primed with the current page so the next turn starts on an already-decoded layer
+        const dispSrc = calPageSrc(calDisplayedIndex());
+        if (calLeafImg.getAttribute("src") !== dispSrc) calLeafImg.src = dispSrc;
+      }
       syncCalMetaUI();
       preloadCalNeighbors();
     }
 
-    function syncCalMetaUI() {
+    function syncCalMetaUI(deferStripScroll) {
       if (!calCfg) return;
       const disp = calDisplayedIndex();
       const n = disp + 1;
@@ -6311,21 +6504,19 @@
       calFlip2.setAttribute("aria-pressed", pressed);
       calFlip.setAttribute("aria-label", calFlipped ? "앞면으로 3D 뒤집기" : (frontPair ? "짝 페이지 뒷면 보기로 3D 뒤집기" : "뒷면 보기로 3D 돌려보기"));
       calFlip2.setAttribute("aria-label", calFlip.getAttribute("aria-label"));
-      calSave.href = calPageSrc(disp);
-      calSave.download = "mellowapricot-" + calYearTag() + "-calendar-" + String(n).padStart(2, "0") + ".webp";
       const atStart = n <= 1;
       const atEnd = n >= calCfg.count;
       calPrev.disabled = atStart;
       calPrev2.disabled = atStart;
       calNext.disabled = atEnd;
       calNext2.disabled = atEnd;
-      refreshCalStripLabels();
-      updateCalStrip();
-      fitCalBook();
       calModal.setAttribute("aria-label", (calCfg.title || "정모") + " 달력 3D 넘겨보기");
+      updateCalStrip(deferStripScroll);
     }
 
     function cancelCalAnimations() {
+      clearTimeout(calLeafFaceTimer);
+      calLeafFaceTimer = 0;
       [calLeaf, calLeafShade, calUnderShade].forEach(el => {
         if (el && el.getAnimations) {
           el.getAnimations().forEach(a => { try { a.cancel(); } catch (_e) {} });
@@ -6341,31 +6532,41 @@
       closeProjectViewer();
       calCfg = Object.assign({ base: "", count: 0, w: 1266, h: 1800, title: p.title || "정모" }, p.calViewer);
       calIndex = Math.max(0, Math.min(calCfg.count - 1, idx || 0));
+      calBaseIndex = calIndex;
       calFlipped = false;
+      calBaseFlipped = false;
       calAnimating = false;
+      calTurnSeq++;
       clearTimeout(calFlipTimer);
+      clearTimeout(calStripTimer);
       cancelCalAnimations();
       calSheet.style.transition = "";
       calSheet.classList.remove("is-flipped");
       calSheet.classList.remove("show-back");
       calLeaf.classList.remove("is-on");
+      calLeaf.classList.remove("show-back");
       calUnderShade.style.opacity = "0";
       calLeafShade.style.opacity = "0";
       calDesk.style.transform = "";
+      calRingsKey = "";
       calMetaFor(calCfg);
       calModal.classList.add("open");
       document.body.style.overflow = "hidden";
       buildCalStrip();
+      fitCalBook();
       paintCalSheet();
       requestAnimationFrame(fitCalBook);
     }
 
     function closeCalendarViewer() {
       if (!calModal.classList.contains("open")) return;
+      calTurnSeq++;
       clearTimeout(calFlipTimer);
+      clearTimeout(calStripTimer);
       cancelCalAnimations();
       calAnimating = false;
       calLeaf.classList.remove("is-on");
+      calLeaf.classList.remove("show-back");
       calUnderShade.style.opacity = "0";
       calLeafShade.style.opacity = "0";
       calDesk.style.transform = "";
@@ -6375,13 +6576,17 @@
       }
     }
 
-    function setCalBaseInstant(nextIndex) {
+    function snapCalSheet(nextIndex, flipped) {
       clearTimeout(calFlipTimer);
       calIndex = nextIndex;
-      calFlipped = false;
+      calFlipped = flipped;
+      calBaseIndex = nextIndex;
+      calBaseFlipped = flipped;
       calSheet.style.transition = "none";
-      calSheet.classList.remove("is-flipped");
-      calSheet.classList.remove("show-back");
+      calSheet.classList.toggle("is-flipped", flipped);
+      calSheet.classList.toggle("show-back", flipped);
+      paintCalBase();
+      requestAnimationFrame(() => { calSheet.style.transition = ""; });
     }
 
     function stepCal(delta) {
@@ -6389,13 +6594,7 @@
       const disp = calDisplayedIndex();
       const target = disp + delta;
       if (target < 0 || target >= calCfg.count) return;
-      const fromN = disp + 1;
-      const toN = target + 1;
-      setCalBaseInstant(target);
-      paintCalSheet();
-      void calSheet.offsetWidth;
-      calSheet.style.transition = "";
-      animateCalPage(fromN, toN, delta > 0 ? 1 : -1);
+      startCalPageTurn(disp, target, delta > 0 ? 1 : -1);
     }
 
     function goCalPage(i) {
@@ -6403,72 +6602,149 @@
       const disp = calDisplayedIndex();
       i = Math.max(0, Math.min(calCfg.count - 1, i));
       if (i === disp) return;
-      const dir = i > disp ? 1 : -1;
-      setCalBaseInstant(i);
-      paintCalSheet();
-      void calSheet.offsetWidth;
-      calSheet.style.transition = "";
-      animateCalPage(disp + 1, i + 1, dir);
+      startCalPageTurn(disp, i, i > disp ? 1 : -1);
     }
 
-    function animateCalPage(fromN, toN, dir) {
-      if (!calLeaf) return;
-      if (typeof calLeaf.animate !== "function") return;
+    function startCalPageTurn(fromDisp, toDisp, dir) {
+      if (!calLeaf || typeof calLeaf.animate !== "function") {
+        snapCalSheet(toDisp, false);
+        syncCalMetaUI();
+        preloadCalNeighbors();
+        return;
+      }
       calAnimating = true;
-      const fromIdx = fromN - 1;
-      const toIdx = toN - 1;
+      calTurnSeq++;
+      const seq = calTurnSeq;
+      clearTimeout(calFlipTimer);
+      clearTimeout(calLeafFaceTimer);
+      clearTimeout(calStripTimer);
+      cancelCalAnimations();
+      const leafSrc = calPageSrc(dir > 0 ? fromDisp : toDisp);
+      if (dir > 0) {
+        // the incoming page is revealed underneath while the old page lifts away
+        snapCalSheet(toDisp, false);
+      } else {
+        // the base keeps the old page on screen; the incoming page drops down over it
+        calIndex = toDisp;
+        calFlipped = false;
+      }
+      syncCalMetaUI(CAL_TURN_MS + 90);
+      preloadCalNeighbors();
+      const begin = () => {
+        if (seq !== calTurnSeq || !calCfg || !calModal.classList.contains("open")) {
+          if (seq === calTurnSeq) calAnimating = false;
+          return;
+        }
+        calLeafImg.src = leafSrc;
+        const leafN = (dir > 0 ? fromDisp : toDisp) + 1;
+        calLeafImg.alt = "정모 캘린더 " + leafN + "페이지 · " + calLabelFor(leafN);
+        calLeaf.classList.toggle("show-back", dir < 0);
+        calLeaf.classList.add("is-on");
+        animateCalPage(fromDisp, toDisp, dir, seq);
+      };
+      let started = false;
+      const go = () => {
+        if (started) return;
+        started = true;
+        begin();
+      };
+      Promise.resolve(decodeCalSrc(leafSrc)).then(go);
+      setTimeout(go, 70);
+    }
+
+    function animateCalPage(fromDisp, toDisp, dir, seq) {
+      if (!calLeaf) return;
       const done = () => {
-        if (!calCfg || !calModal.classList.contains("open")) return;
-        calLeaf.classList.remove("is-on");
+        if (seq !== calTurnSeq) return;
+        if (!calCfg || !calModal.classList.contains("open")) { calAnimating = false; return; }
         cancelCalAnimations();
+        if (dir < 0) {
+          // the incoming page has landed; reveal it in the base sheet before removing the leaf
+          snapCalSheet(toDisp, false);
+        }
+        calLeaf.classList.remove("is-on");
+        calLeaf.classList.remove("show-back");
         calUnderShade.style.opacity = "0";
         calLeafShade.style.opacity = "0";
         calAnimating = false;
+        scrollCalStripTo(calDisplayedIndex(), true);
       };
+      let leafAnim;
       if (dir > 0) {
-        calLeafImg.src = calPageSrc(fromIdx);
-        calLeaf.classList.add("is-on");
+        calLeafFaceTimer = setTimeout(() => {
+          if (seq === calTurnSeq) calLeaf.classList.add("show-back");
+        }, 600);
+        calLeafShade.animate(
+          [
+            { opacity: 0, offset: 0 },
+            { opacity: 0.28, offset: 0.42 },
+            { opacity: 0.6, offset: 0.8 },
+            { opacity: 0.46, offset: 1 }
+          ],
+          { duration: CAL_TURN_MS, easing: "linear", fill: "both" }
+        );
         calUnderShade.animate(
-          [{ opacity: 0.62 }, { opacity: 0.28, offset: 0.55 }, { opacity: 0 }],
-          { duration: 660, easing: "ease-out", fill: "both" }
-        );
-        calLeafShade.animate(
-          [{ opacity: 0.02 }, { opacity: 0.42, offset: 0.55 }, { opacity: 0.62 }],
-          { duration: 660, easing: "ease-in-out", fill: "both" }
-        );
-        const leafAnim = calLeaf.animate(
           [
-            { transform: "translateZ(0.6px) rotateX(0deg)" },
-            { transform: "translateZ(0.6px) rotateX(-6deg)", offset: 0.16 },
-            { transform: "translateZ(0.6px) rotateX(96deg)", offset: 0.68 },
-            { transform: "translateZ(0.6px) rotateX(168deg)" }
+            { opacity: 0, offset: 0, easing: "ease-out" },
+            { opacity: 0.52, offset: 0.2 },
+            { opacity: 0.34, offset: 0.52 },
+            { opacity: 0, offset: 0.86 }
           ],
-          { duration: 660, easing: "cubic-bezier(0.4, 0.04, 0.26, 1)", fill: "both" }
+          { duration: CAL_TURN_MS, easing: "linear", fill: "both" }
         );
-        Promise.resolve(leafAnim.finished).catch(() => {}).then(done);
+        leafAnim = calLeaf.animate(
+          [
+            { transform: "translateZ(0.8px) rotateX(0deg)", opacity: 1, offset: 0, easing: "cubic-bezier(0.3, 0.0, 0.4, 1)" },
+            { transform: "translateZ(0.8px) rotateX(-3.5deg)", opacity: 1, offset: 0.13, easing: "cubic-bezier(0.5, 0.0, 0.78, 0.45)" },
+            { transform: "translateZ(0.8px) rotateX(34deg)", opacity: 1, offset: 0.42, easing: "linear" },
+            { transform: "translateZ(0.8px) rotateX(78deg)", opacity: 1, offset: 0.7, easing: "cubic-bezier(0.3, 0.3, 0.6, 1)" },
+            { transform: "translateZ(0.8px) rotateX(89deg)", opacity: 0.6, offset: 0.83, easing: "ease-out" },
+            { transform: "translateZ(0.8px) rotateX(99deg)", opacity: 0, offset: 1 }
+          ],
+          { duration: CAL_TURN_MS, easing: "linear", fill: "both" }
+        );
       } else {
-        calLeafImg.src = calPageSrc(toIdx);
-        calLeaf.classList.add("is-on");
+        calLeafFaceTimer = setTimeout(() => {
+          if (seq === calTurnSeq) calLeaf.classList.remove("show-back");
+        }, 105);
         calLeafShade.animate(
-          [{ opacity: 0.4 }, { opacity: 0.12, offset: 0.6 }, { opacity: 0 }],
-          { duration: 660, easing: "ease-out", fill: "both" }
-        );
-        const leafAnim = calLeaf.animate(
           [
-            { transform: "translateZ(0.6px) rotateX(-168deg)" },
-            { transform: "translateZ(0.6px) rotateX(-92deg)", offset: 0.34 },
-            { transform: "translateZ(0.6px) rotateX(5deg)", offset: 0.82 },
-            { transform: "translateZ(0.6px) rotateX(0deg)" }
+            { opacity: 0.5, offset: 0 },
+            { opacity: 0.34, offset: 0.45 },
+            { opacity: 0.1, offset: 0.84 },
+            { opacity: 0, offset: 1 }
           ],
-          { duration: 660, easing: "cubic-bezier(0.36, 0.08, 0.3, 1)", fill: "both" }
+          { duration: CAL_BACK_MS, easing: "linear", fill: "both" }
         );
-        Promise.resolve(leafAnim.finished).catch(() => {}).then(done);
+        calUnderShade.animate(
+          [
+            { opacity: 0.4, offset: 0, easing: "ease-out" },
+            { opacity: 0.28, offset: 0.45 },
+            { opacity: 0.1, offset: 0.84 },
+            { opacity: 0, offset: 1 }
+          ],
+          { duration: CAL_BACK_MS, easing: "linear", fill: "both" }
+        );
+        leafAnim = calLeaf.animate(
+          [
+            { transform: "translateZ(0.8px) rotateX(101deg)", opacity: 0, offset: 0, easing: "cubic-bezier(0.35, 0.0, 0.5, 1)" },
+            { transform: "translateZ(0.8px) rotateX(88deg)", opacity: 0.88, offset: 0.2, easing: "cubic-bezier(0.42, 0.0, 0.6, 0.6)" },
+            { transform: "translateZ(0.8px) rotateX(50deg)", opacity: 1, offset: 0.54, easing: "cubic-bezier(0.25, 0.4, 0.4, 1)" },
+            { transform: "translateZ(0.8px) rotateX(11deg)", opacity: 1, offset: 0.82, easing: "ease-in-out" },
+            { transform: "translateZ(0.8px) rotateX(-2.4deg)", opacity: 1, offset: 0.92, easing: "ease-out" },
+            { transform: "translateZ(0.8px) rotateX(0deg)", opacity: 1, offset: 1 }
+          ],
+          { duration: CAL_BACK_MS, easing: "linear", fill: "both" }
+        );
       }
+      Promise.resolve(leafAnim.finished).catch(() => {}).then(done);
     }
 
     function flipCal() {
       if (!calCfg || calAnimating) return;
       calFlipped = !calFlipped;
+      calBaseFlipped = calFlipped;
+      calBaseIndex = calIndex;
       calSheet.classList.toggle("is-flipped", calFlipped);
       clearTimeout(calFlipTimer);
       // Swap the visible face around the edge-on midpoint of the 0.74s rotateY.
@@ -6481,7 +6757,7 @@
           if (!calFlipped) calSheet.classList.remove("show-back");
         }, 245);
       }
-      syncCalMetaUI();
+      syncCalMetaUI(430);
       preloadCalNeighbors();
     }
 
@@ -7209,7 +7485,11 @@
     }, { passive: true });
 
     window.addEventListener("resize", () => {
-      if (calModal.classList.contains("open")) fitCalBook();
+      if (!calModal.classList.contains("open") || calResizeRaf) return;
+      calResizeRaf = requestAnimationFrame(() => {
+        calResizeRaf = 0;
+        fitCalBook();
+      });
     });
 
     document.addEventListener("keydown", (e) => {
