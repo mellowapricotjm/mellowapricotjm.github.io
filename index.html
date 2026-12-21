@@ -9,8 +9,30 @@
   <meta property="og:url" content="https://mellowapricot-jm.com/" />
   <meta property="og:title" content="Cravity Jungmo 사진 아카이브" />
   <meta property="og:description" content="©mellowapricot" />
+  <meta property="og:image" content="https://mellowapricot-jm.com/covers/cover-2426.jpg" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:site_name" content="mellow apricot" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cravity Jungmo 사진 아카이브" />
   <meta name="twitter:description" content="©mellowapricot" />
+  <meta name="twitter:image" content="https://mellowapricot-jm.com/covers/cover-2426.jpg" />
+  <script>
+    (function () {
+      try {
+        var sp = new URLSearchParams(location.search);
+        var e = sp.get("entry");
+        if (e && /^[a-z0-9_-]{1,16}$/.test(e)) {
+          try { sessionStorage.setItem("ma_entry", e); } catch (err) {}
+        }
+        if (sp.has("entry")) {
+          sp.delete("entry");
+          var q = sp.toString();
+          history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + (location.hash || ""));
+        }
+      } catch (err) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=JetBrains+Mono:wght@400;600;700&display=swap" />
@@ -3336,6 +3358,7 @@
 
     function openVideoViewer(idx) {
       if (!vidFilteredX.length) return;
+      if (window.__maInteract) window.__maInteract("video");
       closeLightbox();
       vidViewerIndex = ((idx % vidFilteredX.length) + vidFilteredX.length) % vidFilteredX.length;
       updateVideoViewer();
@@ -3594,6 +3617,7 @@
     }
 
     function openProjectViewer(p, idx) {
+      if (window.__maInteract) window.__maInteract("project");
       if (!p || !p.imgs.length) return;
       closeLightbox();
       closeVideoViewer();
@@ -4021,6 +4045,7 @@
 
     function openLightbox(idx) {
       lbIndex = idx;
+      if (window.__maInteract) window.__maInteract("photo");
       updateLightbox();
       lightbox.classList.add("open");
       document.body.style.overflow = "hidden";
@@ -4343,10 +4368,16 @@
           return "pc";
         }
         var device = deviceType();
+        var entry = "";
+        try {
+          var se = sessionStorage.getItem("ma_entry") || "";
+          if (/^[a-z0-9_-]{1,16}$/.test(se)) entry = se;
+        } catch (e) {}
         var debug = window.__maTrack = { sent: 0, last: null };
         function send(payload) {
           try {
             payload.vid = vid;
+            if (entry) payload.entry = entry;
             var body = JSON.stringify(payload);
             debug.sent += 1;
             fetch(API, {
@@ -4359,12 +4390,24 @@
           } catch (e) { debug.last = "sync:" + e.message; }
         }
         function currentTab() {
+          try {
+            var pvView = document.getElementById("previewsView");
+            if (pvView && !pvView.hidden) return "previews";
+            var vidView = document.getElementById("videosView");
+            if (vidView && !vidView.hidden) return "videos";
+            var pjView = document.getElementById("projectsView");
+            if (pjView && !pjView.hidden) return "projects";
+          } catch (e) {}
           var h = (location.hash || "").replace(/^#/, "");
           if (h.indexOf("previews") === 0) return "previews";
           if (h === "videos") return "videos";
           if (h === "projects") return "projects";
           return "high";
         }
+        window.__maInteract = function (kind) {
+          if (kind !== "photo" && kind !== "video" && kind !== "project") return;
+          send({ type: kind, tab: currentTab() });
+        };
         function currentEra() {
           var h = (location.hash || "").replace(/^#/, "");
           if (h.indexOf("era=") === 0) return decodeURIComponent(h.slice(4));
