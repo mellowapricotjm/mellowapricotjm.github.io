@@ -110,15 +110,16 @@
 
     /* Masthead + top navigation (2 rows on mobile, one integrated row on desktop) */
     .site-head {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
-        "brand count"
-        "sub sub"
-        "tabs tabs";
-      align-items: baseline;
+        "brand"
+        "sub"
+        "tabs";
+      align-items: center;
       column-gap: 12px;
-      row-gap: 8px;
+      row-gap: 4px;
       padding: 8px 2px 0;
       border-bottom: 1px solid var(--line);
     }
@@ -133,9 +134,9 @@
       font-size: clamp(28px, 5vw, 40px);
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.22;
+      line-height: 1.16;
       margin: 0;
-      padding-bottom: 2px;
+      padding-bottom: 0;
       color: var(--ink);
     }
 
@@ -144,20 +145,59 @@
       font-style: italic;
     }
 
-    .count-badge {
-      grid-area: count;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: var(--ink-muted);
-      letter-spacing: 0.03em;
-      white-space: nowrap;
+    /* Guestbook (letter) icon button in place of the old count badge */
+    .mail-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mail-btn svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mail-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (hover: hover) {
+      .mail-btn:hover {
+        background: var(--accent-soft);
+        box-shadow: 0 3px 10px var(--accent-glow);
+      }
+    }
+
+    .mail-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .subtitle {
       grid-area: sub;
-      margin: 2px 0 0;
+      margin: 0;
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.35;
       color: var(--ink-muted);
     }
 
@@ -181,9 +221,18 @@
       flex-wrap: wrap;
     }
 
-    .toolbar-row > .search-box {
-      flex: 1 1 100%;
-      width: 100%;
+    .search-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .search-line .search-box {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
     }
 
     .filters {
@@ -262,6 +311,50 @@
       border-color: var(--accent);
       color: var(--accent);
       font-weight: 600;
+    }
+
+    /* Calendar icon-only round button (text label appears only when a date is chosen) */
+    .date-btn.date-icon-btn {
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      font-size: 17px;
+      flex: 0 0 auto;
+    }
+
+    .date-btn.date-icon-btn .date-picker-label {
+      display: none;
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .date-btn.date-icon-btn.has-filter {
+      width: auto;
+      min-width: 0;
+      padding: 0 13px;
+      border-radius: 999px;
+    }
+
+    .date-btn.date-icon-btn.has-filter .date-picker-label {
+      display: inline;
+    }
+
+    .date-ico {
+      width: 18px;
+      height: 18px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
     }
 
     .date-reset {
@@ -1226,7 +1319,7 @@
     .previews-view {
       max-width: 980px;
       margin: 0 auto;
-      padding: 2px 0 24px;
+      padding: 14px 0 24px;
     }
 
     .pv-top {
@@ -1247,31 +1340,117 @@
     .pv-search-row {
       display: flex;
       align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .pv-search-row .search-box {
       flex: 1 1 auto;
-      width: 100%;
+      min-width: 0;
+      width: auto;
     }
 
-    .pv-control-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
+    .pv-controls .date-btn.date-icon-btn {
+      width: 42px;
+      min-width: 42px;
+      height: 42px;
+      min-height: 42px;
+      padding: 0;
+      font-size: 16px;
     }
 
-    .pv-controls .date-btn {
-      font-size: 12.5px;
-      min-height: 34px;
+    .pv-controls .date-btn.date-icon-btn.has-filter {
+      width: auto;
+      min-width: 0;
       padding: 0 13px;
+      font-size: 12.5px;
     }
 
     .pv-controls .date-reset {
       font-size: 12.5px;
-      min-height: 34px;
+      min-height: 42px;
       padding: 0 13px;
+      flex: 0 0 auto;
+    }
+
+    .pv-controls .date-btn.date-icon-btn .date-ico {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Year text tabs — no rounded boxes, accent color + short 3px underline */
+    .year-tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 2px 2px 0;
+      margin: 0 0 10px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .year-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ytab {
+      appearance: none;
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      padding: 2px 0 9px;
+      min-height: 32px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: color 0.15s ease;
+    }
+
+    .ytab.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .ytab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .ytab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    @media (hover: hover) {
+      .ytab:not(.active):hover {
+        color: var(--accent);
+      }
+    }
+
+    @media (min-width: 720px) {
+      .year-tabs {
+        gap: 20px;
+        margin-bottom: 12px;
+      }
+
+      .ytab {
+        font-size: 14.5px;
+      }
     }
 
     /* Compact single-row filter chips (프리뷰 · 영상) */
@@ -1279,7 +1458,7 @@
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
       max-width: 100%;
       padding-bottom: 2px;
@@ -1303,11 +1482,11 @@
       background: var(--bg-elev);
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       line-height: 1.3;
-      min-height: 31px;
-      padding: 5px 11px;
+      min-height: 28px;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -1339,14 +1518,39 @@
 
     @media (min-width: 720px) {
       .fchip {
-        font-size: 13px;
-        min-height: 33px;
-        padding: 6px 13px;
+        font-size: 12.5px;
+        min-height: 31px;
+        padding: 5px 12px;
       }
 
       .filter-chips {
         margin-bottom: 10px;
       }
+    }
+
+    /* Video source filter — extra-light text-like chips */
+    #vidFilters {
+      margin-top: -6px;
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    #vidFilters .fchip {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-muted);
+      min-height: 26px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: none;
+    }
+
+    #vidFilters .fchip.active {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      box-shadow: none;
     }
 
     .mode-tabs {
@@ -1577,7 +1781,7 @@
     .videos-view {
       max-width: 980px;
       margin: 0 auto;
-      padding: 2px 0 24px;
+      padding: 14px 0 24px;
     }
 
     .vid-lead {
@@ -1893,11 +2097,11 @@
     .projects-view {
       max-width: 980px;
       margin: 0 auto;
-      padding: 2px 0 24px;
+      padding: 14px 0 24px;
     }
 
     .projects-view .pv-search-row {
-      margin-top: 2px;
+      margin-top: 0;
     }
 
     .projects-view .vid-filters {
@@ -2698,11 +2902,11 @@
       }
     }
 
-    /* Desktop: single integrated header row — brand/subtitle left, text tabs + divider + count right */
+    /* Desktop: single integrated header row — brand/subtitle left, text tabs + letter icon right */
     @media (min-width: 900px) {
       .site-head {
         grid-template-columns: auto minmax(0, 1fr) auto;
-        grid-template-areas: "brand tabs count";
+        grid-template-areas: "brand tabs mail";
         align-items: center;
         column-gap: 24px;
         padding: 18px 2px 18px;
@@ -2711,7 +2915,7 @@
       .masthead {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 4px;
         grid-area: brand;
         padding: 0;
         border: 0;
@@ -2729,12 +2933,12 @@
         white-space: nowrap;
       }
 
-      .count-badge {
-        grid-area: count;
+      .mail-btn {
+        position: static;
+        grid-area: mail;
         justify-self: end;
-        padding-left: 20px;
-        border-left: 1px solid var(--line);
-        line-height: 1.2;
+        align-self: center;
+        padding: 0;
       }
 
       .site-head > .site-tabs {
@@ -2777,6 +2981,401 @@
         color: var(--accent);
       }
     }
+
+    /* ---------- Guestbook (To. Jungmo) modal ---------- */
+    .gb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 14, 10, 0.5);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .gb-backdrop.open {
+      display: flex;
+    }
+
+    .gb-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: calc(100dvh - 20px);
+      background: var(--bg-elev);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -12px 40px rgba(20, 12, 6, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .gb-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+
+      .gb-sheet {
+        max-height: calc(100dvh - 40px);
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgba(20, 12, 6, 0.28);
+      }
+    }
+
+    .gb-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--accent-soft), transparent);
+      flex: 0 0 auto;
+    }
+
+    .gb-kicker {
+      margin: 0;
+      font-family: 'Bodoni Moda', 'Hahmlet', serif;
+      font-style: italic;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .gb-title {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .gb-lead {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .gb-close {
+      appearance: none;
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .gb-close:active {
+      transform: scale(0.95);
+    }
+
+    @media (hover: hover) {
+      .gb-close:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+    }
+
+    .gb-body {
+      padding: 16px 20px calc(22px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .gb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .gb-form-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .gb-input,
+    .gb-textarea {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .gb-input::placeholder,
+    .gb-textarea::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .gb-input:focus,
+    .gb-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .gb-input.gb-pin {
+      flex: 0 0 148px;
+      width: 148px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    .gb-input.gb-pin::placeholder {
+      letter-spacing: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+    }
+
+    .gb-textarea {
+      resize: vertical;
+      min-height: 86px;
+      line-height: 1.55;
+    }
+
+    .gb-form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gb-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .gb-submit {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px var(--accent-glow);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .gb-submit:active {
+      transform: scale(0.97);
+    }
+
+    .gb-submit:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .gb-form-msg {
+      margin: 8px 0 0;
+      min-height: 18px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .gb-form-msg.error {
+      color: #D9534F;
+    }
+
+    .gb-form-msg.ok {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .gb-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 10px;
+    }
+
+    .gb-list-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .gb-refresh {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+
+    .gb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gb-empty {
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 28px 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .gb-card {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 12px 14px 11px;
+    }
+
+    .gb-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gb-nick {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gb-date {
+      margin-left: auto;
+      flex: 0 0 auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .gb-text {
+      margin: 6px 0 0;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .gb-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .gb-del-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      padding: 5px 6px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    @media (hover: hover) {
+      .gb-del-btn:hover {
+        color: var(--accent);
+      }
+    }
+
+    .gb-del-row {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .gb-card.deleting .gb-del-row {
+      display: flex;
+    }
+
+    .gb-del-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      padding: 8px 10px;
+      outline: none;
+      letter-spacing: 0.1em;
+    }
+
+    .gb-del-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .gb-mini-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .gb-mini-btn.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .gb-del-msg {
+      margin: 6px 0 0;
+      font-size: 11.5px;
+      color: #D9534F;
+      min-height: 0;
+    }
   </style>
 </head>
 <body>
@@ -2792,7 +3391,9 @@
         <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="videos">영상</button>
         <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="projects">프로젝트</button>
       </nav>
-      <span class="count-badge" id="countBadge">245 PHOTOS</span>
+      <button class="mail-btn" id="guestbookBtn" type="button" aria-label="방명록 열기 (To. Jungmo)" aria-haspopup="dialog" aria-expanded="false" title="To. Jungmo · 방명록">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3.2"/><path d="M4 7.6 12 13l8-5.4"/></svg>
+      </button>
     </div>
 
     <div class="toolbar" id="toolbar">
@@ -2801,15 +3402,15 @@
         <span class="gallery-title" id="galleryTitle"></span>
       </div>
       <div class="toolbar-row">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input class="search-input" id="searchInput" type="search" placeholder="날짜(260205, 02.05) · 키워드 검색" aria-label="날짜나 키워드 검색" />
-          <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">×</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button class="date-btn" id="datePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
-            <span aria-hidden="true">📅</span>
-            <span id="datePickerLabel">전체 날짜</span>
+        <div class="search-line">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input class="search-input" id="searchInput" type="search" placeholder="날짜(260205, 02.05) · 키워드 검색" aria-label="날짜나 키워드 검색" />
+            <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">×</button>
+          </div>
+          <button class="date-btn date-icon-btn" id="datePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="날짜 선택">
+            <svg class="date-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.4M16 3.2v3.4"/></svg>
+            <span class="date-picker-label" id="datePickerLabel"></span>
           </button>
           <button class="date-reset" id="dateResetBtn" type="button">전체 보기</button>
         </div>
@@ -2847,10 +3448,6 @@
     <main class="date-groups" id="gallery" hidden></main>
 
     <section class="previews-view" id="previewsView" hidden aria-label="프리뷰 모아보기">
-      <div class="pv-top">
-        <button class="back-btn" id="pvBackBtn" type="button">← 연도 목록</button>
-        <span class="gallery-title" id="pvTitle">프리뷰</span>
-      </div>
       <div class="pv-controls">
         <div class="pv-search-row">
           <div class="search-box">
@@ -2858,16 +3455,14 @@
             <input class="search-input" id="pvSearchInput" type="search" placeholder="날짜(261213, 12.13) · 키워드 검색" aria-label="프리뷰 날짜나 키워드 검색" />
             <button class="search-clear" id="pvSearchClear" type="button" aria-label="프리뷰 검색어 지우기">×</button>
           </div>
-        </div>
-        <div class="pv-control-row">
-          <button class="date-btn" id="pvDatePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
-            <span aria-hidden="true">📅</span>
-            <span id="pvDatePickerLabel">달력으로 날짜 선택</span>
+          <button class="date-btn date-icon-btn" id="pvDatePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="날짜 선택">
+            <svg class="date-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.4M16 3.2v3.4"/></svg>
+            <span class="date-picker-label" id="pvDatePickerLabel"></span>
           </button>
           <button class="date-reset" id="pvDateResetBtn" type="button">전체 보기</button>
         </div>
       </div>
-      <div class="filter-chips" id="pvYearChips" role="tablist" aria-label="연도 선택"></div>
+      <div class="year-tabs" id="pvYearChips" role="tablist" aria-label="연도 선택"></div>
       <div class="filter-chips" id="pvCatFilters" role="tablist" aria-label="프리뷰 분류">
         <button class="fchip active" data-cat="all" data-label="일정 전체" role="tab" aria-selected="true">일정 전체</button>
         <button class="fchip" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
@@ -2885,10 +3480,6 @@
     </section>
 
     <section class="videos-view" id="videosView" hidden aria-label="영상">
-      <div class="pv-top">
-        <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
-        <span class="gallery-title" id="vidTitle">영상</span>
-      </div>
       <p class="vid-lead">X <b>@Mellowapricot_9</b> 영상은 이곳에서 바로 재생하고 저장할 수 있고, YouTube <b>@mellowapricot</b> 영상은 썸네일을 누르면 유튜브로 이어져요.</p>
       <div class="pv-controls">
         <div class="pv-search-row">
@@ -2897,16 +3488,14 @@
             <input class="search-input" id="vidSearchInput" type="search" placeholder="날짜(261212, 12.12) · 키워드 검색" aria-label="영상 날짜나 키워드 검색" />
             <button class="search-clear" id="vidSearchClear" type="button" aria-label="영상 검색어 지우기">×</button>
           </div>
-        </div>
-        <div class="pv-control-row">
-          <button class="date-btn" id="vidDatePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
-            <span aria-hidden="true">📅</span>
-            <span id="vidDatePickerLabel">달력으로 날짜 선택</span>
+          <button class="date-btn date-icon-btn" id="vidDatePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="날짜 선택">
+            <svg class="date-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.2v3.4M16 3.2v3.4"/></svg>
+            <span class="date-picker-label" id="vidDatePickerLabel"></span>
           </button>
           <button class="date-reset" id="vidDateResetBtn" type="button">전체 보기</button>
         </div>
       </div>
-      <div class="filter-chips" id="vidYearChips" role="tablist" aria-label="연도 선택"></div>
+      <div class="year-tabs" id="vidYearChips" role="tablist" aria-label="연도 선택"></div>
       <div class="filter-chips" id="vidCatFilters" role="tablist" aria-label="영상 분류">
         <button class="fchip active" data-cat="all" data-label="일정 전체" role="tab" aria-selected="true">일정 전체</button>
         <button class="fchip" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
@@ -2929,10 +3518,6 @@
     </section>
 
     <section class="projects-view" id="projectsView" hidden aria-label="프로젝트">
-      <div class="pv-top">
-        <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
-        <span class="gallery-title" id="pjTitle">프로젝트</span>
-      </div>
       <div class="pv-search-row">
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">🔍</span>
@@ -3085,6 +3670,38 @@
       <div class="lb-nav">
         <button class="lb-btn" id="calPrev2" type="button">‹ 이전</button>
         <button class="lb-btn" id="calNext2" type="button">다음 ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gb-backdrop" id="guestbookModal" role="dialog" aria-modal="true" aria-labelledby="gbTitle">
+    <div class="gb-sheet">
+      <div class="gb-head">
+        <div>
+          <p class="gb-kicker">To. Jungmo</p>
+          <h2 class="gb-title" id="gbTitle">방명록</h2>
+          <p class="gb-lead">정모와 아카이브에 따뜻한 한마디를 남겨 주세요 🧡</p>
+        </div>
+        <button class="gb-close" id="gbClose" type="button" aria-label="방명록 닫기">✕</button>
+      </div>
+      <div class="gb-body">
+        <form class="gb-form" id="gbForm" novalidate>
+          <div class="gb-form-row">
+            <input class="gb-input" id="gbNickname" type="text" maxlength="20" placeholder="닉네임 (선택 · 기본 익명 구프)" aria-label="닉네임" autocomplete="off" />
+            <input class="gb-input gb-pin" id="gbPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="비밀번호 4자리" aria-label="삭제용 4자리 비밀번호" autocomplete="off" />
+          </div>
+          <textarea class="gb-textarea" id="gbMessage" maxlength="300" placeholder="정모에게, 아카이브에 전하고 싶은 한마디를 적어 주세요 (최대 300자)" aria-label="방명록 메시지"></textarea>
+          <div class="gb-form-foot">
+            <span class="gb-counter" id="gbCounter">0 / 300</span>
+            <button class="gb-submit" id="gbSubmit" type="submit">남기기</button>
+          </div>
+          <p class="gb-form-msg" id="gbFormMsg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="gb-list-head">
+          <span class="gb-list-count" id="gbListCount">0개의 한마디</span>
+          <button class="gb-refresh" id="gbRefresh" type="button">새로고침</button>
+        </div>
+        <div class="gb-list" id="gbList"></div>
       </div>
     </div>
   </div>
@@ -3339,7 +3956,6 @@
     ];
 
     const gallery = document.getElementById("gallery");
-    const countBadge = document.getElementById("countBadge");
     const pills = document.querySelectorAll(".pill[data-cat]");
     const searchInput = document.getElementById("searchInput");
     const searchClear = document.getElementById("searchClear");
@@ -3386,7 +4002,6 @@
     const previewsView = document.getElementById("previewsView");
     const videosView = document.getElementById("videosView");
     const projectsView = document.getElementById("projectsView");
-    const pvBackBtn = document.getElementById("pvBackBtn");
     const pvDatePickerBtn = document.getElementById("pvDatePickerBtn");
     const pvDatePickerLabel = document.getElementById("pvDatePickerLabel");
     const pvDateResetBtn = document.getElementById("pvDateResetBtn");
@@ -3398,7 +4013,6 @@
     const pvGallery = document.getElementById("pvGallery");
     const pvSearchInput = document.getElementById("pvSearchInput");
     const pvSearchClear = document.getElementById("pvSearchClear");
-    const vidTitle = document.getElementById("vidTitle");
     const vidSearchInput = document.getElementById("vidSearchInput");
     const vidSearchClear = document.getElementById("vidSearchClear");
     const vidDatePickerBtn = document.getElementById("vidDatePickerBtn");
@@ -3412,7 +4026,6 @@
     const vidResultCount = document.getElementById("vidResultCount");
     const vidGallery = document.getElementById("vidGallery");
 
-    const pjTitle = document.getElementById("pjTitle");
     const pjSearchInput = document.getElementById("pjSearchInput");
     const pjSearchClear = document.getElementById("pjSearchClear");
     const pjFilterBtns = document.querySelectorAll("#pjFilters .vid-pill[data-cat]");
@@ -4122,7 +4735,6 @@
       catFilters.hidden = true;
       gallery.hidden = true;
       gallery.textContent = "";
-      countBadge.textContent = PHOTOS.length + " PHOTOS";
       updateDateButton();
     }
 
@@ -4154,7 +4766,6 @@
       gallery.textContent = "";
       if (viewName === "videos") videosView.hidden = false;
       else projectsView.hidden = false;
-      countBadge.textContent = "COMING SOON";
     }
 
     function showVideos(r) {
@@ -4326,7 +4937,7 @@
     }
 
     function syncPvYearChips() {
-      pvYearChips.querySelectorAll(".fchip").forEach(b => {
+      pvYearChips.querySelectorAll(".ytab").forEach(b => {
         const on = b.dataset.year === pvYear;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
@@ -4339,7 +4950,7 @@
       years.forEach(y => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "fchip" + (pvYear === y ? " active" : "");
+        btn.className = "ytab" + (pvYear === y ? " active" : "");
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", pvYear === y ? "true" : "false");
         btn.dataset.year = y;
@@ -4363,7 +4974,7 @@
         pvDatePickerBtn.classList.add("has-filter");
         pvDateResetBtn.classList.add("show");
       } else {
-        pvDatePickerLabel.textContent = "달력으로 날짜 선택";
+        pvDatePickerLabel.textContent = "";
         pvDatePickerBtn.classList.remove("has-filter");
         pvDateResetBtn.classList.remove("show");
       }
@@ -4416,7 +5027,6 @@
       gallery.hidden = true;
       gallery.textContent = "";
       previewsView.hidden = false;
-      countBadge.textContent = PREVIEW_TOTAL + " PREVIEWS";
       syncPvPillState();
       renderPvYearChips();
       updatePvDateButton();
@@ -4515,7 +5125,6 @@
       pvResultTitle.textContent = pvTitleText;
       pvResultCount.textContent = filtered.length + "장";
       pvResultHead.hidden = false;
-      countBadge.textContent = filtered.length + " PREVIEWS";
       if (!filtered.length) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
@@ -4637,7 +5246,7 @@
     }
 
     function syncVidYearChips() {
-      vidYearChips.querySelectorAll(".fchip").forEach(b => {
+      vidYearChips.querySelectorAll(".ytab").forEach(b => {
         const on = b.dataset.year === vidYear;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
@@ -4666,7 +5275,7 @@
       years.forEach(y => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "fchip" + (vidYear === y ? " active" : "");
+        btn.className = "ytab" + (vidYear === y ? " active" : "");
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", vidYear === y ? "true" : "false");
         btn.dataset.year = y;
@@ -4690,7 +5299,7 @@
         vidDatePickerBtn.classList.add("has-filter");
         vidDateResetBtn.classList.add("show");
       } else {
-        vidDatePickerLabel.textContent = "달력으로 날짜 선택";
+        vidDatePickerLabel.textContent = "";
         vidDatePickerBtn.classList.remove("has-filter");
         vidDateResetBtn.classList.remove("show");
       }
@@ -4788,7 +5397,6 @@
       }
       vidResultTitle.textContent = titleText;
       vidResultCount.textContent = list.length + "개";
-      countBadge.textContent = list.length + " VIDEOS";
       if (!list.length) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
@@ -5032,7 +5640,6 @@
         pjResultTitle.textContent = PJ_CAT_TEXT[pjCat] || pjCat;
       }
       pjResultCount.textContent = list.length + "개";
-      countBadge.textContent = list.length + " PROJECTS";
       if (!list.length) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
@@ -5465,7 +6072,7 @@
 
     function updateDateButton() {
       if (currentDate === "all") {
-        datePickerLabel.textContent = "달력으로 날짜 선택";
+        datePickerLabel.textContent = "";
         datePickerBtn.classList.remove("has-filter");
         dateResetBtn.classList.remove("show");
       } else {
@@ -5729,7 +6336,6 @@
         }
       }));
 
-      countBadge.textContent = filtered.length + " PHOTOS";
       gallery.textContent = "";
 
       if (filtered.length === 0) {
@@ -5981,15 +6587,6 @@
       });
     });
 
-    pvBackBtn.addEventListener("click", () => {
-      if (location.hash) {
-        history.pushState(null, "", location.pathname + location.search);
-        route();
-      } else {
-        route();
-      }
-    });
-
     pvSearchInput.addEventListener("input", () => {
       pvQuery = pvSearchInput.value.trim();
       pvSearchClear.classList.toggle("show", pvQuery.length > 0);
@@ -6157,6 +6754,273 @@
       if (e.key === "ArrowLeft") stepProject(-1);
       if (e.key === "ArrowRight") stepProject(1);
     });
+
+    /* ---------- Guestbook (To. Jungmo) ---------- */
+    (function initGuestbook() {
+      const GB_API = "https://mellowapricot-archive-stats.mellowapricot.workers.dev/guestbook";
+      const modal = document.getElementById("guestbookModal");
+      const openBtn = document.getElementById("guestbookBtn");
+      if (!modal || !openBtn) return;
+      const closeBtn = document.getElementById("gbClose");
+      const form = document.getElementById("gbForm");
+      const nickInput = document.getElementById("gbNickname");
+      const pinInput = document.getElementById("gbPin");
+      const msgInput = document.getElementById("gbMessage");
+      const counter = document.getElementById("gbCounter");
+      const submitBtn = document.getElementById("gbSubmit");
+      const formMsg = document.getElementById("gbFormMsg");
+      const listEl = document.getElementById("gbList");
+      const listCount = document.getElementById("gbListCount");
+      const refreshBtn = document.getElementById("gbRefresh");
+      const ENT = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '\"', "&#39;": "'", "&#x27;": "'" };
+      let entries = [];
+      let sending = false;
+
+      function decodeEntities(s) {
+        return String(s == null ? "" : s).replace(/&(?:amp|lt|gt|quot|#39|#x27);/g, m => ENT[m] || m);
+      }
+
+      function formatGbDate(kst) {
+        if (!kst) return "";
+        return String(kst).slice(0, 16).replace(/-/g, ".");
+      }
+
+      function setFormMsg(text, kind) {
+        formMsg.textContent = text || "";
+        formMsg.className = "gb-form-msg" + (kind ? " " + kind : "");
+      }
+
+      function renderList() {
+        listEl.textContent = "";
+        listCount.textContent = entries.length + "개의 한마디";
+        if (!entries.length) {
+          const empty = document.createElement("div");
+          empty.className = "gb-empty";
+          empty.textContent = "아직 남겨진 한마디가 없어요. 첫 마음을 전해 보세요 🧡";
+          listEl.appendChild(empty);
+          return;
+        }
+        entries.forEach(e => {
+          const card = document.createElement("article");
+          card.className = "gb-card";
+          card.dataset.id = String(e.id);
+
+          const head = document.createElement("div");
+          head.className = "gb-card-head";
+          const nick = document.createElement("span");
+          nick.className = "gb-nick";
+          nick.textContent = decodeEntities(e.nickname);
+          const date = document.createElement("span");
+          date.className = "gb-date";
+          date.textContent = formatGbDate(e.created_at_kst) || (e.created_at ? formatGbDate(new Date(e.created_at + 9 * 3600 * 1000).toISOString().replace("T", " ")) : "");
+          head.appendChild(nick);
+          head.appendChild(date);
+
+          const text = document.createElement("p");
+          text.className = "gb-text";
+          text.textContent = decodeEntities(e.message);
+
+          const foot = document.createElement("div");
+          foot.className = "gb-card-foot";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "gb-del-btn";
+          delBtn.textContent = "삭제";
+          foot.appendChild(delBtn);
+
+          const delRow = document.createElement("div");
+          delRow.className = "gb-del-row";
+          const delPin = document.createElement("input");
+          delPin.type = "text";
+          delPin.inputMode = "numeric";
+          delPin.maxLength = 4;
+          delPin.placeholder = "삭제용 비밀번호 4자리";
+          delPin.setAttribute("aria-label", "삭제용 4자리 비밀번호");
+          delPin.autocomplete = "off";
+          const okBtn = document.createElement("button");
+          okBtn.type = "button";
+          okBtn.className = "gb-mini-btn primary";
+          okBtn.textContent = "삭제 확인";
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "gb-mini-btn";
+          cancelBtn.textContent = "취소";
+          delRow.appendChild(delPin);
+          delRow.appendChild(okBtn);
+          delRow.appendChild(cancelBtn);
+
+          const delMsg = document.createElement("p");
+          delMsg.className = "gb-del-msg";
+          delMsg.setAttribute("role", "status");
+
+          delBtn.addEventListener("click", () => {
+            card.classList.add("deleting");
+            delPin.focus();
+          });
+          cancelBtn.addEventListener("click", () => {
+            card.classList.remove("deleting");
+            delPin.value = "";
+            delMsg.textContent = "";
+          });
+          delPin.addEventListener("input", () => {
+            delPin.value = delPin.value.replace(/\D/g, "").slice(0, 4);
+            delMsg.textContent = "";
+          });
+          okBtn.addEventListener("click", async () => {
+            const p = delPin.value.trim();
+            if (!/^\d{4}$/.test(p)) {
+              delMsg.textContent = "4자리 숫자 비밀번호를 입력해 주세요.";
+              delPin.focus();
+              return;
+            }
+            okBtn.disabled = true;
+            okBtn.textContent = "삭제 중…";
+            try {
+              const r = await fetch(GB_API + "/" + e.id, {
+                method: "DELETE",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ pin: p })
+              });
+              const data = await r.json().catch(() => ({}));
+              if (r.ok && data.ok) {
+                await loadEntries(true);
+                return;
+              }
+              if (r.status === 403) delMsg.textContent = "비밀번호가 맞지 않아요.";
+              else if (r.status === 404) {
+                delMsg.textContent = "이미 삭제된 글입니다.";
+                await loadEntries(true);
+                return;
+              } else delMsg.textContent = "삭제하지 못했어요. 잠시 후 다시 시도해 주세요.";
+            } catch (_err) {
+              delMsg.textContent = "네트워크 문제로 삭제하지 못했어요.";
+            }
+            okBtn.disabled = false;
+            okBtn.textContent = "삭제 확인";
+          });
+
+          card.appendChild(head);
+          card.appendChild(text);
+          card.appendChild(foot);
+          card.appendChild(delRow);
+          card.appendChild(delMsg);
+          listEl.appendChild(card);
+        });
+      }
+
+      async function loadEntries(silent) {
+        if (!silent) {
+          listEl.textContent = "";
+          const loading = document.createElement("div");
+          loading.className = "gb-empty";
+          loading.textContent = "방명록을 불러오는 중…";
+          listEl.appendChild(loading);
+        }
+        try {
+          const r = await fetch(GB_API + "?t=" + Date.now(), { cache: "no-store" });
+          const data = await r.json();
+          if (!r.ok || !data.ok) throw new Error("guestbook");
+          entries = Array.isArray(data.entries) ? data.entries : [];
+          renderList();
+        } catch (_err) {
+          entries = [];
+          listEl.textContent = "";
+          const err = document.createElement("div");
+          err.className = "gb-empty";
+          err.textContent = "방명록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.";
+          listEl.appendChild(err);
+          listCount.textContent = "";
+        }
+      }
+
+      function openGuestbook() {
+        modal.classList.add("open");
+        openBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+        setFormMsg("", "");
+        loadEntries(false);
+        setTimeout(() => { try { msgInput.focus({ preventScroll: true }); } catch (_e) {} }, 80);
+      }
+
+      function closeGuestbook() {
+        modal.classList.remove("open");
+        openBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener("click", openGuestbook);
+      closeBtn.addEventListener("click", closeGuestbook);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeGuestbook();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeGuestbook();
+      });
+      refreshBtn.addEventListener("click", () => loadEntries(false));
+
+      pinInput.addEventListener("input", () => {
+        pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 4);
+      });
+      msgInput.addEventListener("input", () => {
+        counter.textContent = Array.from(msgInput.value).length + " / 300";
+      });
+
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        if (sending) return;
+        const nickname = nickInput.value.trim();
+        const pin = pinInput.value.trim();
+        const message = msgInput.value.trim();
+        if (!message) {
+          setFormMsg("한마디를 적어 주세요.", "error");
+          msgInput.focus();
+          return;
+        }
+        if (!/^\d{4}$/.test(pin)) {
+          setFormMsg("삭제할 때 쓸 4자리 숫자 비밀번호를 입력해 주세요.", "error");
+          pinInput.focus();
+          return;
+        }
+        sending = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "남기는 중…";
+        setFormMsg("", "");
+        try {
+          const r = await fetch(GB_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nickname, message, pin })
+          });
+          const data = await r.json().catch(() => ({}));
+          if (r.ok && data.ok) {
+            setFormMsg("따뜻한 한마디를 남겼어요 🧡", "ok");
+            nickInput.value = "";
+            pinInput.value = "";
+            msgInput.value = "";
+            counter.textContent = "0 / 300";
+            await loadEntries(true);
+          } else if (r.status === 429) {
+            setFormMsg("너무 빠르게 남기셨어요. 잠시 후 다시 시도해 주세요.", "error");
+          } else if (data.error === "nickname_too_long") {
+            setFormMsg("닉네임은 20자까지 쓸 수 있어요.", "error");
+          } else if (data.error === "message_too_long") {
+            setFormMsg("메시지는 300자까지 쓸 수 있어요.", "error");
+          } else if (data.error === "duplicate") {
+            setFormMsg("같은 내용의 한마디가 이미 남아 있어요.", "error");
+          } else if (data.error === "message_required") {
+            setFormMsg("한마디를 적어 주세요.", "error");
+          } else {
+            setFormMsg("남기지 못했어요. 잠시 후 다시 시도해 주세요.", "error");
+          }
+        } catch (_err) {
+          setFormMsg("네트워크 문제로 남기지 못했어요.", "error");
+        }
+        sending = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "남기기";
+      });
+    })();
 
     window.addEventListener("hashchange", route);
     window.addEventListener("popstate", route);
