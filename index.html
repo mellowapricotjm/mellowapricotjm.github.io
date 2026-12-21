@@ -3617,8 +3617,8 @@
     }
 
     function openProjectViewer(p, idx) {
-      if (window.__maInteract) window.__maInteract("project");
       if (!p || !p.imgs.length) return;
+      if (window.__maInteract) window.__maInteract("project");
       closeLightbox();
       closeVideoViewer();
       pjViewerProject = p;
