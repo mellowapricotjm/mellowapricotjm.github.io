@@ -108,24 +108,27 @@
       padding: 20px 16px 0;
     }
 
-    /* Masthead */
-    .masthead {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 8px 2px 18px;
+    /* Masthead + top navigation (2 rows on mobile, one integrated row on desktop) */
+    .site-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "brand count"
+        "sub sub"
+        "tabs tabs";
+      align-items: baseline;
+      column-gap: 12px;
+      row-gap: 6px;
+      padding: 8px 2px 12px;
       border-bottom: 1px solid var(--line);
     }
 
-    .masthead-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .masthead {
+      display: contents;
     }
 
     .brand {
+      grid-area: brand;
       font-family: 'Bodoni Moda', 'Hahmlet', serif;
       font-size: clamp(28px, 5vw, 40px);
       font-weight: 600;
@@ -141,16 +144,23 @@
     }
 
     .count-badge {
+      grid-area: count;
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
       color: var(--ink-muted);
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .subtitle {
+      grid-area: sub;
       margin: 0;
       font-size: 14px;
       color: var(--ink-muted);
+    }
+
+    .site-head > .site-tabs {
+      grid-area: tabs;
     }
 
     /* Controls bar */
@@ -164,9 +174,14 @@
     .toolbar-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .toolbar-row > .search-box {
+      flex: 1 1 100%;
+      width: 100%;
     }
 
     .filters {
@@ -371,6 +386,8 @@
     .cal-sheet {
       width: 100%;
       max-width: 380px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
       background: var(--bg-elev);
       border: 1px solid var(--line);
       border-radius: 20px;
@@ -379,6 +396,14 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .cal-sheet-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
     }
 
     .cal-head {
@@ -413,6 +438,17 @@
       gap: 6px;
       flex-wrap: wrap;
       padding-top: 4px;
+    }
+
+    .cal-sheet .cal-jumps {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .cal-sheet .cal-jumps::-webkit-scrollbar {
+      display: none;
     }
 
     .cal-jump {
@@ -1182,15 +1218,143 @@
       padding: 2px 0 12px;
     }
 
+    .pv-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .pv-search-row {
       display: flex;
       align-items: center;
-      margin-bottom: 12px;
     }
 
     .pv-search-row .search-box {
       flex: 1 1 auto;
       width: 100%;
+    }
+
+    .pv-control-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      margin-bottom: 12px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .mode-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.97);
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      box-shadow: 0 3px 10px var(--accent-glow);
+    }
+
+    @media (hover: hover) {
+      .mode-tab:not(.active):hover {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+    }
+
+    .year-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .year-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .year-chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-muted);
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .year-chip:active {
+      transform: scale(0.97);
+    }
+
+    .year-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 3px 10px var(--accent-glow);
+    }
+
+    .year-chip-count {
+      font-family: 'Pretendard', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    @media (hover: hover) {
+      .year-chip:not(.active):hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
     }
 
     .pv-cal-card {
@@ -2094,24 +2258,98 @@
         padding: 0 18px 14px 150px;
       }
     }
+
+    /* Desktop: single integrated header row — brand/subtitle left, text tabs + divider + count right */
+    @media (min-width: 900px) {
+      .site-head {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "brand tabs count";
+        align-items: center;
+        column-gap: 24px;
+        padding: 18px 2px 18px;
+      }
+
+      .masthead {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        grid-area: brand;
+        padding: 0;
+        border: 0;
+      }
+
+      .brand {
+        grid-area: auto;
+        font-size: 34px;
+      }
+
+      .subtitle {
+        grid-area: auto;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .count-badge {
+        grid-area: count;
+        justify-self: end;
+        padding-left: 20px;
+        border-left: 1px solid var(--line);
+        line-height: 1.2;
+      }
+
+      .site-head > .site-tabs {
+        justify-self: end;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        gap: 4px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .site-head .site-tab {
+        min-height: 40px;
+        padding: 0 12px;
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font-size: 14.5px;
+        font-weight: 500;
+        box-shadow: none;
+      }
+
+      .site-head .site-tab.active {
+        background: transparent;
+        color: #E87A3D;
+        font-weight: 700;
+        box-shadow: none;
+      }
+
+      .site-head .site-tab:not(.active):hover {
+        background: transparent;
+        color: var(--accent);
+      }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="masthead">
-      <div class="masthead-top">
+    <div class="site-head" id="siteHead">
+      <header class="masthead">
         <h1 class="brand">mellow <span>apricot</span></h1>
-        <span class="count-badge" id="countBadge">245 PHOTOS</span>
-      </div>
-      <p class="subtitle">CRAVITY JUNGMO · 고화질 사진 아카이브</p>
-    </header>
-
-    <nav class="site-tabs" id="siteTabs" role="tablist" aria-label="사이트 메뉴">
-      <button class="site-tab active" type="button" role="tab" aria-selected="true" data-tab="high">고화질</button>
-      <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="previews">프리뷰</button>
-      <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="videos">영상</button>
-      <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="projects">프로젝트</button>
-    </nav>
+        <p class="subtitle">CRAVITY JUNGMO · 고화질 사진 아카이브</p>
+      </header>
+      <nav class="site-tabs" id="siteTabs" role="tablist" aria-label="사이트 메뉴">
+        <button class="site-tab active" type="button" role="tab" aria-selected="true" data-tab="high">고화질</button>
+        <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="previews">프리뷰</button>
+        <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="videos">영상</button>
+        <button class="site-tab" type="button" role="tab" aria-selected="false" data-tab="projects">프로젝트</button>
+      </nav>
+      <span class="count-badge" id="countBadge">245 PHOTOS</span>
+    </div>
 
     <div class="toolbar" id="toolbar">
       <div class="gallery-top" id="galleryTop" hidden>
@@ -2167,16 +2405,31 @@
     <section class="previews-view" id="previewsView" hidden aria-label="프리뷰 모아보기">
       <div class="pv-top">
         <button class="back-btn" id="pvBackBtn" type="button">← 연도 목록</button>
-        <span class="gallery-title" id="pvTitle">프리뷰 모아보기</span>
+        <span class="gallery-title" id="pvTitle">프리뷰</span>
       </div>
-      <div class="pv-search-row">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input class="search-input" id="pvSearchInput" type="search" placeholder="날짜(261213, 12.13) · 키워드 검색" aria-label="프리뷰 날짜나 키워드 검색" />
-          <button class="search-clear" id="pvSearchClear" type="button" aria-label="프리뷰 검색어 지우기">×</button>
+      <div class="pv-controls">
+        <div class="pv-search-row">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input class="search-input" id="pvSearchInput" type="search" placeholder="날짜(261213, 12.13) · 키워드 검색" aria-label="프리뷰 날짜나 키워드 검색" />
+            <button class="search-clear" id="pvSearchClear" type="button" aria-label="프리뷰 검색어 지우기">×</button>
+          </div>
+        </div>
+        <div class="pv-control-row">
+          <button class="date-btn" id="pvDatePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <span aria-hidden="true">📅</span>
+            <span id="pvDatePickerLabel">달력으로 날짜 선택</span>
+          </button>
+          <button class="date-reset" id="pvDateResetBtn" type="button">전체 보기</button>
         </div>
       </div>
-      <div class="filters pv-filters" id="pvCatFilters" role="tablist" aria-label="프리뷰 분류">
+      <div class="mode-tabs" id="pvModeTabs" role="tablist" aria-label="프리뷰 보기 방식">
+        <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="year">연도별</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="cat">행사별</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="all">전체 모아보기</button>
+      </div>
+      <div class="year-chips" id="pvYearChips" role="tablist" aria-label="연도 선택"></div>
+      <div class="filters pv-filters" id="pvCatFilters" role="tablist" aria-label="프리뷰 분류" hidden>
         <button class="pv-pill active" data-cat="all" data-label="전체" role="tab" aria-selected="true">전체</button>
         <button class="pv-pill" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
         <button class="pv-pill" data-cat="fansign" data-label="팬싸인회" role="tab" aria-selected="false">팬싸인회</button>
@@ -2185,68 +2438,60 @@
         <button class="pv-pill" data-cat="commute" data-label="출퇴" role="tab" aria-selected="false">출퇴</button>
         <button class="pv-pill" data-cat="etc" data-label="기타" role="tab" aria-selected="false">기타</button>
       </div>
-      <div class="pv-cal-card">
-        <div class="cal-head">
-          <div class="cal-selects">
-            <select class="cal-select" id="pvYearSelect" aria-label="연도 선택"></select>
-            <select class="cal-select" id="pvMonthSelect" aria-label="월 선택"></select>
-          </div>
-          <div class="cal-nav">
-            <button class="cal-nav-btn" id="pvPrevMonth" type="button" aria-label="이전 달">‹</button>
-            <button class="cal-nav-btn" id="pvNextMonth" type="button" aria-label="다음 달">›</button>
-          </div>
-        </div>
-        <div class="cal-weekdays" aria-hidden="true">
-          <div class="cal-wd">일</div>
-          <div class="cal-wd">월</div>
-          <div class="cal-wd">화</div>
-          <div class="cal-wd">수</div>
-          <div class="cal-wd">목</div>
-          <div class="cal-wd">금</div>
-          <div class="cal-wd">토</div>
-        </div>
-        <div class="cal-grid" id="pvCalGrid"></div>
-        <div class="cal-jumps" id="pvCalJumps" aria-label="프리뷰 있는 달 바로가기"></div>
-        <div class="pv-cal-actions">
-          <button class="pv-all-btn" id="pvAllBtn" type="button">전체 모아보기 <span id="pvAllCount"></span></button>
-          <button class="pv-date-clear" id="pvClearBtn" type="button">날짜 선택 해제</button>
-        </div>
-      </div>
-      <div class="pv-result-head" id="pvResultHead" hidden>
+      <div class="pv-result-head" id="pvResultHead">
         <h2 class="date-group-title" id="pvResultTitle"></h2>
         <span class="date-group-count" id="pvResultCount"></span>
       </div>
       <div class="date-groups" id="pvGallery"></div>
-      <div class="pv-hint" id="pvHint">달력에서 프리뷰가 올라온 날짜를 눌러 보거나,<br /><b>전체 모아보기</b>로 모든 프리뷰를 날짜순으로 볼 수 있어요.</div>
     </section>
 
     <section class="videos-view" id="videosView" hidden aria-label="영상">
       <div class="pv-top">
         <button class="back-btn" type="button" data-go-home>← 연도 목록</button>
-        <span class="gallery-title" id="vidTitle">영상 모아보기</span>
+        <span class="gallery-title" id="vidTitle">영상</span>
       </div>
       <p class="vid-lead">X <b>@Mellowapricot_9</b> 영상은 이곳에서 바로 재생하고 저장할 수 있고, YouTube <b>@mellowapricot</b> 영상은 썸네일을 누르면 유튜브로 이어져요.</p>
-      <div class="pv-search-row">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input class="search-input" id="vidSearchInput" type="search" placeholder="날짜(261212, 12.12) · 키워드 검색" aria-label="영상 날짜나 키워드 검색" />
-          <button class="search-clear" id="vidSearchClear" type="button" aria-label="영상 검색어 지우기">×</button>
+      <div class="pv-controls">
+        <div class="pv-search-row">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input class="search-input" id="vidSearchInput" type="search" placeholder="날짜(261212, 12.12) · 키워드 검색" aria-label="영상 날짜나 키워드 검색" />
+            <button class="search-clear" id="vidSearchClear" type="button" aria-label="영상 검색어 지우기">×</button>
+          </div>
+        </div>
+        <div class="pv-control-row">
+          <button class="date-btn" id="vidDatePickerBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <span aria-hidden="true">📅</span>
+            <span id="vidDatePickerLabel">달력으로 날짜 선택</span>
+          </button>
+          <button class="date-reset" id="vidDateResetBtn" type="button">전체 보기</button>
         </div>
       </div>
-      <div class="vid-filters" id="vidFilters" role="tablist" aria-label="영상 출처">
+      <div class="mode-tabs" id="vidModeTabs" role="tablist" aria-label="영상 보기 방식">
+        <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="year">연도별</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="cat">행사별</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="all">전체 모아보기</button>
+      </div>
+      <div class="year-chips" id="vidYearChips" role="tablist" aria-label="연도 선택"></div>
+      <div class="filters pv-filters" id="vidCatFilters" role="tablist" aria-label="영상 분류" hidden>
+        <button class="pv-pill active" data-cat="all" data-label="전체" role="tab" aria-selected="true">전체</button>
+        <button class="pv-pill" data-cat="stage" data-label="무대" role="tab" aria-selected="false">무대</button>
+        <button class="pv-pill" data-cat="fansign" data-label="팬싸인회" role="tab" aria-selected="false">팬싸인회</button>
+        <button class="pv-pill" data-cat="event" data-label="행사" role="tab" aria-selected="false">행사</button>
+        <button class="pv-pill" data-cat="airport" data-label="공항" role="tab" aria-selected="false">공항</button>
+        <button class="pv-pill" data-cat="commute" data-label="출퇴" role="tab" aria-selected="false">출퇴</button>
+        <button class="pv-pill" data-cat="etc" data-label="기타" role="tab" aria-selected="false">기타</button>
+      </div>
+      <div class="filters vid-filters" id="vidFilters" role="tablist" aria-label="영상 출처">
         <button class="vid-pill active" type="button" role="tab" aria-selected="true" data-src="all">전체 <span class="vid-pill-count" id="vidCountAll"></span></button>
         <button class="vid-pill" type="button" role="tab" aria-selected="false" data-src="x">X <span class="vid-pill-count" id="vidCountX"></span></button>
         <button class="vid-pill" type="button" role="tab" aria-selected="false" data-src="yt">YouTube <span class="vid-pill-count" id="vidCountYt"></span></button>
       </div>
       <div class="pv-result-head" id="vidResultHead">
         <h2 class="date-group-title" id="vidResultTitle">전체 영상</h2>
-        <div class="date-head-side">
-          <button class="date-clear-btn" id="vidDateClear" type="button" hidden>전체 영상 보기</button>
-          <span class="date-group-count" id="vidResultCount"></span>
-        </div>
+        <span class="date-group-count" id="vidResultCount"></span>
       </div>
       <div class="date-groups" id="vidGallery"></div>
-      <div class="pv-hint" id="vidHint" hidden></div>
     </section>
 
     <section class="projects-view" id="projectsView" hidden aria-label="프로젝트">
@@ -2280,6 +2525,7 @@
 
   <div class="cal-backdrop" id="calBackdrop" role="dialog" aria-modal="true" aria-label="날짜 선택 달력">
     <div class="cal-sheet">
+      <p class="cal-sheet-title" id="calSheetTitle">날짜 선택</p>
       <div class="cal-head">
         <div class="cal-selects">
           <select class="cal-select" id="calYearSelect" aria-label="연도 선택"></select>
@@ -2631,6 +2877,7 @@
     const datePickerLabel = document.getElementById("datePickerLabel");
     const dateResetBtn = document.getElementById("dateResetBtn");
     const calBackdrop = document.getElementById("calBackdrop");
+    const calSheetTitle = document.getElementById("calSheetTitle");
     const calYearSelect = document.getElementById("calYearSelect");
     const calMonthSelect = document.getElementById("calMonthSelect");
     const calPrevMonth = document.getElementById("calPrevMonth");
@@ -2670,39 +2917,40 @@
     const videosView = document.getElementById("videosView");
     const projectsView = document.getElementById("projectsView");
     const pvBackBtn = document.getElementById("pvBackBtn");
-    const pvYearSelect = document.getElementById("pvYearSelect");
-    const pvMonthSelect = document.getElementById("pvMonthSelect");
-    const pvPrevMonth = document.getElementById("pvPrevMonth");
-    const pvNextMonth = document.getElementById("pvNextMonth");
-    const pvCalGrid = document.getElementById("pvCalGrid");
-    const pvCalJumps = document.getElementById("pvCalJumps");
-    const pvAllBtn = document.getElementById("pvAllBtn");
-    const pvAllCount = document.getElementById("pvAllCount");
-    const pvClearBtn = document.getElementById("pvClearBtn");
+    const pvDatePickerBtn = document.getElementById("pvDatePickerBtn");
+    const pvDatePickerLabel = document.getElementById("pvDatePickerLabel");
+    const pvDateResetBtn = document.getElementById("pvDateResetBtn");
+    const pvModeTabs = document.querySelectorAll("#pvModeTabs .mode-tab");
+    const pvYearChips = document.getElementById("pvYearChips");
+    const pvCatFilters = document.getElementById("pvCatFilters");
     const pvResultHead = document.getElementById("pvResultHead");
     const pvResultTitle = document.getElementById("pvResultTitle");
     const pvResultCount = document.getElementById("pvResultCount");
     const pvGallery = document.getElementById("pvGallery");
-    const pvHint = document.getElementById("pvHint");
     const pvSearchInput = document.getElementById("pvSearchInput");
     const pvSearchClear = document.getElementById("pvSearchClear");
     const vidTitle = document.getElementById("vidTitle");
     const vidSearchInput = document.getElementById("vidSearchInput");
     const vidSearchClear = document.getElementById("vidSearchClear");
-    const vidFilterBtns = document.querySelectorAll(".vid-pill");
+    const vidDatePickerBtn = document.getElementById("vidDatePickerBtn");
+    const vidDatePickerLabel = document.getElementById("vidDatePickerLabel");
+    const vidDateResetBtn = document.getElementById("vidDateResetBtn");
+    const vidModeTabs = document.querySelectorAll("#vidModeTabs .mode-tab");
+    const vidYearChips = document.getElementById("vidYearChips");
+    const vidCatFilters = document.getElementById("vidCatFilters");
+    const vidCatPills = document.querySelectorAll("#vidCatFilters .pv-pill[data-cat]");
+    const vidFilterBtns = document.querySelectorAll("#vidFilters .vid-pill[data-src]");
     const vidCountAll = document.getElementById("vidCountAll");
     const vidCountX = document.getElementById("vidCountX");
     const vidCountYt = document.getElementById("vidCountYt");
     const vidResultTitle = document.getElementById("vidResultTitle");
     const vidResultCount = document.getElementById("vidResultCount");
     const vidGallery = document.getElementById("vidGallery");
-    const vidHint = document.getElementById("vidHint");
-    const vidDateClear = document.getElementById("vidDateClear");
 
     const pjTitle = document.getElementById("pjTitle");
     const pjSearchInput = document.getElementById("pjSearchInput");
     const pjSearchClear = document.getElementById("pjSearchClear");
-    const pjFilterBtns = document.querySelectorAll(".vid-pill[data-cat]");
+    const pjFilterBtns = document.querySelectorAll("#pjFilters .vid-pill[data-cat]");
     const pjCountAll = document.getElementById("pjCountAll");
     const pjCountBirthday = document.getElementById("pjCountBirthday");
     const pjCountCheering = document.getElementById("pjCountCheering");
@@ -2764,6 +3012,38 @@
     const X_VIDEOS = [{"id":"2131613813095227798","g":"2026-12-06","p":"2026-12-12","ts":"2026-12-12T04:55:11Z","t":"261206 뒷북 정말 ㅈㅅ합니다","u":"https://x.com/Mellowapricot_9/status/2131613813095227798","f":"2131613813095227798.mp4","s":11,"w":2160,"h":2880},{"id":"2131603042911019159","g":"2026-12-11","p":"2026-12-12","ts":"2026-12-12T04:12:23Z","t":"261211 청순모 조음","u":"https://x.com/Mellowapricot_9/status/2131603042911019159","f":"2131603042911019159.mp4","s":6,"w":2160,"h":2880},{"id":"2131602670653997308","g":"2026-12-11","p":"2026-12-12","ts":"2026-12-12T04:10:54Z","t":"261211","u":"https://x.com/Mellowapricot_9/status/2131602670653997308","f":"2131602670653997308.mp4","s":2,"w":2160,"h":2880},{"id":"2131574269478121570","g":"2026-12-11","p":"2026-12-12","ts":"2026-12-12T02:18:03Z","t":"261211 입력한것 : 냥냥펀치하는 척 볼찌빵 출력한것 : 기냥 기여운 냥모","u":"https://x.com/Mellowapricot_9/status/2131574269478121570","f":"2131574269478121570.mp4","s":3,"w":2160,"h":2160},{"id":"2111440960056140090","g":"2026-10-17","p":"2026-10-17","ts":"2026-10-17T12:55:28Z","t":"261017 벨루가타임~","u":"https://x.com/Mellowapricot_9/status/2111440960056140090","f":"2111440960056140090.mp4","s":6,"w":2160,"h":2880},{"id":"2110993035412861418","g":"2026-10-16","p":"2026-10-16","ts":"2026-10-16T07:15:34Z","t":"261016","u":"https://x.com/Mellowapricot_9/status/2110993035412861418","f":"2110993035412861418.mp4","s":5,"w":2160,"h":2880},{"id":"2109588237669044300","g":"2026-10-10","p":"2026-10-12","ts":"2026-10-12T10:13:24Z","t":"261010 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ","u":"https://x.com/Mellowapricot_9/status/2109588237669044300","f":"2109588237669044300.mp4","s":27,"w":2160,"h":2160},{"id":"2109587912434344422","g":"2026-10-10","p":"2026-10-12","ts":"2026-10-12T10:12:07Z","t":"261010 보핍보핍🐱","u":"https://x.com/Mellowapricot_9/status/2109587912434344422","f":"2109587912434344422.mp4","s":11,"w":2160,"h":3840},{"id":"2107255532641976756","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T23:44:04Z","t":"261005 오물오물럽미","u":"https://x.com/Mellowapricot_9/status/2107255532641976756","f":"2107255532641976756.mp4","s":85,"w":2160,"h":2160},{"id":"2107180170637656460","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T18:44:36Z","t":"261005 라우더","u":"https://x.com/Mellowapricot_9/status/2107180170637656460","f":"2107180170637656460.mp4","s":173,"w":2160,"h":2880},{"id":"2107178353350570041","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T18:37:23Z","t":"261005 애교개낌","u":"https://x.com/Mellowapricot_9/status/2107178353350570041","f":"2107178353350570041.mp4","s":2,"w":2160,"h":2880},{"id":"2107176284375970156","g":"2026-10-05","p":"2026-10-06","ts":"2026-10-05T18:29:10Z","t":"261005","u":"https://x.com/Mellowapricot_9/status/2107176284375970156","f":"2107176284375970156.mp4","s":7,"w":2160,"h":2160},{"id":"2106150447908327792","g":"2026-10-02","p":"2026-10-03","ts":"2026-10-02T22:32:51Z","t":"261002 louder","u":"https://x.com/Mellowapricot_9/status/2106150447908327792","f":"2106150447908327792.mp4","s":184,"w":2160,"h":2160},{"id":"2097270817201742223","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T10:28:22Z","t":"260907 명탐정 구난 (마지막에 귀빨개진거 보실분 ㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/2097270817201742223","f":"2097270817201742223.mp4","s":69,"w":2160,"h":3840},{"id":"2097264018113380412","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T10:01:21Z","t":"260907 핀뱃지도난사건","u":"https://x.com/Mellowapricot_9/status/2097264018113380412","f":"2097264018113380412.mp4","s":13,"w":2160,"h":2160},{"id":"2097262676082909540","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T09:56:01Z","t":"260907 크크루 교환 구함돠 님 : 랑모 저 : 울피","u":"https://x.com/Mellowapricot_9/status/2097262676082909540","f":"2097262676082909540.mp4","s":36,"w":2160,"h":2160},{"id":"2097261228204896350","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T09:50:16Z","t":"260907 그래서 범인 누구래","u":"https://x.com/Mellowapricot_9/status/2097261228204896350","f":"2097261228204896350.mp4","s":17,"w":2160,"h":2160},{"id":"2097260915523461431","g":"2026-09-07","p":"2026-09-08","ts":"2026-09-08T09:49:02Z","t":"260907 크.꾸","u":"https://x.com/Mellowapricot_9/status/2097260915523461431","f":"2097260915523461431.mp4","s":36,"w":2160,"h":3840},{"id":"2096249463920877884","g":"2026-09-05","p":"2026-09-05","ts":"2026-09-05T14:49:53Z","t":"260905 호응 유도~","u":"https://x.com/Mellowapricot_9/status/2096249463920877884","f":"2096249463920877884.mp4","s":14,"w":2160,"h":2160},{"id":"2096248999946964996","g":"2026-09-05","p":"2026-09-05","ts":"2026-09-05T14:48:02Z","t":"260905 모짱이 짱신남","u":"https://x.com/Mellowapricot_9/status/2096248999946964996","f":"2096248999946964996.mp4","s":43,"w":2160,"h":2160},{"id":"2078405415768051908","g":"2026-07-18","p":"2026-07-18","ts":"2026-07-18T09:04:00Z","t":"260718 재채기플러팅🤤","u":"https://x.com/Mellowapricot_9/status/2078405415768051908","f":"2078405415768051908.mp4","s":3,"w":1080,"h":1080},{"id":"2071197979235512824","g":"2026-06-28","p":"2026-06-28","ts":"2026-06-28T11:44:13Z","t":"260628 아 제발 그만귀여워ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ","u":"https://x.com/Mellowapricot_9/status/2071197979235512824","f":"2071197979235512824.mp4","s":6,"w":720,"h":720},{"id":"2071196302449291328","g":"2026-06-28","p":"2026-06-28","ts":"2026-06-28T11:37:34Z","t":"260628 무야~호~","u":"https://x.com/Mellowapricot_9/status/2071196302449291328","f":"2071196302449291328.mp4","s":6,"w":1080,"h":1080},{"id":"2050903064887079340","g":"2026-05-03","p":"2026-05-03","ts":"2026-05-03T11:39:29Z","t":"260503 청순모","u":"https://x.com/Mellowapricot_9/status/2050903064887079340","f":"2050903064887079340.mp4","s":11,"w":1080,"h":1440},{"id":"2049499596829962507","g":"2026-04-29","p":"2026-04-29","ts":"2026-04-29T14:42:36Z","t":"260429 하트건에서 나온 하트들에 러비티 메세지 써있는거알고 날리면 안된다구 주섬주섬 계속 줍는거 너무 착둥이임🥹","u":"https://x.com/Mellowapricot_9/status/2049499596829962507","f":"2049499596829962507.mp4","s":36,"w":1080,"h":1440},{"id":"2029454180218486968","g":"2026-03-05","p":"2026-03-05","ts":"2026-03-05T07:09:16Z","t":"260305","u":"https://x.com/Mellowapricot_9/status/2029454180218486968","f":"2029454180218486968.mp4","s":40,"w":2160,"h":3840},{"id":"2029452255251022078","g":"2026-03-05","p":"2026-03-05","ts":"2026-03-05T07:01:37Z","t":"260305 나무챌린지ㅋㅋ","u":"https://x.com/Mellowapricot_9/status/2029452255251022078","f":"2029452255251022078.mp4","s":28,"w":1080,"h":1920},{"id":"2005176675060068446","g":"2025-12-28","p":"2025-12-28","ts":"2025-12-28T07:19:08Z","t":"251228 암낫큣애니모어💖","u":"https://x.com/Mellowapricot_9/status/2005176675060068446","f":"2005176675060068446.mp4","s":25,"w":1080,"h":1080},{"id":"2004887989634347407","g":"2025-12-27","p":"2025-12-27","ts":"2025-12-27T12:12:00Z","t":"251227 맛깔나게 추는 고양이들🐱 (근데 이제 쪼끔 고장남)","u":"https://x.com/Mellowapricot_9/status/2004887989634347407","f":"2004887989634347407.mp4","s":17,"w":1080,"h":1080},{"id":"2000188028980244660","g":"2025-12-14","p":"2025-12-14","ts":"2025-12-14T12:56:02Z","t":"251214 화이트보면 아직도 심장뛰는 사람 나야... 근데 이제 4년지남 이슈로 뒤에 안무는 까먹었대요(ㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/2000188028980244660","f":"2000188028980244660.mp4","s":8,"w":1080,"h":1080},{"id":"2000186232979255799","g":"2025-12-14","p":"2025-12-14","ts":"2025-12-14T12:48:54Z","t":"251214 잼민만두","u":"https://x.com/Mellowapricot_9/status/2000186232979255799","f":"2000186232979255799.mp4","s":38,"w":1440,"h":1080},{"id":"1998358653422964839","g":"2025-12-07","p":"2025-12-09","ts":"2025-12-09T11:46:45Z","t":"251207 돈까스즈 착한점 : 버기카타고 가다가 갑자기 마주쳐도 인사해줌","u":"https://x.com/Mellowapricot_9/status/1998358653422964839","f":"1998358653422964839.mp4","s":8,"w":1080,"h":1080},{"id":"1998358419724775521","g":"2025-12-07","p":"2025-12-09","ts":"2025-12-09T11:45:49Z","t":"251207 자연광 냥모(=^˘﹏˘^=)ฅ","u":"https://x.com/Mellowapricot_9/status/1998358419724775521","f":"1998358419724775521.mp4","s":37,"w":2160,"h":2160},{"id":"1998023450045317378","g":"2025-12-06","p":"2025-12-08","ts":"2025-12-08T13:34:46Z","t":"251206 우리 정모 완죤 신남🎶","u":"https://x.com/Mellowapricot_9/status/1998023450045317378","f":"1998023450045317378.mp4","s":90,"w":2160,"h":2160},{"id":"1998019687347810455","g":"2025-12-06","p":"2025-12-08","ts":"2025-12-08T13:19:49Z","t":"251206 세림이형 따라하기 💓","u":"https://x.com/Mellowapricot_9/status/1998019687347810455","f":"1998019687347810455.mp4","s":12,"w":2160,"h":2160},{"id":"1998019338201383360","g":"2025-12-06","p":"2025-12-08","ts":"2025-12-08T13:18:26Z","t":"251206 수상소감 경청 중 ㅋㅋ","u":"https://x.com/Mellowapricot_9/status/1998019338201383360","f":"1998019338201383360.mp4","s":17,"w":1080,"h":1080},{"id":"1991860120884744314","g":"2025-11-21","p":"2025-11-21","ts":"2025-11-21T13:23:54Z","t":"251121 모파게티~🍝","u":"https://x.com/Mellowapricot_9/status/1991860120884744314","f":"1991860120884744314.mp4","s":9,"w":1080,"h":1080},{"id":"1991741446307869067","g":"2025-11-21","p":"2025-11-21","ts":"2025-11-21T05:32:20Z","t":"251121 SHEESH~(ㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/1991741446307869067","f":"1991741446307869067.mp4","s":26,"w":1080,"h":1920},{"id":"1971512367197610156","g":"2025-09-26","p":"2025-09-26","ts":"2025-09-26T09:49:11Z","t":"250926 흔들림 ㅈㅅ..ㅠㅠ","u":"https://x.com/Mellowapricot_9/status/1971512367197610156","f":"1971512367197610156.mp4","s":97,"w":1080,"h":1080},{"id":"1959080035547066461","g":"2025-08-22","p":"2025-08-23","ts":"2025-08-23T02:27:33Z","t":"250822 ☔️","u":"https://x.com/Mellowapricot_9/status/1959080035547066461","f":"1959080035547066461.mp4","s":5,"w":1080,"h":1080},{"id":"1957053754777505819","g":"2025-08-17","p":"2025-08-17","ts":"2025-08-17T12:15:50Z","t":"250817 팬싸장1열 스위시","u":"https://x.com/Mellowapricot_9/status/1957053754777505819","f":"1957053754777505819.mp4","s":154,"w":1080,"h":1920},{"id":"1957022376199417980","g":"2025-08-17","p":"2025-08-17","ts":"2025-08-17T10:11:08Z","t":"250817 すきすきすき❤️","u":"https://x.com/Mellowapricot_9/status/1957022376199417980","f":"1957022376199417980.mp4","s":13,"w":720,"h":720},{"id":"1909624393606873299","g":"2025-04-08","p":"2025-04-09","ts":"2025-04-08T15:08:29Z","t":"250408","u":"https://x.com/Mellowapricot_9/status/1909624393606873299","f":"1909624393606873299.mp4","s":49,"w":1080,"h":1080},{"id":"1845079923393954081","g":"2024-10-12","p":"2024-10-12","ts":"2024-10-12T12:31:48Z","t":"241012 천사가 노래를 부름.....","u":"https://x.com/Mellowapricot_9/status/1845079923393954081","f":"1845079923393954081.mp4","s":167,"w":720,"h":720},{"id":"1840792792798544346","g":"2024-09-28","p":"2024-10-01","ts":"2024-09-30T16:36:16Z","t":"240928-29 BEYOND YOUR MEMORIES FANCON '고래 Dive into you' Jungmo focus multi cam 🎥https://youtu.be/JAgQQ140kk0","u":"https://x.com/Mellowapricot_9/status/1840792792798544346","f":"1840792792798544346.mp4","s":76,"w":1920,"h":1080},{"id":"1840540117716627474","g":"2024-09-28","p":"2024-09-30","ts":"2024-09-29T23:52:14Z","t":"240928-29 BEYOND YOUR MEMORIES FANCON 'Jopping' Jungmo focus multi cam 🎥https://youtu.be/fXR0NR0jFs4","u":"https://x.com/Mellowapricot_9/status/1840540117716627474","f":"1840540117716627474.mp4","s":149,"w":1920,"h":1080},{"id":"1840345587960643942","g":"2024-09-29","p":"2024-09-29","ts":"2024-09-29T10:59:14Z","t":"240929 시카노코 냥모 🐱","u":"https://x.com/Mellowapricot_9/status/1840345587960643942","f":"1840345587960643942.mp4","s":24,"w":1080,"h":1080},{"id":"1831212218874241299","g":"2024-09-04","p":"2024-09-04","ts":"2024-09-04T06:06:29Z","t":"240904 로투킹 커피차 츄러스 한 입 하실래염???","u":"https://x.com/Mellowapricot_9/status/1831212218874241299","f":"1831212218874241299.mp4","s":10,"w":1080,"h":1080},{"id":"1777336536276795462","g":"2024-04-06","p":"2024-04-08","ts":"2024-04-08T14:03:46Z","t":"240406-07 LUVITY GAME FANCON '파이팅해야지' Jungmo focus multi cam 🎥https://youtu.be/3yDqxDknwIA","u":"https://x.com/Mellowapricot_9/status/1777336536276795462","f":"1777336536276795462.mp4","s":206,"w":3840,"h":2160},{"id":"1739638661388575019","g":"2023-12-25","p":"2023-12-26","ts":"2023-12-26T13:25:52Z","t":"231225 가요대전 'Groovy 그루비(Christmas ver.)' Jungmo focus cam 🎥https://youtu.be/AiuBYQsRfec","u":"https://x.com/Mellowapricot_9/status/1739638661388575019","f":"1739638661388575019.mp4","s":190,"w":1920,"h":1080},{"id":"1735688408184520974","g":"2023-12-15","p":"2023-12-16","ts":"2023-12-15T15:48:58Z","t":"231215 Megaphone📣","u":"https://x.com/Mellowapricot_9/status/1735688408184520974","f":"1735688408184520974.mp4","s":181,"w":1080,"h":1080},{"id":"1658727484932898816","g":"2023-05-13","p":"2023-05-17","ts":"2023-05-17T06:53:44Z","t":"230513-14 MASTERPIECE CONCERT '플라이 fly' Jungmo focus multi cam [4k] 🎥 https://youtu.be/2mwW6lgM5ms","u":"https://x.com/Mellowapricot_9/status/1658727484932898816","f":"1658727484932898816.mp4","s":140,"w":1280,"h":720},{"id":"1657752529176756225","g":"2023-05-14","p":"2023-05-14","ts":"2023-05-14T14:19:37Z","t":"📽 230514 온다 새로운 중독이","u":"https://x.com/Mellowapricot_9/status/1657752529176756225","f":"1657752529176756225.mp4","s":64,"w":1280,"h":720},{"id":"1657748107529191428","g":"2023-05-14","p":"2023-05-14","ts":"2023-05-14T14:02:02Z","t":"📽 230514 겜블러모","u":"https://x.com/Mellowapricot_9/status/1657748107529191428","f":"1657748107529191428.mp4","s":26,"w":1280,"h":720},{"id":"1657747248523116544","g":"2023-05-14","p":"2023-05-14","ts":"2023-05-14T13:58:38Z","t":"📽 230514 나 동까스즈 좋 아 하 나 봐","u":"https://x.com/Mellowapricot_9/status/1657747248523116544","f":"1657747248523116544.mp4","s":20,"w":1280,"h":720},{"id":"1657393383579750400","g":"2023-05-13","p":"2023-05-13","ts":"2023-05-13T14:32:30Z","t":"📽 230513 키우시는 강아지가 참 귀엽네요","u":"https://x.com/Mellowapricot_9/status/1657393383579750400","f":"1657393383579750400.mp4","s":44,"w":1280,"h":720},{"id":"1657388960568737793","g":"2023-05-13","p":"2023-05-13","ts":"2023-05-13T14:14:55Z","t":"📽 230513 얘들아(0명) 플라이하자🥸","u":"https://x.com/Mellowapricot_9/status/1657388960568737793","f":"1657388960568737793.mp4","s":55,"w":1280,"h":720},{"id":"1657387980020150272","g":"2023-05-13","p":"2023-05-13","ts":"2023-05-13T14:11:01Z","t":"📽 230513 플라이✈️하나로 증명 가능한 티켓값 일억오천사백만원의 가치","u":"https://x.com/Mellowapricot_9/status/1657387980020150272","f":"1657387980020150272.mp4","s":32,"w":1280,"h":720},{"id":"1639604087498080258","g":"2023-03-25","p":"2023-03-25","ts":"2023-03-25T12:24:11Z","t":"230325 팬싸인회 누나~(흐물) 내일바여~(흐물)","u":"https://x.com/Mellowapricot_9/status/1639604087498080258","f":"1639604087498080258.mp4","s":5,"w":1280,"h":720},{"id":"1636062164132958208","g":"2023-03-15","p":"2023-03-16","ts":"2023-03-15T17:49:51Z","t":"230315 아이돌라디오 잘생긴정모+귀여운정모+바부정모(31초)","u":"https://x.com/Mellowapricot_9/status/1636062164132958208","f":"1636062164132958208.mp4","s":41,"w":720,"h":720},{"id":"1636048232743854082","g":"2023-03-15","p":"2023-03-16","ts":"2023-03-15T16:54:29Z","t":"230315 아이돌라디오 잼민아!!!!!","u":"https://x.com/Mellowapricot_9/status/1636048232743854082","f":"1636048232743854082.mp4","s":8,"w":720,"h":720},{"id":"1634504576291446784","g":"2023-03-11","p":"2023-03-11","ts":"2023-03-11T10:40:33Z","t":"`·. - 테디베어 - 들어보세요 00:00 ─── 🎀 ─── 02:05","u":"https://x.com/Mellowapricot_9/status/1634504576291446784","f":"1634504576291446784.mp4","s":25,"w":720,"h":720},{"id":"1627319360514822144","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:49:04Z","t":"230219 팬콘 엔딩멘트 정모 (2/2)","u":"https://x.com/Mellowapricot_9/status/1627319360514822144","f":"1627319360514822144.mp4","s":125,"w":1920,"h":1080},{"id":"1627319348275851265","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:49:01Z","t":"230219 팬콘 엔딩멘트 정모 (1/2)","u":"https://x.com/Mellowapricot_9/status/1627319348275851265","f":"1627319348275851265.mp4","s":77,"w":1920,"h":1080},{"id":"1627313243063730179","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:24:45Z","t":"230219 팬콘 빵빵준 비선실세","u":"https://x.com/Mellowapricot_9/status/1627313243063730179","f":"1627313243063730179.mp4","s":26,"w":1920,"h":1080},{"id":"1627311183605952513","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:16:34Z","t":"230219 팬콘 편지 보고 눈물 참고 객석 보고🥺","u":"https://x.com/Mellowapricot_9/status/1627311183605952513","f":"1627311183605952513.mp4","s":51,"w":1920,"h":1080},{"id":"1627308415923142657","g":"2023-02-19","p":"2023-02-19","ts":"2023-02-19T14:05:34Z","t":"230219 팬콘 내나이 마흔다섯여섯 냥집사의 꿈을 갖다","u":"https://x.com/Mellowapricot_9/status/1627308415923142657","f":"1627308415923142657.mp4","s":35,"w":1920,"h":1080},{"id":"1626963835818221568","g":"2023-02-18","p":"2023-02-19","ts":"2023-02-18T15:16:20Z","t":"230218 팬콘 러비티들 목소리 들으려고 인이어 빼는 벨루가 어때","u":"https://x.com/Mellowapricot_9/status/1626963835818221568","f":"1626963835818221568.mp4","s":34,"w":1920,"h":1080},{"id":"1626956676627849218","g":"2023-02-18","p":"2023-02-18","ts":"2023-02-18T14:47:53Z","t":"230218 팬콘 뽀삐뽀삐 (*･ω･*) 뽀삐뽀삐","u":"https://x.com/Mellowapricot_9/status/1626956676627849218","f":"1626956676627849218.mp4","s":24,"w":1920,"h":1080},{"id":"1607758977328361473","g":"2022-12-24","p":"2022-12-28","ts":"2022-12-27T15:23:05Z","t":"221224 가요대전 '파티락 Party rock' Jungmo focus cam 🎥 https://youtu.be/UIV3REkUCHw","u":"https://x.com/Mellowapricot_9/status/1607758977328361473","f":"1607758977328361473.mp4","s":140,"w":1280,"h":720},{"id":"1607035976626626563","g":"2022-12-24","p":"2022-12-26","ts":"2022-12-25T15:30:08Z","t":"221224 가요대전 'Hype boy & Groove back' Jungmo focus cam 🎥 Hype boy https://youtu.be/XdukVzoAn2U 🎥 Groove back https://youtube.com/shorts/2W73makTY6E?feature=share","u":"https://x.com/Mellowapricot_9/status/1607035976626626563","f":"1607035976626626563.mp4","s":46,"w":1280,"h":676},{"id":"1581506608051654657","g":"2022-10-15","p":"2022-10-16","ts":"2022-10-16T04:45:32Z","t":"221015 마뮤테 해피벨루가🐋🐬","u":"https://x.com/Mellowapricot_9/status/1581506608051654657","f":"1581506608051654657.mp4","s":6,"w":720,"h":1280},{"id":"1548687970948919296","g":"2022-07-17","p":"2022-07-18","ts":"2022-07-17T15:16:00Z","t":"220717 시즌썸머콘 정모가 소개하는 여름 추천곡🎵 바다 여름안에서 러빙유 그리고 클라우드 나인...♥ 🎥 https://youtu.be/3eCAfU7CLE4","u":"https://x.com/Mellowapricot_9/status/1548687970948919296","f":"1548687970948919296.mp4","s":101,"w":1920,"h":1080},{"id":"1548665761979256832","g":"2022-07-17","p":"2022-07-17","ts":"2022-07-17T13:47:45Z","t":"220717 시즌 썸머콘 🎥비비드 Vivid","u":"https://x.com/Mellowapricot_9/status/1548665761979256832","f":"1548665761979256832.mp4","s":34,"w":1920,"h":1080},{"id":"1543955939333513216","g":"2022-07-03","p":"2022-07-04","ts":"2022-07-04T13:52:35Z","t":"220703 UNICON '비비드 vivid' Jungmo focus cam [4k] 🎥 https://youtu.be/pPjnLQhHwCo","u":"https://x.com/Mellowapricot_9/status/1543955939333513216","f":"1543955939333513216.mp4","s":135,"w":1920,"h":1080},{"id":"1517150773280272390","g":"2022-04-02","p":"2022-04-21","ts":"2022-04-21T14:38:26Z","t":"220402-03 CENTER OF GRAVITY 'Believer' Jungmo focus cam 🎥 https://youtu.be/BZjgITZWjNw","u":"https://x.com/Mellowapricot_9/status/1517150773280272390","f":"1517150773280272390.mp4","s":114,"w":1920,"h":1080},{"id":"1516800733802221571","g":"2022-04-02","p":"2022-04-21","ts":"2022-04-20T15:27:30Z","t":"220402-03 CENTER OF GRAVITY '좋아하나봐' Jungmo focus cam 🎥 https://youtu.be/EOeRHb2jWRg","u":"https://x.com/Mellowapricot_9/status/1516800733802221571","f":"1516800733802221571.mp4","s":77,"w":1920,"h":1080},{"id":"1516441544639021056","g":"2022-04-02","p":"2022-04-20","ts":"2022-04-19T15:40:00Z","t":"220402-03 CENTER OF GRAVITY 'Divin' Jungmo focus cam 🎥 https://youtu.be/IudYRZDKp_w","u":"https://x.com/Mellowapricot_9/status/1516441544639021056","f":"1516441544639021056.mp4","s":89,"w":1280,"h":720},{"id":"1510615707091804161","g":"2022-04-03","p":"2022-04-03","ts":"2022-04-03T13:50:25Z","t":"220403 콘서트는 끝이 났지만 우리는 계속 함께일거니까💗","u":"https://x.com/Mellowapricot_9/status/1510615707091804161","f":"1510615707091804161.mp4","s":36,"w":1920,"h":1080},{"id":"1510613982146555914","g":"2022-04-03","p":"2022-04-03","ts":"2022-04-03T13:43:33Z","t":"220403 Divin'🌊","u":"https://x.com/Mellowapricot_9/status/1510613982146555914","f":"1510613982146555914.mp4","s":27,"w":1920,"h":1080},{"id":"1510613686901088257","g":"2022-04-03","p":"2022-04-03","ts":"2022-04-03T13:42:23Z","t":"220403 좋아하나봐💗","u":"https://x.com/Mellowapricot_9/status/1510613686901088257","f":"1510613686901088257.mp4","s":20,"w":1920,"h":1080},{"id":"1508340634561966081","g":"2022-03-28","p":"2022-03-28","ts":"2022-03-28T07:10:05Z","t":"220328 마뮤테 영통 정모 주먹 안 작고 강력하다고 주먹 보여주는데 너무 짝음🤣🤣","u":"https://x.com/Mellowapricot_9/status/1508340634561966081","f":"1508340634561966081.mp4","s":5,"w":720,"h":1280},{"id":"1482689203129688065","g":"2022-01-15","p":"2022-01-16","ts":"2022-01-16T12:20:27Z","t":"220115 케이팝클릭 'Celebrate' Jungmo focus cam 🎥 https://youtu.be/GyUxS7neuSg","u":"https://x.com/Mellowapricot_9/status/1482689203129688065","f":"1482689203129688065.mp4","s":124,"w":1280,"h":720},{"id":"1463841738213134344","g":"2021-11-07","p":"2021-11-25","ts":"2021-11-25T12:07:21Z","t":"211107 'VENI VIDI VICI' fansign event Jungmo focus cam Full🎥 https://youtu.be/WLDek9YkyZU","u":"https://x.com/Mellowapricot_9/status/1463841738213134344","f":"1463841738213134344.mp4","s":114,"w":1920,"h":1080},{"id":"1463028082550341633","g":"2021-11-21","p":"2021-11-23","ts":"2021-11-23T06:14:11Z","t":"211121 C-DELIVERY 'Sunrise' Jungmo focus cam 4K full🎥 https://youtu.be/H7lh3WqRcQM","u":"https://x.com/Mellowapricot_9/status/1463028082550341633","f":"1463028082550341633.mp4","s":133,"w":1920,"h":1080},{"id":"1462723169542832129","g":"2021-11-21","p":"2021-11-22","ts":"2021-11-22T10:02:34Z","t":"211121 C-DELIVERY 'give me your love' Jungmo focus cam 4K full 🎥 https://youtu.be/FDPZeFpu4eI","u":"https://x.com/Mellowapricot_9/status/1462723169542832129","f":"1462723169542832129.mp4","s":129,"w":1920,"h":1080},{"id":"1462717858383732736","g":"2021-11-20","p":"2021-11-22","ts":"2021-11-22T09:41:28Z","t":"211120 C-DELIVERY '고고 gogo' Jungmo focus cam 🎥 https://youtu.be/VlhAPvXMT9c","u":"https://x.com/Mellowapricot_9/status/1462717858383732736","f":"1462717858383732736.mp4","s":131,"w":1920,"h":1080},{"id":"1462432887668555778","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:49:05Z","t":"211121 (원진이가 머리에 꽃잎 올려놓은것도 못알아챈) 바보가 (구정모 슬로건 거꾸로 들고있던) 바보에게","u":"https://x.com/Mellowapricot_9/status/1462432887668555778","f":"1462432887668555778.mp4","s":19,"w":1920,"h":1080},{"id":"1462425003962474496","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:17:46Z","t":"211121 먹깨비에 진심인 정모","u":"https://x.com/Mellowapricot_9/status/1462425003962474496","f":"1462425003962474496.mp4","s":10,"w":1920,"h":1080},{"id":"1462424824060338182","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:17:03Z","t":"211121 마.피.삼 (마침내 피할수 없는 삼행시라는 뜻)","u":"https://x.com/Mellowapricot_9/status/1462424824060338182","f":"1462424824060338182.mp4","s":80,"w":1920,"h":1080},{"id":"1462424457587220486","g":"2021-11-21","p":"2021-11-21","ts":"2021-11-21T14:15:35Z","t":"211121 정모 엔딩멘트 정모: 나는 이 일을 하길 잘했다😄 멜리콧: 나는 러비티 하길 잘했다😭","u":"https://x.com/Mellowapricot_9/status/1462424457587220486","f":"1462424457587220486.mp4","s":41,"w":1920,"h":1080},{"id":"1462414495767154693","g":"2021-11-20","p":"2021-11-21","ts":"2021-11-21T13:36:00Z","t":"211120 '내가누구게'팀의 결성과정❣️","u":"https://x.com/Mellowapricot_9/status/1462414495767154693","f":"1462414495767154693.mp4","s":42,"w":1920,"h":1080},{"id":"1462080719950213128","g":"2021-11-20","p":"2021-11-21","ts":"2021-11-20T15:29:42Z","t":"211120 ... 아모르 파티 ♪ O","u":"https://x.com/Mellowapricot_9/status/1462080719950213128","f":"1462080719950213128.mp4","s":70,"w":1920,"h":1080},{"id":"1462071449800347651","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:52:52Z","t":"211120 아이폰을사랑하는정모: 갤럭시? 아주 대단하신 분들이지~!","u":"https://x.com/Mellowapricot_9/status/1462071449800347651","f":"1462071449800347651.mp4","s":23,"w":1920,"h":1080},{"id":"1462068505189273601","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:41:10Z","t":"211120 스물둘... 중앙제어 요술봉이 신기할 나이","u":"https://x.com/Mellowapricot_9/status/1462068505189273601","f":"1462068505189273601.mp4","s":13,"w":1920,"h":1080},{"id":"1462064453516734466","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:25:04Z","t":"211120 ?? : 구정모바보","u":"https://x.com/Mellowapricot_9/status/1462064453516734466","f":"1462064453516734466.mp4","s":9,"w":1920,"h":1080},{"id":"1462063634859782146","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:21:49Z","t":"211120 러 비티야!😍 비 가 오나 눈이 오나🌨 티 비 안에서나 밖에서나 항상 응원할게 (사랑해❣)","u":"https://x.com/Mellowapricot_9/status/1462063634859782146","f":"1462063634859782146.mp4","s":29,"w":1920,"h":1080},{"id":"1462058662462210058","g":"2021-11-20","p":"2021-11-20","ts":"2021-11-20T14:02:03Z","t":"211120 정모친구 호랑모를 소개합니다","u":"https://x.com/Mellowapricot_9/status/1462058662462210058","f":"1462058662462210058.mp4","s":25,"w":1920,"h":1080},{"id":"1460254099576799240","g":"2021-11-06","p":"2021-11-15","ts":"2021-11-15T14:31:22Z","t":"211106 'VENI VIDI VICI' fansign event Jungmo focus cam Full🎥 https://youtu.be/rU3OFWWYd-Y","u":"https://x.com/Mellowapricot_9/status/1460254099576799240","f":"1460254099576799240.mp4","s":112,"w":1920,"h":1080},{"id":"1457707770338103299","g":"2021-11-07","p":"2021-11-08","ts":"2021-11-08T13:53:10Z","t":"211107 토끼친구 만난 정모🐰","u":"https://x.com/Mellowapricot_9/status/1457707770338103299","f":"1457707770338103299.mp4","s":51,"w":720,"h":720},{"id":"1450383673295998976","g":"2021-10-19","p":"2021-10-19","ts":"2021-10-19T08:49:49Z","t":"211019 영상통화 팬싸인회 정모 놀리는게 세상에서 젤 재밌어서 미안하다...","u":"https://x.com/Mellowapricot_9/status/1450383673295998976","f":"1450383673295998976.mp4","s":25,"w":720,"h":1280},{"id":"1450378742031794177","g":"2021-10-19","p":"2021-10-19","ts":"2021-10-19T08:30:13Z","t":"211019 영상통화 팬싸인회 정모가 어제 넷플에서 봤다는 애니메이션 뭔지 물어봤는데 걍 초딩임ㅜㅜㅋㅋㅋㅋ","u":"https://x.com/Mellowapricot_9/status/1450378742031794177","f":"1450378742031794177.mp4","s":21,"w":720,"h":1280},{"id":"1431641815929688069","g":"2021-08-29","p":"2021-08-29","ts":"2021-08-28T15:36:22Z","t":"210829 영상통화 팬싸인회 정모한테 연기수업듣다가 별안간 화면 멈춘 썰푼다(ㅋㅋㅋ)","u":"https://x.com/Mellowapricot_9/status/1431641815929688069","f":"1431641815929688069.mp4","s":45,"w":720,"h":720},{"id":"1431640786269999106","g":"2021-08-29","p":"2021-08-29","ts":"2021-08-28T15:32:16Z","t":"210829 영상통화 팬싸인회 아기 정모 팝콘 먹이기🍿","u":"https://x.com/Mellowapricot_9/status/1431640786269999106","f":"1431640786269999106.mp4","s":26,"w":720,"h":720},{"id":"1429670106066427906","g":"2021-08-21","p":"2021-08-23","ts":"2021-08-23T05:01:29Z","t":"210821 영상통화 팬싸인회 하늘에서 자발적으로 내려왔는데 고양이가 되어버린(?) 천사정모🤍😇","u":"https://x.com/Mellowapricot_9/status/1429670106066427906","f":"1429670106066427906.mp4","s":23,"w":720,"h":1280},{"id":"1389576393487384576","g":"2021-03-20","p":"2021-05-04","ts":"2021-05-04T13:43:23Z","t":"210320 '배드해빗 Bad habit' fansign event Jungmo focus cam Full🎥 https://youtu.be/MgV34q0CiEk","u":"https://x.com/Mellowapricot_9/status/1389576393487384576","f":"1389576393487384576.mp4","s":125,"w":1280,"h":720},{"id":"1376784703319994375","g":"2021-03-30","p":"2021-03-30","ts":"2021-03-30T06:33:47Z","t":"210330 영상통화 팬싸인회 야외에서 영통하는데 제법 아이돌같은 드립치길래 오구오구해줬더니 넿ㅎㅎ☺☺하는게 너무 귀여움..","u":"https://x.com/Mellowapricot_9/status/1376784703319994375","f":"1376784703319994375.mp4","s":10,"w":720,"h":1280},{"id":"1370690858836582401","g":"2021-03-13","p":"2021-03-13","ts":"2021-03-13T10:59:01Z","t":"210313 영상통화 팬싸인회 구정모 아기냐ㅜ","u":"https://x.com/Mellowapricot_9/status/1370690858836582401","f":"1370690858836582401.mp4","s":8,"w":720,"h":1280},{"id":"1365997712747864069","g":"2021-02-28","p":"2021-02-28","ts":"2021-02-28T12:10:08Z","t":"210228 영상통화 팬싸인회 멤버들이 연습생 시절 정모같다고 했다구 회춘...?했대요(?)😁","u":"https://x.com/Mellowapricot_9/status/1365997712747864069","f":"1365997712747864069.mp4","s":5,"w":720,"h":1280},{"id":"1363479242286235651","g":"2021-02-21","p":"2021-02-21","ts":"2021-02-21T13:22:38Z","t":"210221 영상통화 팬싸인회 정모 예쁜거 정모도 알지요.. 하지만 진정해야함... 정모가 진정하랬음....🥺","u":"https://x.com/Mellowapricot_9/status/1363479242286235651","f":"1363479242286235651.mp4","s":14,"w":720,"h":1280},{"id":"1363065569063309312","g":"2021-02-20","p":"2021-02-20","ts":"2021-02-20T09:58:50Z","t":"210220 영상통화 팬싸인회 오늘 얼굴 미쳤다","u":"https://x.com/Mellowapricot_9/status/1363065569063309312","f":"1363065569063309312.mp4","s":7,"w":720,"h":1280},{"id":"1359399604479905793","g":"2021-02-10","p":"2021-02-10","ts":"2021-02-10T07:11:36Z","t":"210210 영상통화 팬싸인회 앞으로도 행복한 일만 가득할거야🧡","u":"https://x.com/Mellowapricot_9/status/1359399604479905793","f":"1359399604479905793.mp4","s":3,"w":720,"h":1280},{"id":"1358012506074013698","g":"2021-02-06","p":"2021-02-06","ts":"2021-02-06T11:19:46Z","t":"210206 영상통화 팬싸인회 아기고양이강아지 볼따구 만지는 모습 공유","u":"https://x.com/Mellowapricot_9/status/1358012506074013698","f":"1358012506074013698.mp4","s":11,"w":720,"h":1280},{"id":"1358011118531190784","g":"2021-02-06","p":"2021-02-06","ts":"2021-02-06T11:14:15Z","t":"210206 영상통화 팬싸인회 어제 하루 정말 행복했다는 정모🥺","u":"https://x.com/Mellowapricot_9/status/1358011118531190784","f":"1358011118531190784.mp4","s":6,"w":720,"h":1280},{"id":"1355841574505074691","g":"2021-01-31","p":"2021-01-31","ts":"2021-01-31T11:33:16Z","t":"210131 영상통화 팬싸인회 기특고양이 천재고양이 랜선 쓰담쓰담 칭찬해주기👋👋","u":"https://x.com/Mellowapricot_9/status/1355841574505074691","f":"1355841574505074691.mp4","s":6,"w":720,"h":1280},{"id":"1355837576272199681","g":"2021-01-31","p":"2021-01-31","ts":"2021-01-31T11:17:23Z","t":"210131 영상통화 팬싸인회 보컬모 칭찬했더니 또 막 할거라고 기대해달래요🤤","u":"https://x.com/Mellowapricot_9/status/1355837576272199681","f":"1355837576272199681.mp4","s":2,"w":720,"h":1280},{"id":"1355834037957402626","g":"2021-01-31","p":"2021-01-31","ts":"2021-01-31T11:03:19Z","t":"210131 영상통화 팬싸인회 구정모 너...강아지야..?🥺","u":"https://x.com/Mellowapricot_9/status/1355834037957402626","f":"1355834037957402626.mp4","s":3,"w":720,"h":1280},{"id":"1322861795535589376","g":"2020-11-01","p":"2020-11-01","ts":"2020-11-01T11:23:24Z","t":"201101 영상통화 팬싸인회 막방이지만 안울고 기다리겠다니까 더 성숙해진 모습 좋다고 어른스러워졌다고..(?) 칭찬작렬해주는 정모ㅋㅋㅋ🤣🤣🧡","u":"https://x.com/Mellowapricot_9/status/1322861795535589376","f":"1322861795535589376.mp4","s":12,"w":720,"h":1278},{"id":"1322860569125249024","g":"2020-11-01","p":"2020-11-01","ts":"2020-11-01T11:18:31Z","t":"201101 영상통화 팬싸인회 머리 귀엽다고 했을 뿐인데🤣 필사적으로 홍합 아니라는 정모ㅋㅋ🤣","u":"https://x.com/Mellowapricot_9/status/1322860569125249024","f":"1322860569125249024.mp4","s":8,"w":720,"h":1278},{"id":"1320373146810155008","g":"2020-10-25","p":"2020-10-25","ts":"2020-10-25T14:34:24Z","t":"201025 영상통화 팬싸인회 브이앱에서 말했던 연습 중인 곡들 꼭 들려주겠다고 약속도 하고 말도 예쁘게하는 구천사😭😇🧡","u":"https://x.com/Mellowapricot_9/status/1320373146810155008","f":"1320373146810155008.mp4","s":17,"w":720,"h":1278},{"id":"1319954788260298758","g":"2020-10-24","p":"2020-10-24","ts":"2020-10-24T10:51:59Z","t":"201024 영상통화 팬싸인회 머리 자른거 바로 알아봐서 칭찬작렬해줬더니 뿌듯모됨😍🧡","u":"https://x.com/Mellowapricot_9/status/1319954788260298758","f":"1319954788260298758.mp4","s":15,"w":720,"h":1278},{"id":"1319951253808377856","g":"2020-10-24","p":"2020-10-24","ts":"2020-10-24T10:37:57Z","t":"201024 영상통화 팬싸인회 정모가 오늘 한 머리는 뽀글..뽀..글머리☺","u":"https://x.com/Mellowapricot_9/status/1319951253808377856","f":"1319951253808377856.mp4","s":7,"w":720,"h":1278},{"id":"1319948644397662208","g":"2020-10-24","p":"2020-10-24","ts":"2020-10-24T10:27:34Z","t":"201024 영상통화 팬싸인회 태영이한테 칭찬하고 넘어갔더니 둘만 아는 얘기했다구 -.-+ 이 표정하는 귀여운 정모ㅋㅋㅋ🧡","u":"https://x.com/Mellowapricot_9/status/1319948644397662208","f":"1319948644397662208.mp4","s":11,"w":720,"h":1278},{"id":"1302211332905734144","g":"2020-09-05","p":"2020-09-05","ts":"2020-09-05T11:45:50Z","t":"200905 영상통화 팬싸인회 짧지만 별안간 어깨터는 정모가 귀여워서..😭😭🧡","u":"https://x.com/Mellowapricot_9/status/1302211332905734144","f":"1302211332905734144.mp4","s":8,"w":720,"h":1278},{"id":"1300818763336396800","g":"2020-09-01","p":"2020-09-02","ts":"2020-09-01T15:32:15Z","t":"200901 더쇼 퇴근🧡 1위해서 짱 신남비티🤩🤩🎶","u":"https://x.com/Mellowapricot_9/status/1300818763336396800","f":"1300818763336396800.mp4","s":14,"w":1280,"h":720},{"id":"1300763611619405824","g":"2020-09-01","p":"2020-09-01","ts":"2020-09-01T11:53:06Z","t":"200901 더쇼 퇴근🧡 우리 정모 1위 축하해🥳 앞으로 더 오레오래 보자😭😭","u":"https://x.com/Mellowapricot_9/status/1300763611619405824","f":"1300763611619405824.mp4","s":8,"w":1280,"h":720}];
     const YT_VIDEOS = [{"id":"JtucRQimhCA","k":"s","g":"2026-09-07","p":"2026-09-09","t":"260907 탐정 크크루 팝업 | 크래비티 정모 | 정모가 알려주는 범인 힌트","d":"0:17","v":null,"u":"https://www.youtube.com/shorts/JtucRQimhCA"},{"id":"IZs5QHmX6Qs","k":"s","g":"2026-09-07","p":"2026-09-09","t":"260907 탐정 크크루 팝업 크래비티 정모 | 크크루 꾸미기","d":"0:36","v":null,"u":"https://www.youtube.com/shorts/IZs5QHmX6Qs"},{"id":"r1NBbmFNfOs","k":"s","g":"2026-09-07","p":"2026-09-09","t":"260907 크래비티 탐정 크크루 팝업에 나타난 구코난 | 마지막에 귀 빨개진거 보실 분","d":"1:09","v":null,"u":"https://www.youtube.com/shorts/r1NBbmFNfOs"},{"id":"U3v2PjfzB8M","k":"s","g":"2026-03-05","p":"2026-03-05","t":"260305 무신사x나이키에어맥스 팝업 정모","d":"0:40","v":null,"u":"https://www.youtube.com/shorts/U3v2PjfzB8M"},{"id":"tFHku5zfPkw","k":"s","g":"2026-03-05","p":"2026-03-05","t":"정모의 나무 챌린지","d":"0:29","v":null,"u":"https://www.youtube.com/shorts/tFHku5zfPkw"},{"id":"jl0CNpbsDrU","k":"s","g":"2025-09-26","p":"2025-09-26","t":"250926 캣워크페스타 정모","d":"1:38","v":null,"u":"https://www.youtube.com/shorts/jl0CNpbsDrU"},{"id":"M1eoq10ahP4","k":"s","g":"2024-10-01","p":"2024-10-01","t":"[크래비티/정모] 240929 팬콘 '시나노코 챌린지'","d":"0:25","v":null,"u":"https://www.youtube.com/shorts/M1eoq10ahP4"},{"id":"JAgQQ140kk0","k":"v","g":"2024-09-28","p":"2024-10-01","t":"240928-29 BEYOND YOUR MEMORIES FAN CONCERT 크래비티 정모 '고래'/ Jungmo focus multi cam (구정모 직캠)","d":"3:16","v":2000,"u":"https://www.youtube.com/watch?v=JAgQQ140kk0"},{"id":"fXR0NR0jFs4","k":"v","g":"2024-09-28","p":"2024-09-30","t":"240928-29 BEYOND YOUR MEMORIES FAN CONCERT 크래비티 정모 'Jopping'/ Jungmo focus multi cam (구정모 직캠)","d":"4:11","v":1200,"u":"https://www.youtube.com/watch?v=fXR0NR0jFs4"},{"id":"3yDqxDknwIA","k":"v","g":"2024-04-06","p":"2024-04-08","t":"240406-07 LUVITY GAME FAN CONCERT 크래비티 정모 '파이팅해야지'/ Jungmo focus multi cam (구정모 직캠)","d":"3:27","v":737,"u":"https://www.youtube.com/watch?v=3yDqxDknwIA"},{"id":"AiuBYQsRfec","k":"v","g":"2023-12-25","p":"2023-12-26","t":"231225 가요대전 크래비티 정모 'GROOVY 그루비(Christmas ver.)''/ Jungmo focus cam (구정모 직캠)","d":"3:10","v":608,"u":"https://www.youtube.com/watch?v=AiuBYQsRfec"},{"id":"2mwW6lgM5ms","k":"v","g":"2023-05-13","p":"2023-05-17","t":"230513-14 MASTERPIECE CONCERT 크래비티 정모 'FLY 플라이'/ Jungmo focus multi cam (구정모 직캠)","d":"3:20","v":3700,"u":"https://www.youtube.com/watch?v=2mwW6lgM5ms"},{"id":"UIV3REkUCHw","k":"v","g":"2022-12-24","p":"2022-12-28","t":"221224 가요대전 크래비티 정모 '파티락 Party rock' / jungmo focus cam (구정모 직캠)","d":"3:32","v":1700,"u":"https://www.youtube.com/watch?v=UIV3REkUCHw"},{"id":"XdukVzoAn2U","k":"v","g":"2022-12-24","p":"2022-12-26","t":"221224 가요대전 크래비티 정모 '하입보이 Hype Boy' / jungmo focus cam (구정모 직캠)","d":"0:47","v":11000,"u":"https://www.youtube.com/watch?v=XdukVzoAn2U"},{"id":"2W73makTY6E","k":"s","g":"2022-12-24","p":"2022-12-26","t":"221224 가요대전 Groove back 그루브백 정모","d":"0:27","v":null,"u":"https://www.youtube.com/shorts/2W73makTY6E"},{"id":"3eCAfU7CLE4","k":"v","g":"2022-07-17","p":"2022-07-18","t":"220717 크래비티 정모의 여름 플레이리스트 추천 (구정모 직캠)","d":"1:42","v":988,"u":"https://www.youtube.com/watch?v=3eCAfU7CLE4"},{"id":"pPjnLQhHwCo","k":"v","g":"2022-07-03","p":"2022-07-04","t":"220703 유니콘 크래비티 정모 '비비드 VIVID' / jungmo focus multi cam (구정모 직캠)","d":"3:28","v":5300,"u":"https://www.youtube.com/watch?v=pPjnLQhHwCo"},{"id":"BZjgITZWjNw","k":"v","g":"2022-04-02","p":"2022-04-21","t":"220402-03 CENTER OF GRAVITY 크래비티 정모 'Believer' / Jungmo focus cam (구정모 직캠)","d":"3:38","v":4600,"u":"https://www.youtube.com/watch?v=BZjgITZWjNw"},{"id":"EOeRHb2jWRg","k":"v","g":"2022-04-02","p":"2022-04-20","t":"220402-03 CENTER OF GRAVITY 크래비티 정모 '좋아하나봐' / Jungmo focus cam (구정모 직캠)","d":"2:52","v":4500,"u":"https://www.youtube.com/watch?v=EOeRHb2jWRg"},{"id":"IudYRZDKp_w","k":"v","g":"2022-04-02","p":"2022-04-20","t":"220402-03 CENTER OF GRAVITY 크래비티 정모 'Divin' / Jungmo focus cam (구정모 직캠)","d":"3:14","v":5200,"u":"https://www.youtube.com/watch?v=IudYRZDKp_w"},{"id":"4UGK8z8LFEE","k":"s","g":"2022-02-10","p":"2022-02-10","t":"[크래비티/정모] 정모 끼모 맞다","d":"0:28","v":null,"u":"https://www.youtube.com/shorts/4UGK8z8LFEE"},{"id":"xqr-05i_sGA","k":"s","g":"2022-02-10","p":"2022-02-10","t":"[크래비티/정모] 애교 3종세트 ♡","d":"0:07","v":null,"u":"https://www.youtube.com/shorts/xqr-05i_sGA"},{"id":"GyUxS7neuSg","k":"v","g":"2022-01-15","p":"2022-01-16","t":"220115 케이팝클릭 크래비티 정모 'celebrate' / jungmo focus cam (구정모 직캠)","d":"2:24","v":3700,"u":"https://www.youtube.com/watch?v=GyUxS7neuSg"},{"id":"H7lh3WqRcQM","k":"v","g":"2021-11-21","p":"2021-11-23","t":"211121 C-DELIVERY 크래비티 정모 'sunrise' / Jungmo focus cam (구정모 직캠)","d":"3:18","v":9800,"u":"https://www.youtube.com/watch?v=H7lh3WqRcQM"},{"id":"FDPZeFpu4eI","k":"v","g":"2021-11-21","p":"2021-11-22","t":"211121 C-DELIVERY 크래비티 정모 'give me your love' / Jungmo focus cam (구정모 직캠)","d":"3:27","v":7700,"u":"https://www.youtube.com/watch?v=FDPZeFpu4eI"},{"id":"tUbD_imcuCs","k":"v","g":"2021-11-20","p":"2021-11-23","t":"211120-21 C-DELIVERY 크래비티 정모 'celebrate' / Jungmo focus cam (구정모 직캠)","d":"3:19","v":4000,"u":"https://www.youtube.com/watch?v=tUbD_imcuCs"},{"id":"VlhAPvXMT9c","k":"v","g":"2021-11-20","p":"2021-11-22","t":"211120 C-DELIVERY 크래비티 정모 '고고 GOGO' / Jungmo focus cam (구정모 직캠)","d":"3:29","v":14000,"u":"https://www.youtube.com/watch?v=VlhAPvXMT9c"},{"id":"WLDek9YkyZU","k":"v","g":"2021-11-07","p":"2021-11-25","t":"211107 크래비티 vvv 팬싸인회 정모 focus","d":"2:25","v":1700,"u":"https://www.youtube.com/watch?v=WLDek9YkyZU"},{"id":"rU3OFWWYd-Y","k":"v","g":"2021-11-06","p":"2021-11-15","t":"211106 크래비티 vvv 팬싸인회 정모 focus","d":"1:56","v":3300,"u":"https://www.youtube.com/watch?v=rU3OFWWYd-Y"},{"id":"MgV34q0CiEk","k":"v","g":"2021-03-20","p":"2021-05-04","t":"210320 크래비티 배드해빗 팬싸인회 정모 focus","d":"3:27","v":3000,"u":"https://www.youtube.com/watch?v=MgV34q0CiEk"},{"id":"fsTCTns2V-A","k":"v","g":"2020-10-31","p":"2020-11-02","t":"201031 KMDF 크래비티 정모 '우아 Ohh Ahh' / Jungmo focus cam","d":"3:28","v":3100,"u":"https://www.youtube.com/watch?v=fsTCTns2V-A"},{"id":"k6iBfAlehyg","k":"v","g":"2020-10-31","p":"2020-11-01","t":"201031 KMDF 크래비티 정모 '플레임 flame' / Jungmo focus cam","d":"3:01","v":2000,"u":"https://www.youtube.com/watch?v=k6iBfAlehyg"}];
 
+    /* Same-day representative preview category (weighted by photo count) for video category mapping */
+    const PV_DATE_CAT = (function () {
+      const map = new Map();
+      PREVIEW_DATA.forEach(t => {
+        const c = CAT_LABELS[t.cat] ? t.cat : "etc";
+        let m = map.get(t.date);
+        if (!m) { m = {}; map.set(t.date, m); }
+        m[c] = (m[c] || 0) + t.photos.length;
+      });
+      const out = new Map();
+      map.forEach((m, date) => {
+        let best = "etc";
+        let bestN = -1;
+        CAT_ORDER.forEach(c => {
+          const n = m[c] || 0;
+          if (n > bestN) { bestN = n; best = c; }
+        });
+        out.set(date, best);
+      });
+      return out;
+    })();
+
+    function inferVideoCategory(v) {
+      const low = (v.title || "").toLowerCase();
+      if (/팬싸|팬사인회|fansign|영통|영상통화/.test(low)) return "fansign";
+      if (/공항|airport|인천공항/.test(low)) return "airport";
+      if (/출근|퇴근|커피차/.test(low)) return "commute";
+      if (/무대|팬콘|콘서트|가요대전|직캠|focus|fancam|multi ?cam|쇼챔|뮤직뱅크|뮤뱅|엠카|더쇼|인기가요|kmdf|masterpiece|center of gravity|unicon|유니콘|시즌 ?썸머콘|케이팝클릭|concert|페스티벌|festival|stage|fancon/.test(low)) return "stage";
+      if (/팝업|페스타|팬미팅|event|시상식/.test(low)) return "event";
+      return PV_DATE_CAT.get(v.groupDate) || "etc";
+    }
+
     const VIDEO_DATA = [
       ...X_VIDEOS.map(v => ({
         kind: "x",
@@ -2795,7 +3075,7 @@
         durationText: v.d || "",
         views: v.v
       }))
-    ];
+    ].map(v => ({ ...v, cat: inferVideoCategory(v) }));
     const PROJECT_DATA = [{"id":"2026-10-kit","cat":"cheering","date":"2026-10-27","title":"2026 CRAVITY JUNGMO CHEERING KIT — tooth fairy / hoodie","sub":"우치와 / 슬로건 / 미니우치와","sum":["기간 · 10/27 ~ 11/1 11:59pm","구성 · tooth fairy ver. / hoodie ver. / 재고판매","수령 · 택배 / 현장수령 · RT 추첨 1명 택 1"],"main":"https://x.com/Mellowapricot_9/status/2115045795011682380","imgs":[{"s":"projects/2026-10-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"},{"s":"projects/2026-10-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (10/27)"}],"posts":[{"l":"메인 공지 (10/27)","u":"https://x.com/Mellowapricot_9/status/2115045795011682380"},{"l":"11/1 입금 마감 안내","u":"https://x.com/Mellowapricot_9/status/2116789823428321521"},{"l":"11/25 슬로건 카드결제 거래종료 안내","u":"https://x.com/Mellowapricot_9/status/2125450078731256284"}]},{"id":"2026-calendar","cat":"calendar","date":"2026-02-05","title":"2026 정모 캘린더 나눔 — Where the Strings Bloom","sub":"Where the Strings Bloom · 정모의 생일 기념 캘린더 나눔","sum":["생일 · 2/5 하루동안 RT 이벤트","추첨 · RT해주신 분들 중 5분 추첨","경품 · 정모 2026년 캘린더 나눔","당첨자 발표 · 2/10 (5명)"],"main":"https://x.com/Mellowapricot_9/status/2019064933174906913","imgs":[{"s":"projects/2026-calendar/01.jpg","w":1320,"h":1600,"l":"메인 공지 (2/5)"}],"posts":[{"l":"메인 공지 (2/5)","u":"https://x.com/Mellowapricot_9/status/2019064933174906913"},{"l":"RT 이벤트 당첨 (2/10)","u":"https://x.com/Mellowapricot_9/status/2021089534910529960"}]},{"id":"2026-01-kit","cat":"cheering","date":"2026-01-20","title":"2026 CRAVITY JUNGMO CHEERING KIT — 만두우치와 / 만두건 / 구셀럽건","sub":"만두우치와 / 만두건 / 구셀럽건","sum":["기간 · 01/20 ~ 01/25 11:59pm","구성 · 만두우치와 / 만두건 / 구셀럽건","수령 · 2월 초 예정 / 현장수령 · RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/2013591183935840387","imgs":[{"s":"projects/2026-01-kit/01.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"},{"s":"projects/2026-01-kit/02.jpg","w":1391,"h":1600,"l":"메인 공지 (1/20)"}],"posts":[{"l":"메인 공지 (1/20)","u":"https://x.com/Mellowapricot_9/status/2013591183935840387"}]},{"id":"2026-day-cafe","cat":"birthday","date":"2026-01-09","title":"2026 JUNGMO DAY CAFE EVENT — BAD TOFU RECIPE","sub":"말랑두부정모 만드는법 · 니나니노카페 @peepeep_mogu","sum":["기간 · 2/5 ~ 2/7 (8일 오전 디피 나눔)","장소 · 니나니노카페","2/5 2시 오픈 · 선착특전은 2시 이용객부터","굿즈 & 액자 통판 · 2/18 ~ 2/25"],"main":"https://x.com/Mellowapricot_9/status/2009491691204644965","imgs":[{"s":"projects/2026-day-cafe/01.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/02.jpg","w":1131,"h":1600,"l":"메인 공지 (1/9)"},{"s":"projects/2026-day-cafe/03.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/04.jpg","w":1131,"h":1600,"l":"특전 & 럭키드로우 (1/29)"},{"s":"projects/2026-day-cafe/05.jpg","w":768,"h":1024,"l":"2/4 진행 안내"},{"s":"projects/2026-day-cafe/06.jpg","w":1136,"h":1600,"l":"2/4 진행 안내"}],"posts":[{"l":"메인 공지 (1/9)","u":"https://x.com/Mellowapricot_9/status/2009491691204644965"},{"l":"특전 & 럭키드로우 (1/29)","u":"https://x.com/Mellowapricot_9/status/2016831207393395045"},{"l":"2/4 진행 안내","u":"https://x.com/Mellowapricot_9/status/2019044743179874622"},{"l":"굿즈 & 액자 통판 (2/18)","u":"https://x.com/Mellowapricot_9/status/2024041082380603511"}]},{"id":"2025-kit-jun","cat":"cheering","date":"2025-06-30","title":"2025 CRAVITY JUNGMO CHEERING KIT — 체리 모치와 / 체리건 / 구인턴건","sub":"체리 모치와 / 체리건 / 구인턴건","sum":["기간 · 6/30 ~ 7/2","구성 · 체리 모치와 / 체리건 / 구인턴건","수령 · 7월 9~10일 예정 / 현장수령","RT 추첨 두 분께 슬로건 or 우치와"],"main":"https://x.com/Mellowapricot_9/status/1939690510240932109","imgs":[{"s":"projects/2025-kit-jun/01.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"},{"s":"projects/2025-kit-jun/02.jpg","w":1350,"h":1600,"l":"메인 공지 (6/30)"}],"posts":[{"l":"메인 공지 (6/30)","u":"https://x.com/Mellowapricot_9/status/1939690510240932109"}]},{"id":"2025-motakuday","cat":"birthday","date":"2025-01-25","title":"2025 JUNGMO Birthday Cartoon Cafe — 모타쿠 발동 (もたく はつどう)","sub":"만화카페 딩굴딩굴 알타미라 · @motakuday","sum":["기간 · 2/5 ~ 2/7","장소 · 만화카페 딩굴딩굴 알타미라","이벤트 · 럭키드로우 / 해시태그 이벤트 / 모랑단 버킷 리스트","굿즈 & 액자 통판 · 02.18 ~ 02.25"],"main":"https://x.com/motakuday/status/1882805576503283987","imgs":[{"s":"projects/2025-motakuday/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25) — @motakuday"},{"s":"projects/2025-motakuday/03.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/04.jpg","w":1132,"h":1600,"l":"이벤트 및 럭키드로우 안내 (2/3)"},{"s":"projects/2025-motakuday/05.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/06.jpg","w":1200,"h":1600,"l":"카페 오픈 공지 (2/5)"},{"s":"projects/2025-motakuday/07.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/08.jpg","w":1600,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/09.jpg","w":1599,"h":1600,"l":"모랑단 버킷 리스트 (2/5)"},{"s":"projects/2025-motakuday/10.jpg","w":1200,"h":1600,"l":"시크릿 럭키 선물 안내 (2/5)"},{"s":"projects/2025-motakuday/11.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"},{"s":"projects/2025-motakuday/12.jpg","w":1132,"h":1600,"l":"굿즈 & 액자 통판 안내 (2/18)"}],"posts":[{"l":"메인 공지 (1/25) — @motakuday","u":"https://x.com/motakuday/status/1882805576503283987"},{"l":"이벤트 및 럭키드로우 안내 (2/3)","u":"https://x.com/motakuday/status/1886414350824726794"},{"l":"카페 오픈 공지 (2/5)","u":"https://x.com/motakuday/status/1886963547282022608"},{"l":"모랑단 버킷 리스트 (2/5)","u":"https://x.com/motakuday/status/1886964682386440397"},{"l":"시크릿 럭키 선물 안내 (2/5)","u":"https://x.com/motakuday/status/1886966317003235404"},{"l":"럭키드로우 시간 연장 (2/6)","u":"https://x.com/motakuday/status/1887429725062373774"},{"l":"잔여 액자·포스터 나눔 (2/7)","u":"https://x.com/motakuday/status/1887798389527777447"},{"l":"만화책 럭키 선물 발송 (2/14)","u":"https://x.com/motakuday/status/1890322668395852042"},{"l":"해시태그 이벤트 당첨 (2/17)","u":"https://x.com/motakuday/status/1891475927093166320"},{"l":"굿즈 & 액자 통판 안내 (2/18)","u":"https://x.com/motakuday/status/1891815413719445693"},{"l":"주문 마감 하루 전 (2/24)","u":"https://x.com/motakuday/status/1893986134750888212"}]},{"id":"2024-kit-aug","cat":"cheering","date":"2024-08-22","title":"2024 CRAVITY JUNGMO CHEERING KIT — 하트 모치와 / 벚꽃건·메가건·모린이건","sub":"하트 모치와 / 벚꽃건 / 메가건 / 모린이건","sum":["기간 · 08/22 ~ 09/01 11:59pm","구성 · 하트 모치와 / 벚꽃건 / 메가건 / 모린이건","수령 · 9월 넷째주 예정 / 현장수령","일본·홍콩·타이베이 현장구매 사전예약 (10/3)"],"main":"https://x.com/Mellowapricot_9/status/1826545041286037625","imgs":[{"s":"projects/2024-kit-aug/01.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/02.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/03.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/04.jpg","w":1491,"h":1600,"l":"메인 공지 (8/22)"},{"s":"projects/2024-kit-aug/05.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/06.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/07.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"},{"s":"projects/2024-kit-aug/08.jpg","w":1200,"h":1288,"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)"}],"posts":[{"l":"메인 공지 (8/22)","u":"https://x.com/Mellowapricot_9/status/1826545041286037625"},{"l":"일본·홍콩·타이베이 현장구매 사전예약 (10/3)","u":"https://x.com/Mellowapricot_9/status/1841714608769532250"}]},{"id":"2024-kit-mar","cat":"cheering","date":"2024-03-14","title":"2024 CRAVITY JUNGMO CHEERING KIT — 볼따구 / 시나모 ver.","sub":"볼따구 / 시나모 ver.","sum":["기간 · 03/14 ~ 03/22 11:59pm","구성 · 볼따구 / 시나모 ver.","수령 · 4월 초 예정 / 현장수령","해외 G.O — 인도네시아 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1768207867541402105","imgs":[{"s":"projects/2024-kit-mar/01.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"},{"s":"projects/2024-kit-mar/02.jpg","w":1455,"h":1600,"l":"메인 공지 (3/14)"}],"posts":[{"l":"메인 공지 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768207867541402105"},{"l":"생일카페 가챠 슬로건 구매권 안내 (3/14)","u":"https://x.com/Mellowapricot_9/status/1768209294649180609"},{"l":"G.O LIST (3/18)","u":"https://x.com/Mellowapricot_9/status/1769658545602183626"},{"l":"입금 마감 안내 (3/22)","u":"https://x.com/Mellowapricot_9/status/1771084879012204717"},{"l":"RT 이벤트 당첨 (3/25)","u":"https://x.com/Mellowapricot_9/status/1772120124390306054"}]},{"id":"2024-day-cafe","cat":"birthday","date":"2024-01-25","title":"2024 JUNGMO DAY CAFE — 사랑해 생일축하해 뿅","sub":"카페 헤르츠 · @9hada0205","sum":["기간 · 240203 ~ 240205 (2/5 마감 17:00)","장소 · 카페 헤르츠","특전 & 가챠 · 포토 프레임 · 띠부띠부씰 · 아크릴 액자","생일 카페 특전 & 액자 통판 · 02.16 ~ 02.19"],"main":"https://x.com/Mellowapricot_9/status/1750473014188409007","imgs":[{"s":"projects/2024-day-cafe/01.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/25)"},{"s":"projects/2024-day-cafe/03.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/04.jpg","w":1132,"h":1600,"l":"특전 & 가챠 PREVIEW (1/29)"},{"s":"projects/2024-day-cafe/05.jpg","w":1132,"h":1600,"l":"포토 프레임 PREVIEW (2/1)"},{"s":"projects/2024-day-cafe/06.jpg","w":1282,"h":1600,"l":"온라인 키링 가챠 — @9hada0205 (2/5)"},{"s":"projects/2024-day-cafe/07.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/16)"},{"s":"projects/2024-day-cafe/10.jpg","w":1500,"h":1334,"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)"}],"posts":[{"l":"메인 공지 (1/25)","u":"https://x.com/Mellowapricot_9/status/1750473014188409007"},{"l":"특전 & 가챠 PREVIEW (1/29)","u":"https://x.com/Mellowapricot_9/status/1752000123977228506"},{"l":"포토 프레임 PREVIEW (2/1)","u":"https://x.com/Mellowapricot_9/status/1753014266364559683"},{"l":"운영 시간 안내 (2/2)","u":"https://x.com/Mellowapricot_9/status/1753425504135471430"},{"l":"온라인 키링 가챠 — @9hada0205 (2/5)","u":"https://x.com/9hada0205/status/1754368746368741476"},{"l":"생일 카페 특전 & 액자 통판 (2/16)","u":"https://x.com/Mellowapricot_9/status/1758483036528951470"},{"l":"입금 마감 안내 (2/19)","u":"https://x.com/Mellowapricot_9/status/1759561412047994983"},{"l":"추가 입금 공지 — 띠부띠부씰·아크릴 액자 (2/21)","u":"https://x.com/Mellowapricot_9/status/1760232636923146711"},{"l":"띠부띠부씰 구매 안내 (2/23)","u":"https://x.com/Mellowapricot_9/status/1760921844599898553"},{"l":"입금 마감 안내 (2/24)","u":"https://x.com/Mellowapricot_9/status/1761387448935018821"}]},{"id":"2024-season-greeting","cat":"calendar","date":"2023-11-20","title":"2024 Season's Greeting for Cravity Jungmo — 모짱이의 버킷리스트","sub":"모짱이의 버킷리스트 💭","sum":["기간 · 11/20 21:00 ~ 11/29 23:59 (추가입금 12/2까지)","배송 · 12월 말 예정","럭키넘버 특전 · 재고판매 1/3 ~ 소진 시"],"main":"https://x.com/Mellowapricot_9/status/1726536240953262178","imgs":[{"s":"projects/2024-season-greeting/01.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/02.jpg","w":1131,"h":1600,"l":"메인 공지 (11/20)"},{"s":"projects/2024-season-greeting/03.jpg","w":1000,"h":949,"l":"럭키넘버 당첨자 (11/30)"},{"s":"projects/2024-season-greeting/04.jpg","w":1131,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"},{"s":"projects/2024-season-greeting/05.jpg","w":1600,"h":1600,"l":"재고판매 (1/3 ~ 소진 시)"}],"posts":[{"l":"메인 공지 (11/20)","u":"https://x.com/Mellowapricot_9/status/1726536240953262178"},{"l":"럭키넘버 당첨자 (11/30)","u":"https://x.com/Mellowapricot_9/status/1730207158716055759"},{"l":"추가입금 · 폼 마감 연장 (12/1)","u":"https://x.com/Mellowapricot_9/status/1730558842369691853"},{"l":"RT 이벤트 당첨 (12/20)","u":"https://x.com/Mellowapricot_9/status/1737326753134395529"},{"l":"출고 완료 (1/2)","u":"https://x.com/Mellowapricot_9/status/1742063538787782693"},{"l":"송장 등록 안내 (1/3)","u":"https://x.com/Mellowapricot_9/status/1742383790805389807"},{"l":"재고판매 (1/3 ~ 소진 시)","u":"https://x.com/Mellowapricot_9/status/1742522791285698689"},{"l":"재고판매 1차 출고 · 마감 예고 (1/8)","u":"https://x.com/Mellowapricot_9/status/1744317473024029121"},{"l":"2차 출고 완료 · 재고판매 마감 (1/15)","u":"https://x.com/Mellowapricot_9/status/1746744369225388370"}]},{"id":"2023-kit-apr","cat":"cheering","date":"2023-04-19","title":"2023 CRAVITY JUNGMO CHEERING KIT — 키키건 / 팬콘건 / 냥모건 (콘서트)","sub":"키키건 / 팬콘건 / 냥모건 + 재고 (강모건 / 가요대전건)","sum":["기간 · 04/19 21:00 ~ 04/29 23:59 (04/30까지 연장)","배송 · 5월 둘째주 예정 / 콘서트 현장수령","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 대만 · 인도네시아 · 일본"],"main":"https://x.com/Mellowapricot_9/status/1648587232675233793","imgs":[{"s":"projects/2023-kit-apr/01.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/02.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/03.jpg","w":1200,"h":1200,"l":"메인 공지 (4/19)"},{"s":"projects/2023-kit-apr/04.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/05.jpg","w":1000,"h":1200,"l":"재고(강모건/가요대전건) 함께 구매 가능"},{"s":"projects/2023-kit-apr/06.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/07.jpg","w":1600,"h":1600,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/08.jpg","w":1600,"h":1526,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/09.jpg","w":1600,"h":1568,"l":"입금 기간 하루 연장 (4/30)"},{"s":"projects/2023-kit-apr/10.jpg","w":1600,"h":1600,"l":"현장수령·현장판매 위치 (5/13)"},{"s":"projects/2023-kit-apr/11.jpg","w":1600,"h":1267,"l":"현장수령·현장판매 위치 (5/13)"}],"posts":[{"l":"메인 공지 (4/19)","u":"https://x.com/Mellowapricot_9/status/1648587232675233793"},{"l":"구매 오픈 안내","u":"https://x.com/Mellowapricot_9/status/1648587845458878466"},{"l":"재고(강모건/가요대전건) 함께 구매 가능","u":"https://x.com/Mellowapricot_9/status/1648587678915624960"},{"l":"입금 마감 안내 (4/29)","u":"https://x.com/Mellowapricot_9/status/1652173481788973057"},{"l":"입금 기간 하루 연장 (4/30)","u":"https://x.com/Mellowapricot_9/status/1652509256300756994"},{"l":"현장수령·현장판매 위치 (5/13)","u":"https://x.com/Mellowapricot_9/status/1657258172187574274"},{"l":"현장 수령 시간 변경 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657600384125501440"},{"l":"현장판매 종료 (5/14)","u":"https://x.com/Mellowapricot_9/status/1657623101721673728"},{"l":"태국 G.O — @Blancrose_","u":"https://x.com/Blancrose_/status/1648621194223165441"},{"l":"대만 G.O — @chahohostore","u":"https://x.com/chahohostore/status/1648602843295936512"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1648885577025228800"},{"l":"일본 G.O — @jy_ty_hs_ca","u":"https://x.com/jy_ty_hs_ca/status/1649313453117706240"}]},{"id":"2023-calendar","cat":"calendar","date":"2023-02-05","title":"2023 정모 캘린더 나눔 — Love me more","sub":"Love me more · 정모의 24번째 생일 기념","sum":["생일 · 정모의 24번째 생일 기념","추첨 · RT추첨 두 분께 (팬콘 전후 배송)","재고판매 · 02/24 PM22:00 ~ 02/26 PM23:59","배송 · 2월 28일"],"main":"https://x.com/Mellowapricot_9/status/1621888170634928128","imgs":[{"s":"projects/2023-calendar/01.jpg","w":1600,"h":1468,"l":"메인 공지 (2/5)"},{"s":"projects/2023-calendar/02.jpg","w":1280,"h":1115,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-calendar/03.jpg","w":1000,"h":1200,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-calendar/04.jpg","w":1000,"h":1200,"l":"캘린더·슬로건 재고판매 (2/24)"}],"posts":[{"l":"메인 공지 (2/5)","u":"https://x.com/Mellowapricot_9/status/1621888170634928128"},{"l":"캘린더·슬로건 재고판매 (2/24)","u":"https://x.com/Mellowapricot_9/status/1629084792473157632"}]},{"id":"2023-kit-jan","cat":"cheering","date":"2023-01-10","title":"2023 CRAVITY JUNGMO CHEERING KIT — 슬로건 (팬콘)","sub":"슬로건 · 팬콘 현장수령","sum":["기간 · 01/10 ~ 01/25","배송 · 2월 초 예정 / 팬콘 현장수령 가능","RT 추첨 두 분께 슬로건","해외 G.O — 태국 · 인도네시아 · 미국/캐나다 · 일본 · 대만"],"main":"https://x.com/Mellowapricot_9/status/1612803851685593089","imgs":[{"s":"projects/2023-kit-jan/01.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/02.jpg","w":1000,"h":1200,"l":"메인 공지 (1/10)"},{"s":"projects/2023-kit-jan/03.jpg","w":1200,"h":1600,"l":"현장수령 장소 안내 — 일요일 (2/19)"},{"s":"projects/2023-kit-jan/04.jpg","w":1200,"h":1600,"l":"현장수령 장소 변경 (2/19)"}],"posts":[{"l":"메인 공지 (1/10)","u":"https://x.com/Mellowapricot_9/status/1612803851685593089"},{"l":"RT 이벤트 당첨 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623583137149370368"},{"l":"슬로건 포장 완료 (2/9)","u":"https://x.com/Mellowapricot_9/status/1623628395325304832"},{"l":"택배 출고 완료 (2/10)","u":"https://x.com/Mellowapricot_9/status/1623969818335649792"},{"l":"현장수령 장소 안내 — 토요일 (2/18)","u":"https://x.com/Mellowapricot_9/status/1626822385012977665"},{"l":"현장수령 장소 안내 — 일요일 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627169211377385472"},{"l":"현장수령 장소 변경 (2/19)","u":"https://x.com/Mellowapricot_9/status/1627178489479831553"},{"l":"모두 발송 완료 (2/28)","u":"https://x.com/Mellowapricot_9/status/1630482864369442816"},{"l":"태국 G.O — @tinkyaroundu_","u":"https://x.com/tinkyaroundu_/status/1613124864277348352"},{"l":"인도네시아 G.O — @JAYSTORE1","u":"https://x.com/JAYSTORE1/status/1612997103571304449"},{"l":"미국/캐나다 G.O — @hallyuhamkke","u":"https://x.com/hallyuhamkke/status/1613425387253407745"},{"l":"일본 G.O — @HAM9jpgo","u":"https://x.com/HAM9jpgo/status/1613474407615455232"},{"l":"대만 G.O — @dolayuling","u":"https://x.com/dolayuling/status/1613837397640503296"}]},{"id":"2023-day-cafe","cat":"birthday","date":"2023-01-03","title":"HAPPY JUNGMO DAY — 정모의 24번째 돌잔치","sub":"홍대 해피 리틀 클럽 · 홍대네컷 합정점 · @9hada0205","sum":["기간 · 230204 ~ 230205 (홍대네컷 합정점 2/5)","장소 · 홍대 해피 리틀 클럽 / 홍대네컷 합정점","돌잔치 포토존 · 해시태그 이벤트 (액자 추첨)","생일 카페 특전 & 액자 통판 · 02.13 ~ 02.18","2023 정모 캘린더 RT추첨 · 재고판매 02/24 ~ 02/26"],"main":"https://x.com/Mellowapricot_9/status/1615323133837455365","imgs":[{"s":"projects/2023-day-cafe/01.jpg","w":1436,"h":1600,"l":"COMING SOON (1/3)"},{"s":"projects/2023-day-cafe/02.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/03.jpg","w":1132,"h":1600,"l":"메인 공지 (1/17)"},{"s":"projects/2023-day-cafe/04.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/05.jpg","w":1200,"h":1600,"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)"},{"s":"projects/2023-day-cafe/06.jpg","w":1600,"h":1468,"l":"2023 정모 캘린더 RT추첨 (2/5)"},{"s":"projects/2023-day-cafe/07.jpg","w":1131,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/08.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/09.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/10.jpg","w":1132,"h":1600,"l":"생일 카페 특전 & 액자 통판 (2/13)"},{"s":"projects/2023-day-cafe/11.jpg","w":1600,"h":1468,"l":"캘린더·슬로건 재고판매 (2/24)"},{"s":"projects/2023-day-cafe/12.jpg","w":1066,"h":1600,"l":"생일 축하 (2/5)"}],"posts":[{"l":"COMING SOON (1/3)","u":"https://x.com/Mellowapricot_9/status/1610220210929426432"},{"l":"메인 공지 (1/17)","u":"https://x.com/Mellowapricot_9/status/1615323133837455365"},{"l":"홍대네컷 이벤트 시간 안내 (2/3)","u":"https://x.com/Mellowapricot_9/status/1621465718935146498"},{"l":"돌잔치 당일 이벤트 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621827057809502209"},{"l":"겸상 테이블·랑모 고깔 안내 — @9hada0205 (2/4)","u":"https://x.com/9hada0205/status/1621826066284425217"},{"l":"2023 정모 캘린더 RT추첨 (2/5)","u":"https://x.com/Mellowapricot_9/status/1621888170634928128"},{"l":"생일 축하 (2/5)","u":"https://x.com/Mellowapricot_9/status/1622098944749895683"},{"l":"해시태그 이벤트 당첨 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625084263069798400"},{"l":"생일 카페 특전 & 액자 통판 (2/13)","u":"https://x.com/Mellowapricot_9/status/1625087487210328065"},{"l":"캘린더·슬로건 재고판매 (2/24)","u":"https://x.com/Mellowapricot_9/status/1629084792473157632"}]},{"id":"2022-calendar","cat":"calendar","date":"2022-01-11","title":"2022 MELLOWAPRICOT CALENDAR — FLORESCENCE for Jungmo","sub":"FLORESCENCE 🌷 for Jungmo","sum":["정모와 함께하는 2022 달력 나눔","RT추첨 3명 (국내 거주자 한정) · 1/12 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1480799222807285761","imgs":[{"s":"projects/2022-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/11)"},{"s":"projects/2022-calendar/02.jpg","w":1600,"h":1453,"l":"메인 공지 (1/11)"}],"posts":[{"l":"메인 공지 (1/11)","u":"https://x.com/Mellowapricot_9/status/1480799222807285761"},{"l":"RT 이벤트 당첨 (1/12)","u":"https://x.com/Mellowapricot_9/status/1481266739476242435"}]},{"id":"2021-calendar","cat":"calendar","date":"2021-01-08","title":"2021 달력 나눔 — Mellow apricot calendar","sub":"직접 제작한 달력 RT추첨 나눔","sum":["지인 선물용으로 제작한 달력 나눔","RT추첨 3명 (+여분 2명) · 1/10 당첨자 공지"],"main":"https://x.com/Mellowapricot_9/status/1347409028863852552","imgs":[{"s":"projects/2021-calendar/01.jpg","w":1600,"h":1600,"l":"메인 공지 (1/8)"},{"s":"projects/2021-calendar/02.jpg","w":1574,"h":1600,"l":"메인 공지 (1/8)"}],"posts":[{"l":"메인 공지 (1/8)","u":"https://x.com/Mellowapricot_9/status/1347409028863852552"},{"l":"RT 이벤트 당첨 (1/10)","u":"https://x.com/Mellowapricot_9/status/1348246640667234305"}]},{"id":"2020-photocard-holder","cat":"goods","date":"2020-12-03","title":"JUNGMO PHOTOCARD HOLDER — 강모 / 냥모 2ver.","sub":"크래비티 정모 포토카드 홀더","sum":["기간 · 12.03 22:00 ~ 12.11 23:59 (폼 작성 12/12까지)","구성 · 강모 / 냥모 2ver.","12/28 업체 출고 → 12/30 입고 → 12/31 발송 완료"],"main":"https://x.com/Mellowapricot_9/status/1334482642452942848","imgs":[{"s":"projects/2020-photocard-holder/01.jpg","w":1600,"h":1511,"l":"메인 공지 (12/3)"},{"s":"projects/2020-photocard-holder/02.jpg","w":1600,"h":1600,"l":"입고 완료 (12/30)"}],"posts":[{"l":"메인 공지 (12/3)","u":"https://x.com/Mellowapricot_9/status/1334482642452942848"},{"l":"RT 이벤트 안내","u":"https://x.com/Mellowapricot_9/status/1334484806839595009"},{"l":"폼 작성 기한 정정 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337432880771829760"},{"l":"RT 이벤트 당첨 (12/12)","u":"https://x.com/Mellowapricot_9/status/1337740758657376256"},{"l":"업체 출고 예정 (12/24)","u":"https://x.com/Mellowapricot_9/status/1342063867149443079"},{"l":"입고 완료 (12/30)","u":"https://x.com/Mellowapricot_9/status/1344163470766436354"},{"l":"발송 완료 (12/31)","u":"https://x.com/Mellowapricot_9/status/1344546272653398017"},{"l":"후기 이벤트 안내 (1/4)","u":"https://x.com/Mellowapricot_9/status/1345901530839351296"}]}];
 
     const PJ_CAT_TEXT = {
@@ -2811,6 +3091,9 @@
     let pjViewerIndex = 0;
     let vidQuery = "";
     let vidSource = "all";
+    let vidMode = "year";
+    let vidYear = "2026";
+    let vidCat = "all";
     let vidFilteredX = [];
     let vidViewerIndex = 0;
     let vidSaving = false;
@@ -2847,12 +3130,19 @@
     const pvHasDate = d => pvDateCounts.has(d);
     const pvLatestDate = PREVIEW_DATA.length ? PREVIEW_DATA.map(t => t.date).sort().pop() : "2026-12-18";
     const pvYears = Array.from(new Set(PREVIEW_DATA.map(t => t.date.slice(0, 4)))).sort().reverse();
-    let pvCalYear = Number(pvLatestDate.slice(0, 4));
-    let pvCalMonth = Number(pvLatestDate.slice(5, 7)) - 1;
-    let pvMode = "none";
+    let pvMode = "year";
+    let pvYear = pvYears[0] || "2026";
     let pvSelectedDate = "";
     let pvQuery = "";
     let pvCat = "all";
+
+    const vidDateCounts = new Map();
+    VIDEO_DATA.forEach(v => {
+      vidDateCounts.set(v.groupDate, (vidDateCounts.get(v.groupDate) || 0) + 1);
+    });
+    const vidLatestDate = VIDEO_DATA.length ? VIDEO_DATA.map(v => v.groupDate).sort().pop() : "2026-12-06";
+    const vidYears = Array.from(new Set(VIDEO_DATA.map(v => v.groupDate.slice(0, 4)))).sort().reverse();
+    vidYear = vidYears[0] || "2026";
 
     let currentCat = "all";
     let currentDate = "all";
@@ -3193,18 +3483,43 @@
     function parseRoute() {
       const raw = location.hash.replace(/^#/, "");
       if (raw === "previews" || raw.startsWith("previews=")) {
+        const defaultYear = pvYears[0] || "2026";
         if (raw === "previews=all") return { view: "previews", mode: "all", key: "previews:all" };
+        if (raw.startsWith("previews=year-")) {
+          const y = decodeURIComponent(raw.slice("previews=year-".length));
+          if (pvYears.includes(y)) return { view: "previews", mode: "year", year: y, key: "previews:year:" + y };
+          return { view: "previews", mode: "year", year: defaultYear, key: "previews:year:" + defaultYear };
+        }
+        if (raw.startsWith("previews=cat-")) {
+          const c = decodeURIComponent(raw.slice("previews=cat-".length));
+          const cat = CAT_ORDER.includes(c) ? c : "all";
+          return { view: "previews", mode: "cat", cat: cat, key: "previews:cat:" + cat };
+        }
         if (raw.startsWith("previews=")) {
           const d = decodeURIComponent(raw.slice(9));
           if (pvHasDate(d)) return { view: "previews", mode: "date", date: d, key: "previews:" + d };
         }
-        return { view: "previews", mode: "none", key: "previews" };
+        return { view: "previews", mode: "year", year: defaultYear, key: "previews" };
       }
-      if (raw === "videos") return { view: "videos", key: "videos" };
-      if (raw.startsWith("videos=")) {
-        const d = decodeURIComponent(raw.slice(7));
-        if (DATE_INDEX.videos.has(d)) return { view: "videos", mode: "date", date: d, key: "videos:" + d };
-        return { view: "videos", key: "videos" };
+      if (raw === "videos" || raw.startsWith("videos=")) {
+        const defaultYear = vidYears[0] || "2026";
+        if (raw === "videos=all") return { view: "videos", mode: "all", key: "videos:all" };
+        if (raw.startsWith("videos=year-")) {
+          const y = decodeURIComponent(raw.slice("videos=year-".length));
+          if (vidYears.includes(y)) return { view: "videos", mode: "year", year: y, key: "videos:year:" + y };
+          return { view: "videos", mode: "year", year: defaultYear, key: "videos:year:" + defaultYear };
+        }
+        if (raw.startsWith("videos=cat-")) {
+          const c = decodeURIComponent(raw.slice("videos=cat-".length));
+          const cat = CAT_ORDER.includes(c) ? c : "all";
+          return { view: "videos", mode: "cat", cat: cat, key: "videos:cat:" + cat };
+        }
+        if (raw.startsWith("videos=")) {
+          const d = decodeURIComponent(raw.slice("videos=".length));
+          if (DATE_INDEX.videos.has(d)) return { view: "videos", mode: "date", date: d, key: "videos:" + d };
+          return { view: "videos", mode: "year", year: defaultYear, key: "videos" };
+        }
+        return { view: "videos", mode: "year", year: defaultYear, key: "videos" };
       }
       if (raw === "projects") return { view: "projects", key: "projects" };
       if (raw === "all") return { view: "all", key: "all" };
@@ -3297,7 +3612,8 @@
       countBadge.textContent = "COMING SOON";
     }
 
-    function showVideos(date) {
+    function showVideos(r) {
+      const entering = videosView.hidden;
       viewingGallery = false;
       resetPvCat();
       toolbar.hidden = true;
@@ -3311,16 +3627,30 @@
       gallery.hidden = true;
       gallery.textContent = "";
       videosView.hidden = false;
-      vidDate = date || "";
+      vidMode = (r && r.mode) || "year";
+      if (r && r.mode === "date" && r.date) {
+        vidDate = r.date;
+        const dy = r.date.slice(0, 4);
+        if (vidYears.includes(dy)) vidYear = dy;
+      } else {
+        vidDate = "";
+        if (r && r.year && vidYears.includes(r.year)) vidYear = r.year;
+      }
+      if (!vidYears.includes(vidYear)) vidYear = vidYears[0] || "2026";
+      if (r && r.mode === "cat") vidCat = r.cat || "all";
       vidQuery = "";
       vidSearchInput.value = "";
       vidSearchClear.classList.remove("show");
-      vidSource = "all";
+      if (entering) vidSource = "all";
       vidFilterBtns.forEach(b => {
-        const on = b.dataset.src === "all";
+        const on = b.dataset.src === vidSource;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
+      syncVidModeTabs();
+      syncVidCatPillState();
+      renderVidYearChips();
+      updateVidDateButton();
       renderVideos();
     }
 
@@ -3375,7 +3705,7 @@
       if (r.view === "previews") {
         currentEra = null;
         currentDate = "all";
-        showPreviews(r.mode, r.date || "");
+        showPreviews(r);
         if (r.mode === "date") {
           setTimeout(() => {
             const top = pvGallery.getBoundingClientRect().top + window.pageYOffset - 12;
@@ -3385,7 +3715,7 @@
         return;
       }
       if (r.view === "videos") {
-        showVideos(r.mode === "date" ? r.date : "");
+        showVideos(r);
         if (r.mode === "date") {
           setTimeout(() => {
             const top = vidResultHead.getBoundingClientRect().top + window.pageYOffset - 12;
@@ -3449,113 +3779,97 @@
     }
 
     /* ---------- Previews (X @Mellowapricot_9) ---------- */
-    let pvSelectsReady = false;
+    function syncPvModeTabs() {
+      pvModeTabs.forEach(b => {
+        const on = b.dataset.mode === pvMode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
 
-    function populatePvSelects() {
-      if (pvSelectsReady) return;
-      pvSelectsReady = true;
-      pvYearSelect.textContent = "";
+    function renderPvYearChips() {
+      pvYearChips.textContent = "";
+      const yearCounts = new Map();
+      PREVIEW_DATA.forEach(t => {
+        const y = t.date.slice(0, 4);
+        yearCounts.set(y, (yearCounts.get(y) || 0) + t.photos.length);
+      });
       pvYears.forEach(y => {
-        const opt = document.createElement("option");
-        opt.value = y;
-        opt.textContent = y + "년";
-        pvYearSelect.appendChild(opt);
-      });
-      pvMonthSelect.textContent = "";
-      for (let m = 0; m < 12; m++) {
-        const opt = document.createElement("option");
-        opt.value = String(m);
-        opt.textContent = (m + 1) + "월";
-        pvMonthSelect.appendChild(opt);
-      }
-      pvAllCount.textContent = "(" + PREVIEW_TOTAL + "장)";
-    }
-
-    function renderPvCalendarJumps() {
-      const monthCounts = new Map();
-      pvDateCounts.forEach((cnt, d) => {
-        const ym = d.slice(0, 7);
-        monthCounts.set(ym, (monthCounts.get(ym) || 0) + cnt);
-      });
-      const sorted = Array.from(monthCounts.entries()).sort((a, b) => b[0].localeCompare(a[0]));
-      pvCalJumps.textContent = "";
-      const curYm = pvCalYear + "-" + String(pvCalMonth + 1).padStart(2, "0");
-      sorted.forEach(([ym, cnt]) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "cal-jump" + (curYm === ym ? " active" : "");
-        btn.textContent = ym.replace("-", ".") + " (" + cnt + ")";
-        btn.addEventListener("click", () => {
-          pvCalYear = Number(ym.slice(0, 4));
-          pvCalMonth = Number(ym.slice(5, 7)) - 1;
-          renderPvCalendar();
-        });
-        pvCalJumps.appendChild(btn);
+        btn.className = "year-chip" + (pvYear === y ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", pvYear === y ? "true" : "false");
+        btn.dataset.year = y;
+        btn.textContent = y;
+        const sp = document.createElement("span");
+        sp.className = "year-chip-count";
+        sp.textContent = (yearCounts.get(y) || 0) + "장";
+        btn.appendChild(sp);
+        btn.addEventListener("click", () => goToPreviewYear(y));
+        pvYearChips.appendChild(btn);
       });
     }
 
-    function renderPvCalendar() {
-      populatePvSelects();
-      pvYearSelect.value = String(pvCalYear);
-      pvMonthSelect.value = String(pvCalMonth);
-      renderPvCalendarJumps();
-      pvCalGrid.textContent = "";
-      const firstDay = new Date(pvCalYear, pvCalMonth, 1).getDay();
-      const daysInMonth = new Date(pvCalYear, pvCalMonth + 1, 0).getDate();
-      for (let i = 0; i < firstDay; i++) {
-        const blank = document.createElement("div");
-        pvCalGrid.appendChild(blank);
+    function goToPreviewYear(y) {
+      const target = "#previews=year-" + y;
+      if (location.hash === target) {
+        route();
+        return;
       }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = pvCalYear + "-" + String(pvCalMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-        const count = pvDateCounts.get(iso) || 0;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cal-day";
-        const num = document.createElement("span");
-        num.textContent = String(d);
-        btn.appendChild(num);
-        if (count > 0) {
-          btn.classList.add("has-photos");
-          if (pvMode === "date" && pvSelectedDate === iso) btn.classList.add("selected");
-          const dot = document.createElement("span");
-          dot.className = "cal-dot";
-          dot.textContent = count + "장";
-          btn.appendChild(dot);
-          btn.addEventListener("click", () => goToPreviewDate(iso));
-        } else {
-          btn.disabled = true;
-        }
-        pvCalGrid.appendChild(btn);
+      history.pushState(null, "", target);
+      route();
+    }
+
+    function updatePvDateButton() {
+      const on = pvMode === "date" && !!pvSelectedDate;
+      if (on) {
+        pvDatePickerLabel.textContent = formatDotDate(pvSelectedDate);
+        pvDatePickerBtn.classList.add("has-filter");
+        pvDateResetBtn.classList.add("show");
+      } else {
+        pvDatePickerLabel.textContent = "달력으로 날짜 선택";
+        pvDatePickerBtn.classList.remove("has-filter");
+        pvDateResetBtn.classList.remove("show");
       }
     }
 
     function goToPreviewDate(iso) {
-      if (location.hash === "#previews=" + iso) {
-        pvMode = "date";
-        pvSelectedDate = iso;
-        pvQuery = "";
-        pvSearchInput.value = "";
-        pvSearchClear.classList.remove("show");
-        renderPvCalendar();
-        renderPreviews();
+      closeCalendar();
+      const target = "#previews=" + iso;
+      if (location.hash === target) {
+        route();
         return;
       }
-      history.pushState(null, "", "#previews=" + iso);
+      history.pushState(null, "", target);
       route();
     }
 
-    function showPreviews(mode, date) {
+    function clearPreviewDate() {
+      if (location.hash === "#previews") {
+        route();
+      } else {
+        history.pushState(null, "", "#previews");
+        route();
+      }
+    }
+
+    function showPreviews(r) {
       viewingGallery = false;
-      pvMode = mode || "none";
-      pvSelectedDate = date || "";
+      pvMode = (r && r.mode) || "year";
+      if (r && r.mode === "date" && r.date) {
+        pvSelectedDate = r.date;
+        const dy = r.date.slice(0, 4);
+        if (pvYears.includes(dy)) pvYear = dy;
+      } else {
+        pvSelectedDate = "";
+      }
+      if (r && r.year && pvYears.includes(r.year)) pvYear = r.year;
+      if (!pvYears.includes(pvYear)) pvYear = pvYears[0] || "2026";
+      if (r && r.mode === "cat") pvCat = r.cat || "all";
       pvQuery = "";
       pvSearchInput.value = "";
       pvSearchClear.classList.remove("show");
-      if (pvMode === "date" && pvSelectedDate) {
-        pvCalYear = Number(pvSelectedDate.slice(0, 4));
-        pvCalMonth = Number(pvSelectedDate.slice(5, 7)) - 1;
-      }
       toolbar.hidden = true;
       hideExtraViews();
       setActiveTab("previews");
@@ -3568,8 +3882,10 @@
       gallery.textContent = "";
       previewsView.hidden = false;
       countBadge.textContent = PREVIEW_TOTAL + " PREVIEWS";
+      syncPvModeTabs();
       syncPvPillState();
-      renderPvCalendar();
+      renderPvYearChips();
+      updatePvDateButton();
       renderPreviews();
     }
 
@@ -3596,20 +3912,28 @@
       pvGallery.textContent = "";
       const query = pvQuery.trim();
       const searching = query.length > 0;
-      const catActive = pvCat !== "all";
-      const hasView = searching || pvMode !== "none" || catActive;
-      pvHint.hidden = hasView;
-      pvResultHead.hidden = !hasView;
-      pvClearBtn.classList.toggle("show", !searching && pvMode !== "none");
-      pvAllBtn.classList.toggle("active", !searching && pvMode === "all");
-      const scoped = PREVIEW_DATA.filter(t => {
+      const catActive = pvMode === "cat" && pvCat !== "all";
+
+      pvYearChips.hidden = pvMode !== "year" || searching;
+      pvCatFilters.hidden = pvMode !== "cat";
+      if (pvMode === "year" && !searching) {
+        pvYearChips.querySelectorAll(".year-chip").forEach(b => {
+          const on = b.dataset.year === pvYear;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+      updatePvDateButton();
+
+      const base = PREVIEW_DATA.filter(t => {
         if (searching) return matchesPreviewQuery(t, query);
         if (pvMode === "date") return t.date === pvSelectedDate;
+        if (pvMode === "year") return t.date.slice(0, 4) === pvYear;
         return true;
       });
       const pvCounts = { all: 0 };
       CAT_ORDER.forEach(c => { pvCounts[c] = 0; });
-      scoped.forEach(t => {
+      base.forEach(t => {
         pvCounts.all += t.photos.length;
         const c = CAT_LABELS[t.cat] ? t.cat : "etc";
         pvCounts[c] += t.photos.length;
@@ -3618,22 +3942,13 @@
         const c = b.dataset.cat;
         b.textContent = (b.dataset.label || CAT_LABELS[c] || c) + " " + (pvCounts[c] || 0);
       });
-      if (!hasView) {
-        filtered = [];
-        countBadge.textContent = PREVIEW_TOTAL + " PREVIEWS";
-        return;
-      }
+      const scoped = catActive ? base.filter(t => (CAT_LABELS[t.cat] ? t.cat : "etc") === pvCat) : base;
+
       const groupsMap = new Map();
-      PREVIEW_DATA.forEach(t => {
-        if (searching) {
-          if (!matchesPreviewQuery(t, query)) return;
-        } else if (pvMode === "date" && t.date !== pvSelectedDate) {
-          return;
-        }
-        if (catActive && t.cat !== pvCat) return;
+      scoped.forEach(t => {
         if (!groupsMap.has(t.date)) groupsMap.set(t.date, { date: t.date, items: [] });
         const g = groupsMap.get(t.date);
-        t.photos.forEach((ph, i) => {
+        t.photos.forEach(ph => {
           g.items.push({
             src: ph.src,
             date: t.date,
@@ -3661,26 +3976,27 @@
           filtered.push(item);
         }
       }));
+
+      let pvTitleText = "전체 프리뷰";
       if (searching) {
-        pvResultTitle.textContent = (catActive ? CAT_LABELS[pvCat] + " · " : "") + "\u201C" + query + "\u201D 검색 결과";
-        pvResultCount.textContent = filtered.length + "장";
+        pvTitleText = (catActive ? CAT_LABELS[pvCat] + " · " : "") + "\u201C" + query + "\u201D 검색 결과";
       } else if (pvMode === "date") {
-        pvResultTitle.textContent = formatDotDate(pvSelectedDate) + " 프리뷰" + (catActive ? " · " + CAT_LABELS[pvCat] : "");
-        pvResultCount.textContent = filtered.length + "장";
-      } else if (catActive) {
-        pvResultTitle.textContent = CAT_LABELS[pvCat] + " 프리뷰";
-        pvResultCount.textContent = filtered.length + "장";
-      } else {
-        pvResultTitle.textContent = "전체 프리뷰";
-        pvResultCount.textContent = filtered.length + "장";
+        pvTitleText = formatDotDate(pvSelectedDate) + " 프리뷰";
+      } else if (pvMode === "year") {
+        pvTitleText = pvYear + "년 프리뷰";
+      } else if (pvMode === "cat") {
+        pvTitleText = pvCat === "all" ? "전체 프리뷰" : CAT_LABELS[pvCat] + " 프리뷰";
       }
+      pvResultTitle.textContent = pvTitleText;
+      pvResultCount.textContent = filtered.length + "장";
+      pvResultHead.hidden = false;
       countBadge.textContent = filtered.length + " PREVIEWS";
       if (!filtered.length) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent = searching
           ? "\u201C" + query + "\u201D에 맞는 프리뷰가 없어요. 다른 날짜나 키워드로 찾아보세요."
-          : (catActive ? "이 분류에는 등록된 프리뷰가 없어요." : "이 날에는 등록된 프리뷰가 없어요.");
+          : (pvMode === "date" ? "이 날에는 등록된 프리뷰가 없어요." : "이 조건에는 등록된 프리뷰가 없어요.");
         pvGallery.appendChild(empty);
         return;
       }
@@ -3749,7 +4065,6 @@
         pvGallery.appendChild(section);
       });
     }
-
     function videoDateCode(iso) {
       return iso ? iso.slice(2).replace(/-/g, "") : "";
     }
@@ -3795,11 +4110,125 @@
       return hay.includes(normQ);
     }
 
+    function syncVidModeTabs() {
+      vidModeTabs.forEach(b => {
+        const on = b.dataset.mode === vidMode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+
+    function syncVidCatPillState() {
+      vidCatPills.forEach(b => {
+        const on = (b.dataset.cat || "all") === vidCat;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+
+    function renderVidYearChips() {
+      vidYearChips.textContent = "";
+      const yearCounts = new Map();
+      VIDEO_DATA.forEach(v => {
+        const y = v.groupDate.slice(0, 4);
+        yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+      });
+      vidYears.forEach(y => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "year-chip" + (vidYear === y ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", vidYear === y ? "true" : "false");
+        btn.dataset.year = y;
+        btn.textContent = y;
+        const sp = document.createElement("span");
+        sp.className = "year-chip-count";
+        sp.textContent = (yearCounts.get(y) || 0) + "개";
+        btn.appendChild(sp);
+        btn.addEventListener("click", () => goToVideoYear(y));
+        vidYearChips.appendChild(btn);
+      });
+    }
+
+    function goToVideoYear(y) {
+      const target = "#videos=year-" + y;
+      if (location.hash === target) {
+        route();
+        return;
+      }
+      history.pushState(null, "", target);
+      route();
+    }
+
+    function updateVidDateButton() {
+      const on = vidMode === "date" && !!vidDate;
+      if (on) {
+        vidDatePickerLabel.textContent = formatDotDate(vidDate);
+        vidDatePickerBtn.classList.add("has-filter");
+        vidDateResetBtn.classList.add("show");
+      } else {
+        vidDatePickerLabel.textContent = "달력으로 날짜 선택";
+        vidDatePickerBtn.classList.remove("has-filter");
+        vidDateResetBtn.classList.remove("show");
+      }
+    }
+
+    function goToVideoDate(iso) {
+      closeCalendar();
+      const target = "#videos=" + iso;
+      if (location.hash === target) {
+        route();
+        return;
+      }
+      history.pushState(null, "", target);
+      route();
+    }
+
+    function clearVideoDate() {
+      if (location.hash === "#videos") {
+        route();
+      } else {
+        history.pushState(null, "", "#videos");
+        route();
+      }
+    }
+
     function renderVideos() {
       vidGallery.textContent = "";
       const query = vidQuery.trim();
       const searching = query.length > 0;
-      const list = VIDEO_DATA.filter(v => (vidSource === "all" || v.kind === vidSource) && (!vidDate || v.groupDate === vidDate) && matchesVideoQuery(v, query));
+      const catActive = vidMode === "cat" && vidCat !== "all";
+
+      vidYearChips.hidden = vidMode !== "year" || searching;
+      vidCatFilters.hidden = vidMode !== "cat";
+      if (vidMode === "year" && !searching) {
+        vidYearChips.querySelectorAll(".year-chip").forEach(b => {
+          const on = b.dataset.year === vidYear;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+      updateVidDateButton();
+
+      const base = VIDEO_DATA.filter(v => {
+        if (vidSource !== "all" && v.kind !== vidSource) return false;
+        if (searching) return matchesVideoQuery(v, query);
+        if (vidMode === "date") return v.groupDate === vidDate;
+        if (vidMode === "year") return v.groupDate.slice(0, 4) === vidYear;
+        return true;
+      });
+      const catCounts = { all: base.length };
+      CAT_ORDER.forEach(c => { catCounts[c] = 0; });
+      base.forEach(v => {
+        const c = CAT_LABELS[v.cat] ? v.cat : "etc";
+        catCounts[c] += 1;
+      });
+      vidCatPills.forEach(b => {
+        const c = b.dataset.cat;
+        b.textContent = (b.dataset.label || CAT_LABELS[c] || c) + " " + (catCounts[c] || 0);
+      });
+      const list = catActive ? base.filter(v => (CAT_LABELS[v.cat] ? v.cat : "etc") === vidCat) : base;
+
       const groupsMap = new Map();
       list.forEach(v => {
         if (!groupsMap.has(v.groupDate)) groupsMap.set(v.groupDate, { date: v.groupDate, items: [] });
@@ -3821,18 +4250,23 @@
           vidFilteredX.push(item);
         }
       }));
-      if (vidDateClear) vidDateClear.hidden = !vidDate;
+
+      const srcSuffix = vidSource === "x" ? " · X" : vidSource === "yt" ? " · YouTube" : "";
+      let titleText = "전체 영상";
       if (searching) {
-        vidResultTitle.textContent = "\u201C" + query + "\u201D 검색 결과" + (vidDate ? " · " + formatDotDate(vidDate) : "");
-      } else if (vidDate) {
-        vidResultTitle.textContent = formatDotDate(vidDate) + " 영상" + (vidSource === "x" ? " · X" : vidSource === "yt" ? " · YouTube" : "");
+        titleText = "\u201C" + query + "\u201D 검색 결과" + (vidMode === "date" && vidDate ? " · " + formatDotDate(vidDate) : "") + srcSuffix;
+      } else if (vidMode === "date") {
+        titleText = formatDotDate(vidDate) + " 영상" + srcSuffix;
+      } else if (vidMode === "year") {
+        titleText = vidYear + "년 영상" + srcSuffix;
+      } else if (vidMode === "cat") {
+        titleText = (vidCat === "all" ? "전체 영상" : CAT_LABELS[vidCat] + " 영상") + srcSuffix;
       } else if (vidSource === "x") {
-        vidResultTitle.textContent = "X @Mellowapricot_9 영상";
+        titleText = "X @Mellowapricot_9 영상";
       } else if (vidSource === "yt") {
-        vidResultTitle.textContent = "YouTube @mellowapricot 영상";
-      } else {
-        vidResultTitle.textContent = "전체 영상";
+        titleText = "YouTube @mellowapricot 영상";
       }
+      vidResultTitle.textContent = titleText;
       vidResultCount.textContent = list.length + "개";
       countBadge.textContent = list.length + " VIDEOS";
       if (!list.length) {
@@ -3840,7 +4274,7 @@
         empty.className = "empty-state";
         empty.textContent = searching
           ? "\u201C" + query + "\u201D에 맞는 영상이 없어요. 다른 날짜나 키워드로 찾아보세요."
-          : (vidDate ? "이 날에는 등록된 영상이 없어요." : "이 출처에는 등록된 영상이 없어요.");
+          : (vidMode === "date" ? "이 날에는 등록된 영상이 없어요." : (catActive ? "이 분류에는 등록된 영상이 없어요." : "이 조건에는 등록된 영상이 없어요."));
         vidGallery.appendChild(empty);
         return;
       }
@@ -3946,7 +4380,6 @@
         vidGallery.appendChild(section);
       });
     }
-
     function openVideoViewer(idx) {
       if (!vidFilteredX.length) return;
       if (window.__maInteract) window.__maInteract("video");
@@ -4337,19 +4770,38 @@
     }
     populateCalSelects();
 
+    let calContext = "high";
+    const CAL_TITLE = { high: "고화질 날짜 선택", previews: "프리뷰 날짜 선택", videos: "영상 날짜 선택" };
+
+    function calendarCountsMap() {
+      if (calContext === "previews") return pvDateCounts;
+      if (calContext === "videos") return vidDateCounts;
+      return getDateCounts();
+    }
+
+    function calendarSelectedDate() {
+      if (calContext === "previews") return pvMode === "date" ? pvSelectedDate : "";
+      if (calContext === "videos") return vidMode === "date" ? vidDate : "";
+      return currentDate !== "all" ? currentDate : "";
+    }
+
+    function calendarUnit() {
+      return calContext === "videos" ? "개" : "장";
+    }
+
     function renderCalendarJumps() {
+      const counts = calendarCountsMap();
       const monthCounts = new Map();
-      PHOTOS.forEach(p => {
-        if (!p.date) return;
-        const ym = p.date.slice(0, 7);
-        monthCounts.set(ym, (monthCounts.get(ym) || 0) + 1);
+      counts.forEach((cnt, d) => {
+        const ym = d.slice(0, 7);
+        monthCounts.set(ym, (monthCounts.get(ym) || 0) + cnt);
       });
       const sorted = Array.from(monthCounts.entries()).sort((a, b) => b[0].localeCompare(a[0]));
       calJumps.textContent = "";
+      const curYm = calYear + "-" + String(calMonth + 1).padStart(2, "0");
       sorted.forEach(([ym, cnt]) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        const curYm = calYear + "-" + String(calMonth + 1).padStart(2, "0");
         btn.className = "cal-jump" + (curYm === ym ? " active" : "");
         btn.textContent = ym.replace("-", ".") + " (" + cnt + ")";
         btn.addEventListener("click", () => {
@@ -4362,7 +4814,9 @@
     }
 
     function renderCalendar() {
-      const counts = getDateCounts();
+      const counts = calendarCountsMap();
+      const selected = calendarSelectedDate();
+      const unit = calendarUnit();
       const firstDay = new Date(calYear, calMonth, 1).getDay();
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       calYearSelect.value = String(calYear);
@@ -4388,13 +4842,15 @@
 
         if (count > 0) {
           btn.classList.add("has-photos");
-          if (currentDate === iso) btn.classList.add("selected");
+          if (selected === iso) btn.classList.add("selected");
           const dot = document.createElement("span");
           dot.className = "cal-dot";
-          dot.textContent = count + "장";
+          dot.textContent = count + unit;
           btn.appendChild(dot);
           btn.addEventListener("click", () => {
-            goToDate(iso);
+            if (calContext === "previews") goToPreviewDate(iso);
+            else if (calContext === "videos") goToVideoDate(iso);
+            else goToDate(iso);
           });
         } else {
           btn.disabled = true;
@@ -4404,22 +4860,43 @@
       }
     }
 
-    function openCalendar() {
+    function openCalendar(context) {
+      calContext = context || "high";
+      if (calSheetTitle) calSheetTitle.textContent = CAL_TITLE[calContext] || "날짜 선택";
+      let base = latestDated;
+      if (calContext === "previews") base = (pvMode === "date" && pvSelectedDate) ? pvSelectedDate : pvLatestDate;
+      else if (calContext === "videos") base = (vidMode === "date" && vidDate) ? vidDate : vidLatestDate;
+      else base = (currentDate !== "all" && currentDate) ? currentDate : latestDated;
+      if (base) {
+        calYear = Number(base.slice(0, 4));
+        calMonth = Number(base.slice(5, 7)) - 1;
+      }
       renderCalendar();
       calBackdrop.classList.add("open");
-      datePickerBtn.setAttribute("aria-expanded", "true");
+      datePickerBtn.setAttribute("aria-expanded", calContext === "high" ? "true" : "false");
+      pvDatePickerBtn.setAttribute("aria-expanded", calContext === "previews" ? "true" : "false");
+      vidDatePickerBtn.setAttribute("aria-expanded", calContext === "videos" ? "true" : "false");
     }
 
     function closeCalendar() {
       calBackdrop.classList.remove("open");
       datePickerBtn.setAttribute("aria-expanded", "false");
+      pvDatePickerBtn.setAttribute("aria-expanded", "false");
+      vidDatePickerBtn.setAttribute("aria-expanded", "false");
     }
 
-    datePickerBtn.addEventListener("click", openCalendar);
+    datePickerBtn.addEventListener("click", () => openCalendar("high"));
+    pvDatePickerBtn.addEventListener("click", () => openCalendar("previews"));
+    vidDatePickerBtn.addEventListener("click", () => openCalendar("videos"));
     dateResetBtn.addEventListener("click", clearDateFilter);
+    pvDateResetBtn.addEventListener("click", clearPreviewDate);
+    vidDateResetBtn.addEventListener("click", clearVideoDate);
     calAllBtn.addEventListener("click", () => {
+      const ctx = calContext;
       closeCalendar();
-      clearDateFilter();
+      if (ctx === "previews") clearPreviewDate();
+      else if (ctx === "videos") clearVideoDate();
+      else clearDateFilter();
     });
     calCloseBtn.addEventListener("click", closeCalendar);
     calBackdrop.addEventListener("click", (e) => {
@@ -4443,7 +4920,6 @@
       if (calMonth > 11) { calMonth = 0; calYear += 1; }
       renderCalendar();
     });
-
     searchInput.addEventListener("input", () => {
       currentQuery = searchInput.value.trim();
       searchClear.classList.toggle("show", currentQuery.length > 0);
@@ -4689,7 +5165,57 @@
           b.classList.toggle("active", on);
           b.setAttribute("aria-selected", on ? "true" : "false");
         });
+        if (pvMode === "cat") {
+          try { history.replaceState(null, "", "#previews=cat-" + pvCat); } catch (e) {}
+        }
         renderPreviews();
+      });
+    });
+
+    pvModeTabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode;
+        let target = "#previews";
+        if (mode === "year") target = "#previews=year-" + (pvYears.includes(pvYear) ? pvYear : (pvYears[0] || "2026"));
+        else if (mode === "cat") target = "#previews=cat-" + (pvCat || "all");
+        else if (mode === "all") target = "#previews=all";
+        if (location.hash === target) {
+          route();
+        } else {
+          history.pushState(null, "", target);
+          route();
+        }
+      });
+    });
+
+    vidModeTabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mode;
+        let target = "#videos";
+        if (mode === "year") target = "#videos=year-" + (vidYears.includes(vidYear) ? vidYear : (vidYears[0] || "2026"));
+        else if (mode === "cat") target = "#videos=cat-" + (vidCat || "all");
+        else if (mode === "all") target = "#videos=all";
+        if (location.hash === target) {
+          route();
+        } else {
+          history.pushState(null, "", target);
+          route();
+        }
+      });
+    });
+
+    vidCatPills.forEach(btn => {
+      btn.addEventListener("click", () => {
+        vidCat = btn.dataset.cat || "all";
+        vidCatPills.forEach(b => {
+          const on = (b.dataset.cat || "all") === vidCat;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (vidMode === "cat") {
+          try { history.replaceState(null, "", "#videos=cat-" + vidCat); } catch (e) {}
+        }
+        renderVideos();
       });
     });
 
@@ -4780,46 +5306,6 @@
       }
     });
 
-    pvAllBtn.addEventListener("click", () => {
-      if (location.hash === "#previews=all") {
-        route();
-      } else {
-        history.pushState(null, "", "#previews=all");
-        route();
-      }
-    });
-
-    pvClearBtn.addEventListener("click", () => {
-      if (location.hash === "#previews") {
-        route();
-      } else {
-        history.pushState(null, "", "#previews");
-        route();
-      }
-    });
-
-    pvYearSelect.addEventListener("change", () => {
-      pvCalYear = Number(pvYearSelect.value);
-      renderPvCalendar();
-    });
-
-    pvMonthSelect.addEventListener("change", () => {
-      pvCalMonth = Number(pvMonthSelect.value);
-      renderPvCalendar();
-    });
-
-    pvPrevMonth.addEventListener("click", () => {
-      pvCalMonth -= 1;
-      if (pvCalMonth < 0) { pvCalMonth = 11; pvCalYear -= 1; }
-      renderPvCalendar();
-    });
-
-    pvNextMonth.addEventListener("click", () => {
-      pvCalMonth += 1;
-      if (pvCalMonth > 11) { pvCalMonth = 0; pvCalYear += 1; }
-      renderPvCalendar();
-    });
-
     pvSearchInput.addEventListener("input", () => {
       pvQuery = pvSearchInput.value.trim();
       pvSearchClear.classList.toggle("show", pvQuery.length > 0);
@@ -4858,15 +5344,6 @@
       vidSearchClear.classList.remove("show");
       renderVideos();
       vidSearchInput.focus();
-    });
-
-    vidDateClear.addEventListener("click", () => {
-      if (location.hash === "#videos") {
-        route();
-      } else {
-        history.pushState(null, "", "#videos");
-        route();
-      }
     });
 
     vmClose.addEventListener("click", closeVideoViewer);
@@ -4938,7 +5415,6 @@
     window.addEventListener("popstate", route);
 
     renderEraHub();
-    populatePvSelects();
     updateVidPillCounts();
     updatePjCounts();
     route();
