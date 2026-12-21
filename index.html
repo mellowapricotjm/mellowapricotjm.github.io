@@ -737,13 +737,23 @@
       }
     }
 
+    .toolbar-tail {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: -4px;
+      gap: 8px;
+    }
+
     .view-toggle {
       display: inline-flex;
+      align-items: center;
       border: 1px solid var(--line);
       background: var(--bg-elev);
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
+      box-shadow: 0 2px 6px rgba(56, 33, 16, 0.05);
     }
 
     .view-btn {
@@ -751,9 +761,9 @@
       border: 0;
       background: transparent;
       color: var(--ink-muted);
-      min-width: 44px;
-      min-height: 38px;
-      padding: 0 12px;
+      min-width: 38px;
+      min-height: 32px;
+      padding: 0;
       border-radius: 999px;
       font-family: inherit;
       font-size: 13px;
@@ -763,12 +773,34 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .view-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .view-btn:active {
+      transform: scale(0.95);
     }
 
     .view-btn.active {
       background: var(--bg-soft);
       color: var(--ink);
       font-weight: 600;
+    }
+
+    @media (hover: hover) {
+      .view-btn:not(.active):hover {
+        color: var(--accent);
+      }
     }
 
     /* Date groups */
@@ -1112,6 +1144,14 @@
       padding: 2px 0 12px;
     }
 
+    @media (min-width: 720px) {
+      .era-all-btn {
+        min-height: 36px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+    }
+
     .era-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1184,24 +1224,23 @@
     }
 
     .era-all-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       width: fit-content;
-      margin: 4px auto 16px;
-      min-height: 48px;
-      padding: 0 24px;
-      border: 1px solid var(--accent);
+      min-height: 34px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 15px;
-      font-weight: 700;
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
       letter-spacing: -0.01em;
       text-decoration: none;
-      box-shadow: 0 5px 16px var(--accent-glow);
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 2px 6px rgba(56, 33, 16, 0.05);
+      transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
     .era-all-btn:active {
@@ -1209,17 +1248,19 @@
     }
 
     .era-all-btn:hover {
-      box-shadow: 0 7px 20px var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .era-all-count {
       font-family: 'JetBrains Mono', 'Pretendard', monospace;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       line-height: 1.2;
-      background: rgba(255, 255, 255, 0.22);
+      background: var(--accent-soft);
+      color: var(--accent);
       border-radius: 999px;
-      padding: 3px 9px;
+      padding: 2px 7px;
       white-space: nowrap;
     }
 
@@ -2507,14 +2548,16 @@
       opacity: 0.86;
     }
 
-    /* Calendar category — 2-column 3D desk-calendar mockups */
+    /* Calendar category — 2-column matte-black A-frame desk-calendar mockups */
     .cal-catalog {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 12px;
+      gap: 24px 14px;
       align-items: stretch;
       width: 100%;
-      padding-top: 4px;
+      max-width: 600px;
+      margin: 0 auto;
+      padding-top: 6px;
     }
 
     .cal-cat-card {
@@ -2527,243 +2570,300 @@
 
     .cal-cat-stage {
       position: relative;
-      flex: 1 1 auto;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px 7px 18px;
-      perspective: 900px;
-      perspective-origin: 50% 38%;
+      width: 100%;
+      padding: 6px 2px 14px;
     }
-
 
     .cal-mock {
       position: relative;
       width: 100%;
-      aspect-ratio: var(--cal-ar, 1266 / 1800);
+      aspect-ratio: 108 / 142;
       cursor: pointer;
-      transform-style: preserve-3d;
       outline: none;
       -webkit-tap-highlight-color: transparent;
+      perspective: 950px;
+      perspective-origin: 50% 42%;
+      --tilt-x: 4deg;
+      --tilt-y: 16deg;
+    }
+
+    .cal-mock.tilt-right {
+      --tilt-y: -13deg;
     }
 
     .cal-mock:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 3px;
+      outline-offset: 6px;
+      border-radius: 6px;
+    }
+
+    .cal-mock-ground {
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      bottom: 1.5%;
+      height: 8%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(28, 17, 9, 0.42) 0%, rgba(28, 17, 9, 0.2) 42%, rgba(28, 17, 9, 0) 72%);
+      filter: blur(3px);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .cal-mock-scene {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: transform 0.82s cubic-bezier(0.32, 0.72, 0.24, 1);
+      will-change: transform;
+    }
+
+    .cal-mock.is-flipped .cal-mock-scene {
+      transform: rotateX(var(--tilt-x)) rotateY(calc(var(--tilt-y) + 180deg));
     }
 
     .cal-mock-book {
       position: absolute;
       inset: 0;
       transform-style: preserve-3d;
-      transition: transform 0.78s cubic-bezier(0.36, 0.08, 0.22, 1);
-      will-change: transform;
-      z-index: 2;
-    }
-
-    .cal-mock.is-flipped .cal-mock-book {
-      transform: rotateY(180deg);
     }
 
     .cal-mock-face {
       position: absolute;
       inset: 0;
-      overflow: hidden;
-      border-radius: 2px;
-      background: #FBF7F1;
+      transform-style: preserve-3d;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border: 1px solid rgba(90, 60, 40, 0.16);
-      box-shadow: 0 12px 22px rgba(34, 20, 10, 0.34), 0 2px 5px rgba(34, 20, 10, 0.22);
+      pointer-events: none;
     }
 
-    .cal-mock-face img {
+    .cal-mock-front {
+      transform: translateZ(1.5px);
+    }
+
+    .cal-mock-back {
+      transform: rotateY(180deg) translateZ(1.5px);
+    }
+
+    /* matte-black tent frame peeking out behind the paper sheet */
+    .cal-mock-frame {
+      position: absolute;
+      left: -5%;
+      right: 0;
+      top: 3.4%;
+      bottom: 2.2%;
+      background: linear-gradient(102deg, #35312e 0%, #1c1a18 36%, #0c0b0a 100%);
+      clip-path: polygon(13.8% 0%, 91% 0%, 94.3% 100%, 0% 100%);
+      border-radius: 2px 2px 3px 3px;
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.34));
+      z-index: 1;
+    }
+
+    .cal-mock.tilt-right .cal-mock-frame {
+      left: 0;
+      right: -5%;
+      clip-path: polygon(9.05% 0%, 86.2% 0%, 100% 100%, 5.7% 100%);
+      background: linear-gradient(78deg, #0c0b0a 0%, #1c1a18 64%, #35312e 100%);
+    }
+
+    .cal-mock-paper {
+      position: absolute;
+      left: 11.5%;
+      right: 11.5%;
+      top: 7.4%;
+      height: 84.3%;
+      overflow: hidden;
+      background: #FBF8F3;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      z-index: 2;
+    }
+
+    .cal-mock-paper img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
     }
 
-    .cal-mock-back {
-      transform: rotateY(180deg);
-    }
-
-    .cal-mock-book::before {
+    .cal-mock-paper::after {
       content: "";
-      position: absolute;
-      top: 1px;
-      right: -2px;
-      bottom: -3px;
-      width: 2px;
-      border-radius: 0 2px 2px 0;
-      background: repeating-linear-gradient(180deg, #F8F2E9 0 1px, #D9CEC0 1px 2px);
-      transform: translateZ(-1px);
-      pointer-events: none;
-    }
-
-    .cal-mock-book::after {
-      content: "";
-      position: absolute;
-      left: 1px;
-      right: -2px;
-      bottom: -3px;
-      height: 3px;
-      border-radius: 0 0 2px 2px;
-      background: repeating-linear-gradient(90deg, #F8F2E9 0 1px, #D9CEC0 1px 2px);
-      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
-      transform: translateZ(-1px);
-      pointer-events: none;
-    }
-
-    .cal-mock-rings {
       position: absolute;
       inset: 0;
+      background:
+        linear-gradient(180deg, rgba(18, 11, 6, 0.24) 0%, rgba(18, 11, 6, 0.08) 4%, rgba(18, 11, 6, 0) 11%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.09) 0%, rgba(0, 0, 0, 0) 5%, rgba(0, 0, 0, 0) 94%, rgba(0, 0, 0, 0.14) 100%);
+      pointer-events: none;
+    }
+
+    .cal-mock-base {
+      position: absolute;
+      left: 11.5%;
+      right: 11.5%;
+      top: 91.7%;
+      height: 6.0%;
+      background: linear-gradient(180deg, #383431 0%, #262321 16%, #161413 56%, #0b0a09 100%);
+      border-radius: 0 0 2px 2px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 3px 5px rgba(0, 0, 0, 0.38);
+      z-index: 3;
+    }
+
+    .cal-mock-base::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 0 0 2px 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 18%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.34) 100%);
+      pointer-events: none;
+    }
+
+    .cal-mock.tilt-right .cal-mock-base::after {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 20%, rgba(255, 255, 255, 0) 82%, rgba(255, 255, 255, 0.06) 100%);
+    }
+
+    .cal-mock-coil {
+      position: absolute;
+      left: 11.5%;
+      right: 11.5%;
+      top: 0.6%;
+      height: 10.1%;
       z-index: 5;
       pointer-events: none;
       overflow: visible;
     }
 
-    .cal-mock-rings svg {
+    .cal-mock-coil svg {
       display: block;
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.32));
-    }
-
-    .cal-mock-easel {
-      position: absolute;
-      left: 5%;
-      right: 5%;
-      bottom: -11px;
-      height: 16px;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 86%, rgba(0, 0, 0, 0.32) 100%),
-        linear-gradient(180deg, #6E5645 0%, #503B2E 36%, #382820 70%, #201510 100%);
-      clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.4));
-    }
-
-    .cal-mock-easel::before {
-      content: "";
-      position: absolute;
-      left: 4%;
-      right: 4%;
-      top: 0;
-      height: 3px;
-      background: linear-gradient(180deg, #9A7B63 0%, #6E5543 58%, rgba(43, 30, 22, 0) 100%);
-      border-radius: 2px 2px 0 0;
-    }
-
-    .cal-mock-ground {
-      position: absolute;
-      left: 2%;
-      right: 2%;
-      bottom: -15px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.26) 44%, rgba(0, 0, 0, 0) 74%);
-      filter: blur(2px);
-      z-index: 0;
-      pointer-events: none;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.32));
     }
 
     .cal-cat-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 0 2px;
+      gap: 7px;
+      padding: 0 3px;
+      min-height: 32px;
+    }
+
+    .cal-cat-label {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      line-height: 1.4;
+      padding-left: 1px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .cal-cat-year {
+      display: inline;
       font-family: 'JetBrains Mono', 'Pretendard', monospace;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
       letter-spacing: -0.01em;
     }
 
-    .cal-cat-flip {
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--bg-elev);
-      color: var(--ink);
-      font-family: inherit;
+    .cal-cat-sep {
+      display: inline;
+      margin: 0 3px;
+      font-size: 11.5px;
+      color: var(--accent);
+      opacity: 0.8;
+    }
+
+    .cal-cat-name {
+      display: inline;
       font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.2;
-      min-height: 34px;
-      padding: 0 10px;
-      border-radius: 999px;
+      color: var(--ink-muted);
+    }
+
+    .cal-cat-flip {
+      appearance: none;
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--bg-elev);
+      color: var(--ink);
       cursor: pointer;
-      white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      box-shadow: 0 2px 6px rgba(56, 33, 16, 0.06);
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(56, 33, 16, 0.08);
       transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
+    .cal-cat-flip svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .cal-cat-flip:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .cal-cat-flip[aria-pressed="true"] {
-      background: var(--accent);
+      background: var(--accent-soft);
       border-color: var(--accent);
-      color: var(--accent-ink);
-      box-shadow: 0 3px 10px var(--accent-glow);
-    }
-
-    .cal-cat-hint {
-      margin-top: -2px;
-      font-size: 10.5px;
-      line-height: 1.3;
-      color: var(--ink-muted);
-      text-align: center;
+      color: var(--accent);
     }
 
     @media (hover: hover) {
-      .cal-mock:hover .cal-mock-face {
-        box-shadow: 0 15px 26px rgba(34, 20, 10, 0.4), 0 2px 5px rgba(34, 20, 10, 0.24);
-      }
-
       .cal-cat-flip:not([aria-pressed="true"]):hover {
         border-color: var(--accent);
         color: var(--accent);
+      }
+
+      .cal-mock:hover .cal-mock-ground {
+        opacity: 0.9;
       }
     }
 
     @media (min-width: 720px) {
       .cal-catalog {
-        gap: 26px 28px;
-        max-width: 700px;
-        margin: 0 auto;
+        gap: 28px 26px;
+        max-width: 600px;
       }
 
       .cal-cat-stage {
-        padding: 18px 12px 20px;
+        padding: 8px 4px 16px;
       }
 
       .cal-cat-year {
-        font-size: 16px;
+        font-size: 14.5px;
+      }
+
+      .cal-cat-name {
+        font-size: 13px;
       }
 
       .cal-cat-flip {
-        font-size: 12.5px;
-        min-height: 36px;
-        padding: 0 13px;
+        width: 32px;
+        height: 32px;
       }
 
-      .cal-cat-hint {
-        font-size: 11.5px;
+      .cal-cat-flip svg {
+        width: 17px;
+        height: 17px;
       }
     }
 
@@ -2858,7 +2958,7 @@
       position: relative;
       overflow: hidden;
       padding: 4px 8px 10px;
-      perspective: 1400px;
+      perspective: 2100px;
       perspective-origin: 50% 42%;
       touch-action: none;
     }
@@ -3059,63 +3159,57 @@
       visibility: visible;
       opacity: 0;
       pointer-events: none;
-      transform-origin: top center;
-      transform: translateZ(0.8px) rotateX(0deg);
+      transform: translateZ(0.8px);
       will-change: transform, opacity;
       z-index: 3;
+      --cal-h: 100%;
+      --cal-leaf-bg: none;
     }
 
     .cal-leaf.is-on {
       opacity: 1;
     }
 
-    .cal-leaf .cal-face {
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.46), 0 2px 6px rgba(0, 0, 0, 0.28);
-      backface-visibility: visible;
-      -webkit-backface-visibility: visible;
+    /* 5-band nested curl: each band rotates from its top edge for a soft paper arc */
+    .cal-leaf-seg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: calc(var(--cal-h, 100%) * 0.2 + 2.5px);
+      transform-origin: 50% 0%;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
-    .cal-leaf .cal-leaf-back {
-      display: none;
+    .cal-seg-2, .cal-seg-3, .cal-seg-4, .cal-seg-5 {
+      top: calc(100% - 2.5px);
     }
 
-    .cal-leaf.show-back .cal-face-leaf-front {
-      display: none;
-    }
-
-    .cal-leaf.show-back .cal-leaf-back {
-      display: flex;
-    }
-
-    .cal-leaf-back {
-      transform: rotateX(180deg);
-      background:
-        radial-gradient(circle at 26% 16%, rgba(255, 255, 255, 0.9), transparent 60%),
-        repeating-linear-gradient(0deg, rgba(180, 158, 132, 0.06) 0 1px, transparent 1px 5px),
-        repeating-linear-gradient(90deg, rgba(180, 158, 132, 0.045) 0 1px, transparent 1px 6px),
-        linear-gradient(180deg, #E9DDCD 0%, #F6EFE4 34%, #FBF6EE 68%, #EFE4D5 100%);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cal-leaf-back::before {
-      content: "";
+    .cal-seg-face {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(60, 38, 22, 0.24) 0%, rgba(60, 38, 22, 0.07) 16%, rgba(60, 38, 22, 0) 42%, rgba(60, 38, 22, 0.08) 100%);
+      overflow: hidden;
+      background-color: #FBF7F1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       pointer-events: none;
     }
 
-    .cal-leaf-back::after {
-      content: "mellow apricot";
-      position: relative;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-style: italic;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      color: rgba(150, 120, 95, 0.5);
-      transform: translateY(-6%);
+    .cal-seg-front {
+      background-image: var(--cal-leaf-bg, none);
+      background-size: 100% var(--cal-h, 100%);
+      background-position: 0 0;
+      background-repeat: no-repeat;
+    }
+
+    .cal-seg-2 > .cal-seg-front { background-position: 0 calc(var(--cal-h, 100%) * -0.20); }
+    .cal-seg-3 > .cal-seg-front { background-position: 0 calc(var(--cal-h, 100%) * -0.40); }
+    .cal-seg-4 > .cal-seg-front { background-position: 0 calc(var(--cal-h, 100%) * -0.60); }
+    .cal-seg-5 > .cal-seg-front { background-position: 0 calc(var(--cal-h, 100%) * -0.80); }
+
+    .cal-seg-shade {
+      transform: translateZ(0.6px);
     }
 
     .cal-leaf-shade,
@@ -3128,7 +3222,7 @@
     }
 
     .cal-leaf-shade {
-      background: linear-gradient(180deg, rgba(22, 13, 8, 0.05) 0%, rgba(22, 13, 8, 0.2) 46%, rgba(22, 13, 8, 0.42) 100%);
+      background: rgba(20, 12, 7, 0.95);
     }
 
     .cal-under-shade {
@@ -3275,6 +3369,22 @@
 
       .cal-actions {
         justify-content: flex-end;
+      }
+
+      .cal-stage-wrap {
+        gap: 0;
+        padding: 0;
+      }
+
+      .cal-stage {
+        padding: 4px 4px 8px;
+      }
+
+      .cal-arrow {
+        width: 28px;
+        height: 68px;
+        border-radius: 12px;
+        font-size: 22px;
       }
     }
 
@@ -4083,10 +4193,6 @@
           </button>
           <button class="date-reset" id="dateResetBtn" type="button">전체 보기</button>
         </div>
-        <div class="view-toggle" id="viewToggle" aria-label="보기 방식" hidden>
-          <button class="view-btn active" id="gridBtn" type="button">모아보기</button>
-          <button class="view-btn" id="singleBtn" type="button">크게보기</button>
-        </div>
       </div>
       <div class="filter-chips" id="catFilters" role="tablist" aria-label="사진 분류" hidden>
         <button class="fchip active" id="pillAll" data-cat="all" data-label="전체보기" role="tab" aria-selected="true">전체보기 245</button>
@@ -4097,10 +4203,20 @@
         <button class="fchip" data-cat="commute" data-label="출퇴" role="tab" aria-selected="false">출퇴</button>
         <button class="fchip" data-cat="etc" data-label="기타" role="tab" aria-selected="false">기타</button>
       </div>
+      <div class="toolbar-tail" id="toolbarTail">
+        <a class="era-all-btn" id="allPhotosBtn" href="#all"><span>전체모아보기</span><span class="era-all-count"><span id="allPhotosCount">245</span>장</span></a>
+        <div class="view-toggle" id="viewToggle" role="group" aria-label="보기 방식" hidden>
+          <button class="view-btn active" id="gridBtn" type="button" aria-label="모아보기" title="모아보기" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.6"/></svg>
+          </button>
+          <button class="view-btn" id="singleBtn" type="button" aria-label="크게보기" title="크게보기" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><circle cx="12" cy="9.2" r="2"/><path d="M7.2 17.6 10.6 13l2.5 2.8 1.8-2 2.1 3.8"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <section class="era-hub" id="eraHub" aria-label="연도별 사진 목록">
-      <a class="era-all-btn" id="allPhotosBtn" href="#all"><span>전체모아보기</span><span class="era-all-count"><span id="allPhotosCount">245</span>장</span></a>
       <div class="era-grid" id="eraGrid"></div>
       <div class="otd-wrap" id="onThisDay" hidden></div>
     </section>
@@ -4195,7 +4311,6 @@
       </div>
       <div class="vid-filters" id="pjFilters" role="tablist" aria-label="프로젝트 분류">
         <button class="vid-pill active" type="button" role="tab" aria-selected="true" data-cat="calendar">캘린더·시즌그리팅 <span class="vid-pill-count" id="pjCountCalendar"></span></button>
-        <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="all">전체보기 <span class="vid-pill-count" id="pjCountAll"></span></button>
         <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="birthday">생일카페 <span class="vid-pill-count" id="pjCountBirthday"></span></button>
         <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="cheering">응원도구·슬로건 <span class="vid-pill-count" id="pjCountCheering"></span></button>
         <button class="vid-pill" type="button" role="tab" aria-selected="false" data-cat="support">서포트 <span class="vid-pill-count" id="pjCountSupport"></span></button>
@@ -4339,11 +4454,26 @@
               </div>
             </div>
             <div class="cal-leaf" id="calLeaf" aria-hidden="true">
-              <div class="cal-face cal-face-leaf-front">
-                <img id="calLeafImg" src="" alt="" draggable="false" />
-                <div class="cal-leaf-shade" id="calLeafShade"></div>
+            <div class="cal-leaf-seg cal-seg-1">
+              <div class="cal-seg-face cal-seg-front"></div>
+              <div class="cal-leaf-shade cal-seg-shade"></div>
+              <div class="cal-leaf-seg cal-seg-2">
+                <div class="cal-seg-face cal-seg-front"></div>
+                <div class="cal-leaf-shade cal-seg-shade"></div>
+                <div class="cal-leaf-seg cal-seg-3">
+                  <div class="cal-seg-face cal-seg-front"></div>
+                  <div class="cal-leaf-shade cal-seg-shade"></div>
+                  <div class="cal-leaf-seg cal-seg-4">
+                    <div class="cal-seg-face cal-seg-front"></div>
+                    <div class="cal-leaf-shade cal-seg-shade"></div>
+                    <div class="cal-leaf-seg cal-seg-5">
+                      <div class="cal-seg-face cal-seg-front"></div>
+                      <div class="cal-leaf-shade cal-seg-shade"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="cal-face cal-leaf-back"></div>
+            </div>
             </div>
           </div>
           <div class="cal-rings" id="calRings" aria-hidden="true"></div>
@@ -4719,7 +4849,6 @@
     const pjSearchInput = document.getElementById("pjSearchInput");
     const pjSearchClear = document.getElementById("pjSearchClear");
     const pjFilterBtns = document.querySelectorAll("#pjFilters .vid-pill[data-cat]");
-    const pjCountAll = document.getElementById("pjCountAll");
     const pjCountBirthday = document.getElementById("pjCountBirthday");
     const pjCountCheering = document.getElementById("pjCountCheering");
     const pjCountCalendar = document.getElementById("pjCountCalendar");
@@ -4757,8 +4886,8 @@
     const calImgBack = document.getElementById("calImgBack");
     const calBackEmpty = document.getElementById("calBackEmpty");
     const calLeaf = document.getElementById("calLeaf");
-    const calLeafImg = document.getElementById("calLeafImg");
-    const calLeafShade = document.getElementById("calLeafShade");
+    const calLeafSegs = Array.from(calLeaf.querySelectorAll(".cal-leaf-seg"));
+    const calLeafShades = Array.from(calLeaf.querySelectorAll(".cal-seg-shade"));
     const calUnderShade = document.getElementById("calUnderShade");
     const calRings = document.getElementById("calRings");
     const calStrip = document.getElementById("calStrip");
@@ -5431,6 +5560,7 @@
       eraHub.hidden = false;
       eraSocial.hidden = false;
       galleryTop.hidden = true;
+      allPhotosBtn.hidden = false;
       viewToggle.hidden = true;
       catFilters.hidden = false;
       pillAll.hidden = true;
@@ -5448,6 +5578,7 @@
       eraHub.hidden = true;
       eraSocial.hidden = true;
       galleryTop.hidden = false;
+      allPhotosBtn.hidden = true;
       viewToggle.hidden = false;
       catFilters.hidden = false;
       pillAll.hidden = false;
@@ -5462,6 +5593,7 @@
       eraHub.hidden = true;
       eraSocial.hidden = true;
       galleryTop.hidden = true;
+      allPhotosBtn.hidden = true;
       viewToggle.hidden = true;
       catFilters.hidden = true;
       gallery.hidden = true;
@@ -5480,6 +5612,7 @@
       eraHub.hidden = true;
       eraSocial.hidden = true;
       galleryTop.hidden = true;
+      allPhotosBtn.hidden = true;
       viewToggle.hidden = true;
       catFilters.hidden = true;
       gallery.hidden = true;
@@ -5514,6 +5647,7 @@
       eraHub.hidden = true;
       eraSocial.hidden = true;
       galleryTop.hidden = true;
+      allPhotosBtn.hidden = true;
       viewToggle.hidden = true;
       catFilters.hidden = true;
       gallery.hidden = true;
@@ -6319,7 +6453,6 @@
     function updatePjCounts() {
       const counts = { all: PROJECT_DATA.length, birthday: 0, cheering: 0, calendar: 0, goods: 0, support: 0 };
       PROJECT_DATA.forEach(p => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
-      pjCountAll.textContent = String(counts.all);
       pjCountBirthday.textContent = String(counts.birthday);
       pjCountCheering.textContent = String(counts.cheering);
       pjCountCalendar.textContent = String(counts.calendar);
@@ -6387,6 +6520,76 @@
       return parts.join("");
     }
 
+    const CAL_MOCK_NAMES = {
+      "2021": "mellow apricot!",
+      "2022": "Florescence",
+      "2023": "Love me more",
+      "2024": "모짱이의 버킷리스트",
+      "2026": "Where the Strings Bloom"
+    };
+
+    const CAL_FLIP_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.4 9.5A8.7 4.4 0 0 1 18.8 6.6"/><path d="M19.3 3.1v3.7h-3.7"/><path d="M19.6 14.5A8.7 4.4 0 0 1 5.2 17.4"/><path d="M4.7 20.9v-3.7h3.7"/><path d="M9 10.7l3-1.6 3 1.6v3.4l-3 1.6-3-1.6z"/><path d="M9 10.7l3 1.6 3-1.6M12 12.3v3.4"/></svg>';
+
+    function mockCoilSvg() {
+      const W = 400, H = 69;
+      const count = 17;
+      const margin = 24;
+      const pitch = (W - margin * 2) / (count - 1);
+      const half = Math.min(5.9, pitch * 0.3);
+      const wireT = 2.5;
+      const holeY = 49.6;
+      const legEnd = 54.5;
+      const apexY = 7.5;
+      const r = half;
+      const f = x => Number(x).toFixed(2);
+      const parts = [];
+      parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">');
+      for (let i = 0; i < count; i++) {
+        const cx = margin + pitch * i;
+        parts.push('<ellipse cx="' + f(cx) + '" cy="' + f(holeY) + '" rx="3.1" ry="2" fill="#2a211b" opacity="0.88"/>');
+      }
+      for (let i = 0; i < count; i++) {
+        const cx = margin + pitch * i;
+        const x1 = cx - half;
+        const x2 = cx + half;
+        const topY = apexY + (i % 2 ? 0.7 : 0);
+        const d = 'M ' + f(x1) + ' ' + f(legEnd) + ' L ' + f(x1 + 0.7) + ' ' + f(topY + r) + ' C ' + f(x1 + 0.7) + ' ' + f(topY) + ' ' + f(x2) + ' ' + f(topY) + ' ' + f(x2) + ' ' + f(topY + r) + ' L ' + f(x2 - 0.7) + ' ' + f(legEnd);
+        parts.push('<path d="' + d + '" fill="none" stroke="rgba(0,0,0,0.34)" stroke-width="' + f(wireT + 1.5) + '" stroke-linecap="round" transform="translate(0.7 1.3)"/>');
+        parts.push('<path d="' + d + '" fill="none" stroke="#161311" stroke-width="' + f(wireT) + '" stroke-linecap="round"/>');
+        parts.push('<path d="' + d + '" fill="none" stroke="#4c4641" stroke-width="1.05" stroke-linecap="round" transform="translate(-0.3 -0.45)" opacity="0.9"/>');
+        const g1 = x1 + r * 0.55, g2 = x2 - r * 0.35;
+        parts.push('<path d="M ' + f(g1) + ' ' + f(topY + r * 0.32) + ' Q ' + f(cx) + ' ' + f(topY + 0.4) + ' ' + f(g2) + ' ' + f(topY + r * 0.4) + '" fill="none" stroke="rgba(170,162,154,0.6)" stroke-width="0.8" stroke-linecap="round"/>');
+      }
+      parts.push('</svg>');
+      return parts.join('');
+    }
+
+    function buildMockFace(imgSrc, imgAlt, faceClass) {
+      const face = document.createElement("div");
+      face.className = "cal-mock-face " + faceClass;
+      const frame = document.createElement("div");
+      frame.className = "cal-mock-frame";
+      const paper = document.createElement("div");
+      paper.className = "cal-mock-paper";
+      const img = document.createElement("img");
+      img.src = imgSrc;
+      img.alt = imgAlt;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.draggable = false;
+      paper.appendChild(img);
+      const base = document.createElement("div");
+      base.className = "cal-mock-base";
+      const coil = document.createElement("div");
+      coil.className = "cal-mock-coil";
+      coil.innerHTML = mockCoilSvg();
+      face.appendChild(frame);
+      face.appendChild(paper);
+      face.appendChild(base);
+      face.appendChild(coil);
+      return face;
+    }
+
     function renderCalendarCatalog(list) {
       const withViewer = list.filter(p => p.calViewer && p.calViewer.base);
       withViewer.sort((a, b) => calYearOfProject(a).localeCompare(calYearOfProject(b)));
@@ -6399,9 +6602,10 @@
       }
       const grid = document.createElement("div");
       grid.className = "cal-catalog";
-      withViewer.forEach(p => {
+      withViewer.forEach((p, idx) => {
         const cfg = p.calViewer;
         const year = calYearOfProject(p);
+        const calName = CAL_MOCK_NAMES[year] || p.sub || "";
         calMetaFor(cfg);
         const backN = calBackPageIndex(cfg);
         const card = document.createElement("figure");
@@ -6412,49 +6616,24 @@
         const stage = document.createElement("div");
         stage.className = "cal-cat-stage";
         const mock = document.createElement("div");
-        mock.className = "cal-mock";
+        mock.className = "cal-mock " + (idx % 2 === 0 ? "tilt-left" : "tilt-right");
         mock.setAttribute("role", "button");
         mock.tabIndex = 0;
-        mock.setAttribute("aria-label", year + " 달력 내지 넘겨보기");
-        mock.style.setProperty("--cal-ar", cfg.w + " / " + cfg.h);
+        mock.setAttribute("aria-label", year + " " + calName + " 달력 내지 넘겨보기");
 
-        const book = document.createElement("div");
-        book.className = "cal-mock-book";
-        const front = document.createElement("div");
-        front.className = "cal-mock-face cal-mock-front";
-        const fi = document.createElement("img");
-        fi.src = cfg.base + "01.webp";
-        fi.alt = year + " 달력 앞표지";
-        fi.loading = "lazy";
-        fi.decoding = "async";
-        fi.draggable = false;
-        front.appendChild(fi);
-        const back = document.createElement("div");
-        back.className = "cal-mock-face cal-mock-back";
-        const bi = document.createElement("img");
-        bi.src = cfg.base + String(backN).padStart(2, "0") + ".webp";
-        bi.alt = year + " 달력 뒷표지";
-        bi.loading = "lazy";
-        bi.decoding = "async";
-        bi.draggable = false;
-        back.appendChild(bi);
-        book.appendChild(front);
-        book.appendChild(back);
-
-        const rings = document.createElement("div");
-        rings.className = "cal-mock-rings";
-        const rw = 400;
-        const rh = Math.round(rw * cfg.h / cfg.w);
-        rings.innerHTML = mockCalRingsSvg(rw, rh, "mck" + year + "-");
-
-        const easel = document.createElement("div");
-        easel.className = "cal-mock-easel";
         const ground = document.createElement("div");
         ground.className = "cal-mock-ground";
-        mock.appendChild(book);
-        mock.appendChild(rings);
-        mock.appendChild(easel);
+        const scene = document.createElement("div");
+        scene.className = "cal-mock-scene";
+        const book = document.createElement("div");
+        book.className = "cal-mock-book";
+        const front = buildMockFace(cfg.base + "01.webp", year + " 달력 앞표지", "cal-mock-front");
+        const back = buildMockFace(cfg.base + String(backN).padStart(2, "0") + ".webp", year + " 달력 뒷표지", "cal-mock-back");
+        book.appendChild(front);
+        book.appendChild(back);
+        scene.appendChild(book);
         mock.appendChild(ground);
+        mock.appendChild(scene);
 
         const openViewer = () => openCalendarViewer(p, 0);
         mock.addEventListener("click", openViewer);
@@ -6469,30 +6648,37 @@
 
         const metaRow = document.createElement("figcaption");
         metaRow.className = "cal-cat-meta";
+        const label = document.createElement("span");
+        label.className = "cal-cat-label";
         const yr = document.createElement("span");
         yr.className = "cal-cat-year";
         yr.textContent = year;
+        const sep = document.createElement("span");
+        sep.className = "cal-cat-sep";
+        sep.textContent = "/";
+        const nm = document.createElement("span");
+        nm.className = "cal-cat-name";
+        nm.textContent = calName;
+        label.appendChild(yr);
+        label.appendChild(sep);
+        label.appendChild(nm);
         const flipBtn = document.createElement("button");
         flipBtn.type = "button";
         flipBtn.className = "cal-cat-flip";
         flipBtn.setAttribute("aria-pressed", "false");
         flipBtn.setAttribute("aria-label", year + " 달력 3D 회전해서 뒷표지 보기");
-        flipBtn.textContent = "🔄 뒷표지";
+        flipBtn.setAttribute("title", "뒷표지 보기");
+        flipBtn.innerHTML = CAL_FLIP_ICON_SVG;
         flipBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           const flipped = mock.classList.toggle("is-flipped");
           flipBtn.setAttribute("aria-pressed", flipped ? "true" : "false");
-          flipBtn.textContent = flipped ? "🔄 앞표지" : "🔄 뒷표지";
           flipBtn.setAttribute("aria-label", year + " 달력 3D 회전해서 " + (flipped ? "앞표지" : "뒷표지") + " 보기");
+          flipBtn.setAttribute("title", flipped ? "앞표지 보기" : "뒷표지 보기");
         });
-        metaRow.appendChild(yr);
+        metaRow.appendChild(label);
         metaRow.appendChild(flipBtn);
         card.appendChild(metaRow);
-
-        const hint = document.createElement("div");
-        hint.className = "cal-cat-hint";
-        hint.textContent = "달력 눌러서 내지 넘겨보기";
-        card.appendChild(hint);
         grid.appendChild(card);
       });
       pjList.appendChild(grid);
@@ -6853,9 +7039,9 @@
       calRings.innerHTML = parts.join("");
     }
 
-    const CAL_FLIP_ROOM = 0.27;   // headroom kept above the top edge for the page to swing over
-    const CAL_TURN_MS = 720;      // next-page flip duration
-    const CAL_BACK_MS = 760;      // previous-page flip duration
+    const CAL_FLIP_ROOM = 0.07;   // small headroom kept above the top edge for the curled page
+    const CAL_TURN_MS = 740;      // next-page flip duration
+    const CAL_BACK_MS = 780;      // previous-page flip duration
     let calResizeRaf = 0;
     let calDeskMetrics = null;
     let calDecodeCache = {};
@@ -6881,6 +7067,7 @@
       const bh = Math.max(1, Math.floor(calCfg.h * scale));
       calDesk.style.width = bw + "px";
       calDesk.style.height = bh + "px";
+      calLeaf.style.setProperty("--cal-h", bh + "px");
       const free = Math.max(0, availH - bh * (1 + CAL_FLIP_ROOM));
       const topGap = Math.round(bh * CAL_FLIP_ROOM + free * 0.4);
       calDesk.style.marginTop = topGap + "px";
@@ -7026,7 +7213,10 @@
       if (!calAnimating) {
         // keep the leaf primed with the current page so the next turn starts on an already-decoded layer
         const dispSrc = calPageSrc(calDisplayedIndex());
-        if (calLeafImg.getAttribute("src") !== dispSrc) calLeafImg.src = dispSrc;
+        if (calLeaf.getAttribute("data-src") !== dispSrc) {
+          calLeaf.setAttribute("data-src", dispSrc);
+          setCalLeafImage(dispSrc);
+        }
       }
       syncCalMetaUI();
       preloadCalNeighbors();
@@ -7048,10 +7238,24 @@
       updateCalStrip(deferStripScroll);
     }
 
+    function setCalLeafImage(src) {
+      calLeaf.style.setProperty("--cal-leaf-bg", 'url("' + String(src).replace(/"/g, '\\"') + '")');
+    }
+
+    function resetCalLeafState() {
+      calLeaf.classList.remove("is-on");
+      calLeaf.classList.remove("show-back");
+      calLeaf.style.opacity = "";
+      calUnderShade.style.opacity = "0";
+      calLeafShades.forEach(el => { el.style.opacity = "0"; });
+      calLeafSegs.forEach(el => { el.style.transform = ""; });
+    }
+
     function cancelCalAnimations() {
       clearTimeout(calLeafFaceTimer);
       calLeafFaceTimer = 0;
-      [calLeaf, calLeafShade, calUnderShade].forEach(el => {
+      const els = [calLeaf, calUnderShade].concat(calLeafSegs, calLeafShades);
+      els.forEach(el => {
         if (el && el.getAnimations) {
           el.getAnimations().forEach(a => { try { a.cancel(); } catch (_e) {} });
         }
@@ -7077,10 +7281,7 @@
       calSheet.style.transition = "";
       calSheet.classList.remove("is-flipped");
       calSheet.classList.remove("show-back");
-      calLeaf.classList.remove("is-on");
-      calLeaf.classList.remove("show-back");
-      calUnderShade.style.opacity = "0";
-      calLeafShade.style.opacity = "0";
+      resetCalLeafState();
       calDesk.style.transform = "";
       calRingsKey = "";
       calMetaFor(calCfg);
@@ -7099,10 +7300,7 @@
       clearTimeout(calStripTimer);
       cancelCalAnimations();
       calAnimating = false;
-      calLeaf.classList.remove("is-on");
-      calLeaf.classList.remove("show-back");
-      calUnderShade.style.opacity = "0";
-      calLeafShade.style.opacity = "0";
+      resetCalLeafState();
       calDesk.style.transform = "";
       calModal.classList.remove("open");
       if (!projectModal.classList.contains("open") && !videoModal.classList.contains("open") && !lightbox.classList.contains("open")) {
@@ -7169,10 +7367,9 @@
           if (seq === calTurnSeq) calAnimating = false;
           return;
         }
-        calLeafImg.src = leafSrc;
-        const leafN = (dir > 0 ? fromDisp : toDisp) + 1;
-        calLeafImg.alt = "정모 캘린더 " + leafN + "페이지 · " + calLabelFor(leafN);
-        calLeaf.classList.toggle("show-back", dir < 0);
+        setCalLeafImage(leafSrc);
+        calLeaf.setAttribute("data-src", leafSrc);
+        calLeaf.classList.remove("show-back");
         calLeaf.classList.add("is-on");
         animateCalPage(fromDisp, toDisp, dir, seq);
       };
@@ -7184,6 +7381,23 @@
       };
       Promise.resolve(decodeCalSrc(leafSrc)).then(go);
       setTimeout(go, 70);
+    }
+
+    const CAL_SEG_WEIGHTS = [0.42, 0.68, 1.0, 1.12, 1.08];
+    const CAL_SEG_WEIGHT_SUM = 4.3;
+
+    function calSegAngleFrames(cum, offs) {
+      // distribute a cumulative curl angle across the 5 bands into relative rotateX angles
+      return calLeafSegs.map((el, k) => {
+        const w = CAL_SEG_WEIGHTS[k] != null ? CAL_SEG_WEIGHTS[k] : 1;
+        return {
+          el,
+          frames: cum.map((c, i) => ({
+            offset: offs[i],
+            v: +(c * w / CAL_SEG_WEIGHT_SUM).toFixed(2)
+          }))
+        };
+      });
     }
 
     function animateCalPage(fromDisp, toDisp, dir, seq) {
@@ -7199,57 +7413,70 @@
         calLeaf.classList.remove("is-on");
         calLeaf.classList.remove("show-back");
         calUnderShade.style.opacity = "0";
-        calLeafShade.style.opacity = "0";
+        calLeafShades.forEach(el => { el.style.opacity = "0"; });
+        calLeaf.style.opacity = "";
+        calLeafSegs.forEach(el => { el.style.transform = ""; });
         calAnimating = false;
         scrollCalStripTo(calDisplayedIndex(), true);
       };
+      const dur = dir > 0 ? CAL_TURN_MS : CAL_BACK_MS;
+      const zip = (vals, offs) => vals.map((v, i) => ({ offset: offs[i], v }));
       let leafAnim;
       if (dir > 0) {
-        calLeafFaceTimer = setTimeout(() => {
-          if (seq === calTurnSeq) calLeaf.classList.add("show-back");
-        }, 600);
-        calLeafShade.animate(
-          [
-            { opacity: 0, offset: 0 },
-            { opacity: 0.28, offset: 0.42 },
-            { opacity: 0.6, offset: 0.8 },
-            { opacity: 0.46, offset: 1 }
-          ],
-          { duration: CAL_TURN_MS, easing: "linear", fill: "both" }
+        // forward: lift the bottom edge and curl the sheet up over the binding
+        const offs = [0, 0.12, 0.4, 0.68, 0.86, 1];
+        const cum = [0, 16, 58, 76, 83, 86];
+        const leafOp = [1, 1, 1, 1, 0.62, 0];
+        const shadeMax = [0.30, 0.30, 0.30, 0.30, 0.30];
+        const shadeProg = [0, 0.2, 0.62, 0.84, 0.94, 1];
+        leafAnim = calLeaf.animate(
+          zip(leafOp, offs).map(o => ({ opacity: o.v, offset: o.offset })),
+          { duration: dur, easing: "linear", fill: "both" }
         );
+        calSegAngleFrames(cum, offs).forEach(fr => {
+          fr.el.animate(
+            fr.frames.map(o => ({ transform: "translateZ(1px) rotateX(" + o.v + "deg)", offset: o.offset })),
+            { duration: dur, easing: "linear", fill: "both" }
+          );
+        });
+        calLeafShades.forEach((el, k) => {
+          el.animate(
+            zip(shadeProg.map(p => +(p * shadeMax[k]).toFixed(3)), offs).map(o => ({ opacity: o.v, offset: o.offset })),
+            { duration: dur, easing: "linear", fill: "both" }
+          );
+        });
         calUnderShade.animate(
           [
             { opacity: 0, offset: 0, easing: "ease-out" },
-            { opacity: 0.52, offset: 0.2 },
+            { opacity: 0.5, offset: 0.2 },
             { opacity: 0.34, offset: 0.52 },
             { opacity: 0, offset: 0.86 }
           ],
-          { duration: CAL_TURN_MS, easing: "linear", fill: "both" }
-        );
-        leafAnim = calLeaf.animate(
-          [
-            { transform: "translateZ(0.8px) rotateX(0deg)", opacity: 1, offset: 0, easing: "cubic-bezier(0.3, 0.0, 0.4, 1)" },
-            { transform: "translateZ(0.8px) rotateX(-3.5deg)", opacity: 1, offset: 0.13, easing: "cubic-bezier(0.5, 0.0, 0.78, 0.45)" },
-            { transform: "translateZ(0.8px) rotateX(34deg)", opacity: 1, offset: 0.42, easing: "linear" },
-            { transform: "translateZ(0.8px) rotateX(78deg)", opacity: 1, offset: 0.7, easing: "cubic-bezier(0.3, 0.3, 0.6, 1)" },
-            { transform: "translateZ(0.8px) rotateX(89deg)", opacity: 0.6, offset: 0.83, easing: "ease-out" },
-            { transform: "translateZ(0.8px) rotateX(99deg)", opacity: 0, offset: 1 }
-          ],
-          { duration: CAL_TURN_MS, easing: "linear", fill: "both" }
+          { duration: dur, easing: "linear", fill: "both" }
         );
       } else {
-        calLeafFaceTimer = setTimeout(() => {
-          if (seq === calTurnSeq) calLeaf.classList.remove("show-back");
-        }, 105);
-        calLeafShade.animate(
-          [
-            { opacity: 0.5, offset: 0 },
-            { opacity: 0.34, offset: 0.45 },
-            { opacity: 0.1, offset: 0.84 },
-            { opacity: 0, offset: 1 }
-          ],
-          { duration: CAL_BACK_MS, easing: "linear", fill: "both" }
+        // backward: the incoming page curls down from the binding and settles flat
+        const offs = [0, 0.14, 0.4, 0.68, 0.86, 0.95, 1];
+        const cum = [84, 74, 58, 30, 8, -1.4, 0];
+        const leafOp = [0, 0.55, 1, 1, 1, 1, 1];
+        const shadeMax = [0.30, 0.30, 0.30, 0.30, 0.30];
+        const shadeProg = [1, 0.92, 0.68, 0.34, 0.1, 0, 0];
+        leafAnim = calLeaf.animate(
+          zip(leafOp, offs).map(o => ({ opacity: o.v, offset: o.offset })),
+          { duration: dur, easing: "linear", fill: "both" }
         );
+        calSegAngleFrames(cum, offs).forEach(fr => {
+          fr.el.animate(
+            fr.frames.map(o => ({ transform: "translateZ(1px) rotateX(" + o.v + "deg)", offset: o.offset })),
+            { duration: dur, easing: "linear", fill: "both" }
+          );
+        });
+        calLeafShades.forEach((el, k) => {
+          el.animate(
+            zip(shadeProg.map(p => +(p * shadeMax[k]).toFixed(3)), offs).map(o => ({ opacity: o.v, offset: o.offset })),
+            { duration: dur, easing: "linear", fill: "both" }
+          );
+        });
         calUnderShade.animate(
           [
             { opacity: 0.4, offset: 0, easing: "ease-out" },
@@ -7257,18 +7484,7 @@
             { opacity: 0.1, offset: 0.84 },
             { opacity: 0, offset: 1 }
           ],
-          { duration: CAL_BACK_MS, easing: "linear", fill: "both" }
-        );
-        leafAnim = calLeaf.animate(
-          [
-            { transform: "translateZ(0.8px) rotateX(101deg)", opacity: 0, offset: 0, easing: "cubic-bezier(0.35, 0.0, 0.5, 1)" },
-            { transform: "translateZ(0.8px) rotateX(88deg)", opacity: 0.88, offset: 0.2, easing: "cubic-bezier(0.42, 0.0, 0.6, 0.6)" },
-            { transform: "translateZ(0.8px) rotateX(50deg)", opacity: 1, offset: 0.54, easing: "cubic-bezier(0.25, 0.4, 0.4, 1)" },
-            { transform: "translateZ(0.8px) rotateX(11deg)", opacity: 1, offset: 0.82, easing: "ease-in-out" },
-            { transform: "translateZ(0.8px) rotateX(-2.4deg)", opacity: 1, offset: 0.92, easing: "ease-out" },
-            { transform: "translateZ(0.8px) rotateX(0deg)", opacity: 1, offset: 1 }
-          ],
-          { duration: CAL_BACK_MS, easing: "linear", fill: "both" }
+          { duration: dur, easing: "linear", fill: "both" }
         );
       }
       Promise.resolve(leafAnim.finished).catch(() => {}).then(done);
@@ -7794,13 +8010,17 @@
     gridBtn.addEventListener("click", () => {
       gallery.classList.remove("single");
       gridBtn.classList.add("active");
+      gridBtn.setAttribute("aria-pressed", "true");
       singleBtn.classList.remove("active");
+      singleBtn.setAttribute("aria-pressed", "false");
     });
 
     singleBtn.addEventListener("click", () => {
       gallery.classList.add("single");
       singleBtn.classList.add("active");
+      singleBtn.setAttribute("aria-pressed", "true");
       gridBtn.classList.remove("active");
+      gridBtn.setAttribute("aria-pressed", "false");
     });
 
     lbClose.addEventListener("click", closeLightbox);
